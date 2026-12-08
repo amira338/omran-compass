@@ -22,3 +22,11 @@ def test_case(case):
         assert f["governing_value"] == pytest.approx(case["expected_governing"])
     cited = {(r["citation"]["guide_id"], r["citation"]["page"]) for r in f["requirements"]}
     assert set(map(tuple, case["expected_citations"])) <= cited
+
+
+def test_report_quotes_precedence_clause_without_applying_it():
+    report = graph.invoke({"request": {"parcel_id": "P-001", "project_type": "residential"}, "audit": []})["report"]
+    [clause] = report["precedence_clauses"]
+    assert clause["guide_id"] == "RCRC-T5.2-v2.0" and clause["page"] == 3
+    level = next(f for f in report["findings"] if f["metric"] == "ground_floor_level_m")
+    assert level["verdict"] == "متعارض"  # still referred, not resolved by the clause

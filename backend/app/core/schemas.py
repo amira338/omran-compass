@@ -42,6 +42,7 @@ class Guide(BaseModel):
     file: str | None = None
     source_url: str | None = None
     notes: str | None = None
+    precedence_clause: dict | None = None  # the guide's own statement on precedence {text, article, page}; shown, never applied
 
 
 class Requirement(BaseModel):
