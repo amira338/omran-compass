@@ -1,0 +1,16 @@
+# Fixed comparison rules. Values here are placeholders until real guides are loaded.
+tolerance:
+  height_m: 0.0
+  coverage_ratio: 0.0
+# When two active guides give different limits for the same metric:
+#   same issuing authority + one supersedes the other -> not a conflict (latest wins)
+#   different authorities, values differ             -> متعارض (refer to authority)
+#   text ambiguous / missing numeric value           -> يحتاج تفسير
+metrics:
+  - floors
+  - height_m
+  - coverage_ratio
+  - setback_front_m
+  - setback_side_m
+  - setback_rear_m
+  - parking_per_unit

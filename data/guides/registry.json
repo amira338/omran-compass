@@ -1,0 +1,46 @@
+[
+  {
+    "guide_id": "SAMPLE-RES-2023",
+    "name": "دليل تجريبي - اشتراطات المباني السكنية",
+    "version": "2023.1",
+    "effective_date": "2023-01-01",
+    "supersedes": null,
+    "issuing_authority": "وزارة البلديات والإسكان (عينة)",
+    "applies_to": ["residential", "mixed"],
+    "zone_ids": [],
+    "file": null
+  },
+  {
+    "guide_id": "SAMPLE-RES-2024",
+    "name": "دليل تجريبي - اشتراطات المباني السكنية",
+    "version": "2024.1",
+    "effective_date": "2024-06-01",
+    "supersedes": "SAMPLE-RES-2023",
+    "issuing_authority": "وزارة البلديات والإسكان (عينة)",
+    "applies_to": ["residential", "mixed"],
+    "zone_ids": [],
+    "file": null
+  },
+  {
+    "guide_id": "SAMPLE-WADI-HANIFA",
+    "name": "كود عمراني تجريبي - نطاق وادي حنيفة",
+    "version": "1.0",
+    "effective_date": "2022-03-01",
+    "supersedes": null,
+    "issuing_authority": "الهيئة الملكية لمدينة الرياض (عينة)",
+    "applies_to": ["residential", "commercial", "mixed"],
+    "zone_ids": ["Z-WADI"],
+    "file": null
+  },
+  {
+    "guide_id": "SAMPLE-COM-2024",
+    "name": "دليل تجريبي - اشتراطات المباني التجارية",
+    "version": "2024.1",
+    "effective_date": "2024-01-01",
+    "supersedes": null,
+    "issuing_authority": "أمانة منطقة الرياض (عينة)",
+    "applies_to": ["commercial", "mixed"],
+    "zone_ids": [],
+    "file": null
+  }
+]
