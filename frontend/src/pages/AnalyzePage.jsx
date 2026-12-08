@@ -46,7 +46,7 @@ export default function AnalyzePage() {
           {report.precedence_clauses?.length > 0 && (<>
             <h3>نصوص الأولوية الواردة في الأدلة (للعلم، ولا يطبقها الوكيل)</h3>
             <ul>{report.precedence_clauses.map((c) => (
-              <li key={c.guide_id}>{c.guide_name}، {c.article}، ص{c.page}: «{c.text}»</li>
+              <li key={c.guide_id}>{c.guide_name}، {c.article}، ص{c.page} (ملخص): {c.text}</li>
             ))}</ul>
           </>)}
           <h3>سجل التدقيق</h3>
