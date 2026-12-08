@@ -1,12 +1,14 @@
 """LangGraph pipeline:
-locate_parcel -> select_guides -> retrieve -> extract_requirements -> compare -> report
+locate_parcel -> select_guides -> extract_requirements -> compare -> report
 """
 from typing import TypedDict
 
 from langgraph.graph import END, StateGraph
 
-from app.gis.spatial_join import parcel_geometry, zones_for_parcel
-from app.ingest.versioning import active_guides
+from app.core.schemas import Guide, ProjectType
+from app.gis.spatial_join import parcel_attributes, parcel_geometry, zones_for_parcel
+from app.ingest.requirements_store import requirements_for
+from app.ingest.versioning import active_guides, load_registry
 from app.report.builder import build_report
 from app.rules.engine import classify
 
@@ -14,6 +16,7 @@ from app.rules.engine import classify
 class State(TypedDict, total=False):
     request: dict
     zones: list[str]
+    inputs: dict
     guides: list[dict]
     requirements: list
     findings: list
@@ -25,28 +28,47 @@ def locate_parcel(s: State) -> State:
     r = s["request"]
     parcel = parcel_geometry(r.get("parcel_id"), r.get("lon"), r.get("lat"))
     zones = zones_for_parcel(parcel)
-    return {"zones": zones, "audit": s.get("audit", []) + [f"تقاطع مكاني (EPSG:32638): المناطق {zones}"]}
+    attrs = parcel_attributes(parcel)
+    inputs = {
+        "street_width_m": r.get("street_width_m") or attrs.get("street_width_m"),
+        "unit_area_m2": r.get("unit_area_m2"),
+        "has_courtyard": r.get("has_courtyard"),
+    }
+    return {"zones": zones, "inputs": inputs,
+            "audit": s.get("audit", []) + [f"تقاطع مكاني (EPSG:32638): القطعة تقع في {zones}",
+                                            f"مدخلات المشروع: {inputs}"]}
 
 
 def select_guides(s: State) -> State:
-    guides = active_guides(s["zones"], s["request"]["project_type"])
-    names = [f"{g.name} ({g.version})" for g in guides]
-    return {"guides": [g.model_dump(mode="json") for g in guides],
-            "audit": s["audit"] + [f"الأدلة السارية: {names}"]}
+    pt = ProjectType(s["request"]["project_type"])
+    guides = active_guides(s["zones"], pt)
+    audit = [f"الأدلة السارية: {[f'{g.name} ({g.version})' for g in guides]}"]
+    active_ids = {g.guide_id for g in guides}
+    for g in load_registry():
+        if g.supersedes and g.guide_id in active_ids:
+            audit.append(f"استُبعدت النسخة {g.supersedes} لأن {g.guide_id} ألغتها.")
+    return {"guides": [g.model_dump(mode="json") for g in guides], "audit": s["audit"] + audit}
 
 
 def extract_requirements(s: State) -> State:
-    # TODO: retrieval + LLM structured extraction. Returns [] until guides are indexed.
-    return {"requirements": [], "audit": s["audit"] + ["استخراج الاشتراطات: لم يُنفذ بعد"]}
+    pt = ProjectType(s["request"]["project_type"])
+    reqs, audit = [], []
+    for gd in s["guides"]:
+        r, a = requirements_for(Guide(**gd), pt, s["inputs"])
+        reqs += r
+        audit += a
+    return {"requirements": reqs, "audit": s["audit"] + audit + [f"عدد الاشتراطات المستخرجة: {len(reqs)}"]}
 
 
 def compare(s: State) -> State:
-    return {"findings": classify(s["requirements"])}
+    findings = classify(s["requirements"])
+    return {"findings": findings,
+            "audit": s["audit"] + [f"{f.label}: {f.verdict.value} - {f.reason}" for f in findings]}
 
 
 def report(s: State) -> State:
     pid = s["request"].get("parcel_id") or "point"
-    return {"report": build_report(pid, s["findings"], s["audit"])}
+    return {"report": build_report(pid, s["findings"], s["audit"], s["guides"])}
 
 
 def build_graph():

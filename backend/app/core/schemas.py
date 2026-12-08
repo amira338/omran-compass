@@ -24,8 +24,9 @@ class Verdict(str, Enum):
 class Citation(BaseModel):
     guide_id: str
     guide_name: str
-    article: str
-    page: int
+    article: str  # article / clause number, or section heading when the guide has no numbering
+    page: int  # PDF page index (1-based)
+    printed_page: int | None = None  # page number printed on the page, when it differs
 
 
 class Guide(BaseModel):
@@ -39,6 +40,8 @@ class Guide(BaseModel):
     applies_to: list[ProjectType]
     zone_ids: list[str] = Field(default_factory=list, description="GIS zones the guide covers; empty = city-wide")
     file: str | None = None
+    source_url: str | None = None
+    notes: str | None = None
 
 
 class Requirement(BaseModel):
@@ -69,3 +72,7 @@ class AnalyzeRequest(BaseModel):
     lon: float | None = None
     lat: float | None = None
     project_type: ProjectType
+    # Optional project inputs used by conditional requirements. Kept in memory only.
+    street_width_m: float | None = None  # overrides the parcel layer value
+    unit_area_m2: float | None = None
+    has_courtyard: bool | None = None

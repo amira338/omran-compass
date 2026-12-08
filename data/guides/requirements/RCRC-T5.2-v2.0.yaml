@@ -1,0 +1,53 @@
+# Verified by reading the rendered PDF pages. The guide has no article numbers: article = section heading.
+guide_id: RCRC-T5.2-v2.0
+requirements:
+  - metric: coverage_ratio
+    value: 60
+    operator: "<="
+    when: "not has_courtyard"
+    applies_to: [residential, commercial, mixed]
+    note: "المبنى بدون فناء داخلي"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - ضوابط نسبة تغطية الأرض", page: 9, printed_page: 9}
+  - metric: coverage_ratio
+    value: 75
+    operator: "<="
+    when: "has_courtyard"
+    applies_to: [residential, commercial, mixed]
+    note: "المبنى ذو الفناء الداخلي (فناء لا يقل عن 6% من مساحة الأرض)"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - ضوابط نسبة تغطية الأرض", page: 9, printed_page: 9}
+  - metric: setback_front_m
+    value: 6
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "6 م حد أدنى ويتضمن رصيف المشاة"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 9, printed_page: 9}
+  - metric: setback_rear_m
+    value: 2
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 9, printed_page: 9}
+  - metric: setback_side_m
+    value: 2
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 9, printed_page: 9}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "unit_area_m2 <= 130"
+    applies_to: [residential, mixed]
+    note: "موقف لكل وحدة سكنية مساحتها 130م² أو أقل"
+    citation: {article: "الأحكام العامة - اشتراطات المواقف - أعداد مواقف السيارات", page: 25, printed_page: 25}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    when: "unit_area_m2 > 130"
+    applies_to: [residential, mixed]
+    note: "موقفان لكل وحدة سكنية مساحتها أكبر من 130م²"
+    citation: {article: "الأحكام العامة - اشتراطات المواقف - أعداد مواقف السيارات", page: 25, printed_page: 25}
+  - metric: ground_floor_level_m
+    value: 0.15
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "ارتفاع منسوب الدور الأرضي عن منسوب الرصيف (من جهة الشوارع الرئيسية)"
+    citation: {article: "الارتفاعات - تفصيل ارتفاعات المبنى", page: 15, printed_page: 15}

@@ -23,6 +23,13 @@ def parcel_geometry(parcel_id: str | None, lon: float | None, lat: float | None)
     return pt.to_crs(settings.crs_metric)
 
 
+def parcel_attributes(parcel: gpd.GeoDataFrame) -> dict:
+    row = parcel.iloc[0]
+    attrs = {k: row[k] for k in parcel.columns if k != "geometry"}
+    attrs["area_m2"] = float(parcel.geometry.iloc[0].area)
+    return attrs
+
+
 def zones_for_parcel(parcel: gpd.GeoDataFrame) -> list[str]:
     zones = load_layer("sample_zones.geojson")
     joined = gpd.sjoin(parcel, zones, how="inner", predicate="intersects")

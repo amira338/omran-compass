@@ -1,0 +1,34 @@
+# Verified by reading the rendered PDF pages (the PDF text layer of this file is garbled).
+# page = PDF page index; printed_page = number printed on the page.
+guide_id: MOMAH-RES-2024
+requirements:
+  - metric: coverage_ratio
+    value: 65
+    operator: "<="
+    applies_to: [residential, mixed]
+    note: "نسبة البناء بالدور الأرضي - العمائر السكنية/السكنية التجارية"
+    citation: {article: "البند 2-4 فقرة 1", page: 22, printed_page: 21}
+  - metric: setback_front_m
+    value_expr: "max(street_width_m / 5, 3)"
+    operator: ">="
+    applies_to: [residential, mixed]
+    note: "الارتداد الأمامي خُمس عرض الشارع ولا يقل عن 3م"
+    citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
+  - metric: parking_per_unit
+    value: 1.5
+    operator: ">="
+    applies_to: [residential, mixed]
+    note: "1.5 موقف لكل وحدة سكنية (شقة)"
+    citation: {article: "البند 2-4 فقرة 6", page: 22, printed_page: 21}
+  - metric: ground_floor_level_m
+    value: 1.20
+    operator: "<="
+    applies_to: [residential, mixed]
+    note: "الحد الأقصى لارتفاع أرضية الدور الأرضي عن منتصف الرصيف أمام المدخل"
+    citation: {article: "البند 5-1-5 فقرة 2", page: 26, printed_page: 25}
+  - metric: ground_floor_level_m
+    value: 0.30
+    operator: ">="
+    applies_to: [residential, mixed]
+    note: "الحد الأدنى لارتفاع أرضية الدور الأرضي عن منتصف الرصيف أمام المدخل"
+    citation: {article: "البند 5-1-5 فقرة 2", page: 26, printed_page: 25}

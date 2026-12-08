@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     crs_metric: str = "EPSG:32638"
     chroma_dir: Path = ROOT / "data/index/chroma"
     guides_registry: Path = ROOT / "data/guides/registry.json"
+    requirements_dir: Path = ROOT / "data/guides/requirements"
     gis_dir: Path = ROOT / "data/gis"
     rules_file: Path = Path(__file__).resolve().parents[1] / "rules/rules.yaml"
     embedding_model: str = "BAAI/bge-m3"

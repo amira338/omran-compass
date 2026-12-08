@@ -1,65 +1,86 @@
 [
   {
-    "guide_id": "SAMPLE-RES-2023",
-    "name": "دليل تجريبي - اشتراطات المباني السكنية",
-    "version": "2023.1",
-    "effective_date": "2023-01-01",
+    "guide_id": "MOMAH-RES-2024",
+    "name": "اشتراطات إنشاء المباني السكنية",
+    "version": "1446هـ / 2024",
+    "effective_date": "2024-07-01",
     "supersedes": null,
-    "issuing_authority": "وزارة البلديات والإسكان (عينة)",
+    "issuing_authority": "وزارة البلديات والإسكان",
     "scope": "general",
-    "applies_to": [
-      "residential",
-      "mixed"
-    ],
+    "applies_to": ["residential", "mixed"],
     "zone_ids": [],
-    "file": null
+    "file": "MOMAH_residential_2024.pdf",
+    "source_url": "https://momah.gov.sa/sites/default/files/2024-07/ashtratat%20a%27nsha%20almbany%20alsknyt%20almnshwrt%20%60ly%20mwq%60%20alwzart%20.pdf",
+    "notes": "تاريخ السريان تقريبي (شهر النشر على موقع الوزارة)."
   },
   {
-    "guide_id": "SAMPLE-RES-2024",
-    "name": "دليل تجريبي - اشتراطات المباني السكنية",
-    "version": "2024.1",
-    "effective_date": "2024-06-01",
-    "supersedes": "SAMPLE-RES-2023",
-    "issuing_authority": "وزارة البلديات والإسكان (عينة)",
-    "scope": "general",
-    "applies_to": [
-      "residential",
-      "mixed"
-    ],
-    "zone_ids": [],
-    "file": null
-  },
-  {
-    "guide_id": "SAMPLE-WADI-HANIFA",
-    "name": "كود عمراني تجريبي - نطاق وادي حنيفة",
+    "guide_id": "RCRC-T5.2-v1.0",
+    "name": "الدليل التطبيقي للمقطع المركزي (بالارتداد النظامي) - الكود العمراني لمنطقة وادي حنيفة",
     "version": "1.0",
-    "effective_date": "2022-03-01",
+    "effective_date": "2020-01-01",
     "supersedes": null,
-    "issuing_authority": "الهيئة الملكية لمدينة الرياض (عينة)",
+    "issuing_authority": "الهيئة الملكية لمدينة الرياض",
     "scope": "special",
-    "applies_to": [
-      "residential",
-      "commercial",
-      "mixed"
-    ],
-    "zone_ids": [
-      "Z-WADI"
-    ],
-    "file": null
+    "applies_to": ["residential", "commercial", "mixed"],
+    "zone_ids": ["Z-WH-T5.2"],
+    "file": "T5.2_v1.0.pdf",
+    "source_url": "https://eservices.alriyadh.gov.sa/Documents/BuildingCodes/T5.2%20v1.0.pdf",
+    "notes": "السنة فقط مذكورة على الغلاف."
   },
   {
-    "guide_id": "SAMPLE-COM-2024",
-    "name": "دليل تجريبي - اشتراطات المباني التجارية",
-    "version": "2024.1",
-    "effective_date": "2024-01-01",
+    "guide_id": "RCRC-T5.2-v2.0",
+    "name": "الدليل التطبيقي للمقطع المركزي (بالارتداد النظامي) - الكود العمراني لمنطقة وادي حنيفة",
+    "version": "2.0",
+    "effective_date": "2021-01-01",
+    "supersedes": "RCRC-T5.2-v1.0",
+    "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+    "scope": "special",
+    "applies_to": ["residential", "commercial", "mixed"],
+    "zone_ids": ["Z-WH-T5.2"],
+    "file": "T5.2_v2.0.pdf",
+    "source_url": "https://eservices.alriyadh.gov.sa/Documents/BuildingCodes/T5.2%20v2.0.pdf",
+    "notes": "السنة فقط مذكورة على الغلاف."
+  },
+  {
+    "guide_id": "RCRC-T4.1-v1.0",
+    "name": "الدليل التطبيقي للمقطع الحضري - الكود العمراني لمنطقة وادي حنيفة",
+    "version": "1.0",
+    "effective_date": "2020-01-01",
     "supersedes": null,
-    "issuing_authority": "أمانة منطقة الرياض (عينة)",
-    "scope": "general",
-    "applies_to": [
-      "commercial",
-      "mixed"
-    ],
-    "zone_ids": [],
-    "file": null
+    "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+    "scope": "special",
+    "applies_to": ["residential", "commercial", "mixed"],
+    "zone_ids": ["Z-WH-T4.1"],
+    "file": "T4.1_v1.0.pdf",
+    "source_url": "https://eservices.alriyadh.gov.sa/Documents/BuildingCodes/T4.1%20v1.0.pdf",
+    "notes": "السنة فقط مذكورة على الغلاف."
+  },
+  {
+    "guide_id": "RCRC-T2.1-v1.0",
+    "name": "الدليل التطبيقي لمقطع المزارع (المنطقة الريفية) - الكود العمراني لمنطقة وادي حنيفة",
+    "version": "1.0",
+    "effective_date": "2020-01-01",
+    "supersedes": null,
+    "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+    "scope": "special",
+    "applies_to": ["residential", "commercial", "mixed"],
+    "zone_ids": ["Z-WH-T2.1"],
+    "file": "T2.1_v1.0.pdf",
+    "source_url": "https://eservices.alriyadh.gov.sa/Documents/BuildingCodes/T2.1%20v1.0.pdf",
+    "notes": "السنة فقط مذكورة على الغلاف."
+  },
+  {
+    "guide_id": "RCRC-T2.1-v2.2",
+    "name": "الدليل التطبيقي لمقطع المزارع (المنطقة الريفية) - الكود العمراني لمنطقة وادي حنيفة",
+    "version": "2.2",
+    "effective_date": "2021-01-01",
+    "supersedes": "RCRC-T2.1-v1.0",
+    "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+    "scope": "special",
+    "applies_to": ["residential", "commercial", "mixed"],
+    "zone_ids": ["Z-WH-T2.1"],
+    "file": "T2.1_v2.2.pdf",
+    "source_url": "https://eservices.alriyadh.gov.sa/Documents/BuildingCodes/T2.1%20v2.2.pdf",
+    "notes": "اسم الملف 2.2 والغلاف يذكر الإصدار 2.0 لعام 2021."
   }
 ]
