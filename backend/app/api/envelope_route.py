@@ -1,0 +1,77 @@
+from collections import defaultdict
+
+import geopandas as gpd
+from fastapi import APIRouter, HTTPException
+from shapely.geometry import mapping
+
+from app.agent.graph import build_graph
+from app.core.config import settings
+from app.core.schemas import AnalyzeRequest
+from app.gis.envelope import envelope
+from app.gis.spatial_join import parcel_attributes, parcel_geometry
+
+router = APIRouter()
+_graph = build_graph()
+METRICS = ("setback_front_m", "setback_side_m", "setback_rear_m", "coverage_ratio", "floors", "height_m")
+
+
+def _to_wgs84(geom):
+    return gpd.GeoSeries([geom], crs=settings.crs_metric).to_crs("EPSG:4326").iloc[0]
+
+
+def build_envelopes(req: AnalyzeRequest) -> dict:
+    out = _graph.invoke({"request": req.model_dump(), "audit": []})
+    report = out["report"]
+    parcel_gdf = parcel_geometry(req.parcel_id, req.lon, req.lat)
+    parcel = parcel_gdf.geometry.iloc[0]
+    if parcel.geom_type != "Polygon":
+        raise ValueError("envelope needs a parcel polygon (use parcel_id)")
+    front = parcel_attributes(parcel_gdf).get("front_side") or "S"
+
+    # per guide: its own values (strictest of its own records per metric)
+    per_guide: dict[str, dict] = defaultdict(dict)
+    names = {}
+    for f in report["findings"]:
+        for r in f["requirements"]:
+            if f["metric"] not in METRICS or r["value"] is None:
+                continue
+            gid = r["citation"]["guide_id"]
+            names[gid] = r["citation"]["guide_name"]
+            cur = per_guide[gid].get(f["metric"])
+            stricter = min if f["metric"] in ("coverage_ratio", "floors", "height_m") else max
+            per_guide[gid][f["metric"]] = r["value"] if cur is None else stricter(cur, r["value"])
+
+    features = []
+
+    def add(kind, gid, name, values, extra=None):
+        e = envelope(parcel, front, values)
+        features.append({"type": "Feature", "geometry": mapping(_to_wgs84(e["footprint"])), "properties": {
+            "kind": kind, "guide_id": gid, "guide_name": name, "height_m": e["height_m"],
+            "footprint_area_m2": round(e["footprint_area_m2"], 1),
+            "max_footprint_m2": e["max_footprint_m2"] and round(e["max_footprint_m2"], 1),
+            "values": values, "notes": e["notes"] + (extra or [])}})
+
+    for gid, values in per_guide.items():
+        add("guide", gid, names[gid], values)
+
+    # combined: governing values from the classification; conflicts are listed, not resolved
+    gov, flagged = {}, []
+    for f in report["findings"]:
+        if f["metric"] in METRICS and f["governing_value"] is not None:
+            gov[f["metric"]] = f["governing_value"]
+        if f["verdict"] != "متكامل":
+            flagged.append(f"{f['label']}: {f['verdict']}")
+    add("combined", None, "الغلاف المجمّع (القيم الأشد، استرشادي)", gov,
+        [f"بنود غير محسومة تؤثر على الغلاف: {', '.join(flagged)}"] if flagged else None)
+
+    features.append({"type": "Feature", "geometry": mapping(_to_wgs84(parcel)),
+                     "properties": {"kind": "parcel", "area_m2": round(parcel.area, 1), "front_side": front}})
+    return {"type": "FeatureCollection", "features": features, "disclaimer": report["disclaimer"]}
+
+
+@router.post("/envelope")
+def envelope_endpoint(req: AnalyzeRequest):
+    try:
+        return build_envelopes(req)
+    except ValueError as e:
+        raise HTTPException(400, str(e))

@@ -9,3 +9,9 @@ table { border-collapse: collapse; width: 100%; margin-top: .5rem; background: #
 th, td { border: 1px solid #ddd; padding: .4rem .6rem; text-align: start; }
 footer { margin-top: 2rem; font-size: .85rem; color: #666; }
 .error { color: #b00020; }
+.row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.envelope-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-top: 1rem; }
+.map3d { position: relative; height: 70vh; background: #e9ecef; border-radius: 6px; overflow: hidden; }
+.legend-item { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: .5rem; margin-bottom: .5rem; font-size: .9rem; }
+.swatch { display: inline-block; width: 12px; height: 12px; margin-inline: .4rem; border-radius: 2px; }
+.muted { color: #666; font-size: .8rem; }

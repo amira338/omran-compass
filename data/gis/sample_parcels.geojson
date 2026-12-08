@@ -1,14 +1,121 @@
 {
-  "type": "FeatureCollection",
-  "name": "demo_parcels",
-  "description": "قطع توضيحية مرسومة يدوياً للعرض فقط.",
-  "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
-  "features": [
-    { "type": "Feature", "properties": { "parcel_id": "P-001", "street_width_m": 20, "note": "داخل المقطع المركزي T5.2 ونطاق الرياض" },
-      "geometry": { "type": "Polygon", "coordinates": [[[46.6100,24.7000],[46.6106,24.7000],[46.6106,24.7005],[46.6100,24.7005],[46.6100,24.7000]]] } },
-    { "type": "Feature", "properties": { "parcel_id": "P-002", "street_width_m": 40, "note": "داخل المقطع المركزي T5.2 على شارع عرضه 40م" },
-      "geometry": { "type": "Polygon", "coordinates": [[[46.6200,24.6900],[46.6206,24.6900],[46.6206,24.6905],[46.6200,24.6905],[46.6200,24.6900]]] } },
-    { "type": "Feature", "properties": { "parcel_id": "P-003", "street_width_m": 15, "note": "خارج وادي حنيفة: الدليل العام فقط" },
-      "geometry": { "type": "Polygon", "coordinates": [[[46.7000,24.7000],[46.7006,24.7000],[46.7006,24.7005],[46.7000,24.7005],[46.7000,24.7000]]] } }
-  ]
+ "type": "FeatureCollection",
+ "name": "demo_parcels",
+ "description": "قطع توضيحية مرسومة يدوياً للعرض فقط.",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "P-001",
+    "street_width_m": 20,
+    "note": "داخل المقطع المركزي T5.2 ونطاق الرياض",
+    "front_side": "S"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       46.61,
+       24.7
+      ],
+      [
+       46.6106,
+       24.7
+      ],
+      [
+       46.6106,
+       24.7005
+      ],
+      [
+       46.61,
+       24.7005
+      ],
+      [
+       46.61,
+       24.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "P-002",
+    "street_width_m": 40,
+    "note": "داخل المقطع المركزي T5.2 على شارع عرضه 40م",
+    "front_side": "S"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       46.62,
+       24.69
+      ],
+      [
+       46.6206,
+       24.69
+      ],
+      [
+       46.6206,
+       24.6905
+      ],
+      [
+       46.62,
+       24.6905
+      ],
+      [
+       46.62,
+       24.69
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "P-003",
+    "street_width_m": 15,
+    "note": "خارج وادي حنيفة: الدليل العام فقط",
+    "front_side": "S"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       46.7,
+       24.7
+      ],
+      [
+       46.7006,
+       24.7
+      ],
+      [
+       46.7006,
+       24.7005
+      ],
+      [
+       46.7,
+       24.7005
+      ],
+      [
+       46.7,
+       24.7
+      ]
+     ]
+    ]
+   }
+  }
+ ]
 }

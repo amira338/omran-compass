@@ -32,3 +32,15 @@ requirements:
     applies_to: [residential, mixed]
     note: "الحد الأدنى لارتفاع أرضية الدور الأرضي عن منتصف الرصيف أمام المدخل"
     citation: {article: "البند 5-1-5 فقرة 2", page: 26, printed_page: 25}
+  - metric: setback_side_m
+    value: 2
+    operator: ">="
+    applies_to: [residential, mixed]
+    note: "الارتداد من المجاورين 2م للمباني خمسة أدوار فأقل (3م لأكثر من خمسة أدوار)"
+    citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
+  - metric: setback_rear_m
+    value: 2
+    operator: ">="
+    applies_to: [residential, mixed]
+    note: "الارتداد من المجاورين 2م للمباني خمسة أدوار فأقل (3م لأكثر من خمسة أدوار)"
+    citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
