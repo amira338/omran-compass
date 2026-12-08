@@ -10,6 +10,11 @@ class ProjectType(str, Enum):
     mixed = "mixed"
 
 
+class GuideScope(str, Enum):
+    general = "general"   # city-wide / national guide
+    special = "special"   # area-specific code (e.g. Wadi Hanifa)
+
+
 class Verdict(str, Enum):
     consistent = "متكامل"
     conflicting = "متعارض"
@@ -30,21 +35,31 @@ class Guide(BaseModel):
     effective_date: date
     supersedes: str | None = None
     issuing_authority: str
+    scope: GuideScope = GuideScope.general
     applies_to: list[ProjectType]
-    zone_ids: list[str] = Field(default_factory=list, description="GIS zones the guide covers")
+    zone_ids: list[str] = Field(default_factory=list, description="GIS zones the guide covers; empty = city-wide")
     file: str | None = None
 
 
 class Requirement(BaseModel):
-    metric: str  # floors | height_m | coverage_ratio | setback_front_m | setback_side_m | setback_rear_m | parking_per_unit
-    value: float
-    operator: str = "<="  # <=, >=, =
+    metric: str  # key from rules.yaml
+    value: float | None = None  # None = text exists but no clear number
+    operator: str | None = None  # "<=", ">=", "="; None -> derived from the metric kind
+    scope: GuideScope = GuideScope.general
+    issuing_authority: str | None = None
+    ambiguous: bool = False  # set by extraction when the wording is conditional or unclear
+    note: str | None = None
     citation: Citation
 
 
 class Finding(BaseModel):
     metric: str
+    label: str
     verdict: Verdict
+    governing_value: float | None = None  # value that applies (advisory), when one can be determined
+    governing_citation: Citation | None = None
+    allowed_min: float | None = None
+    allowed_max: float | None = None
     requirements: list[Requirement]
     reason: str  # audit-trail explanation
 

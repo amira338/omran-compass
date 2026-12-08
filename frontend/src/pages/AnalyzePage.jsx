@@ -32,9 +32,9 @@ export default function AnalyzePage() {
           <ol>{report.audit_trail.map((a, i) => <li key={i}>{a}</li>)}</ol>
           <h3>النتائج</h3>
           <table>
-            <thead><tr><th>الاشتراط</th><th>التصنيف</th><th>السبب</th></tr></thead>
+            <thead><tr><th>الاشتراط</th><th>القيمة المطبقة (استرشادية)</th><th>التصنيف</th><th>السبب</th></tr></thead>
             <tbody>{report.findings.map((f) => (
-              <tr key={f.metric}><td>{f.metric}</td><td>{f.verdict}</td><td>{f.reason}</td></tr>
+              <tr key={f.metric}><td>{f.label}</td><td>{f.governing_value ?? '-'}</td><td>{f.verdict}</td><td>{f.reason}</td></tr>
             ))}</tbody>
           </table>
         </>

@@ -6,7 +6,11 @@
     "effective_date": "2023-01-01",
     "supersedes": null,
     "issuing_authority": "وزارة البلديات والإسكان (عينة)",
-    "applies_to": ["residential", "mixed"],
+    "scope": "general",
+    "applies_to": [
+      "residential",
+      "mixed"
+    ],
     "zone_ids": [],
     "file": null
   },
@@ -17,7 +21,11 @@
     "effective_date": "2024-06-01",
     "supersedes": "SAMPLE-RES-2023",
     "issuing_authority": "وزارة البلديات والإسكان (عينة)",
-    "applies_to": ["residential", "mixed"],
+    "scope": "general",
+    "applies_to": [
+      "residential",
+      "mixed"
+    ],
     "zone_ids": [],
     "file": null
   },
@@ -28,8 +36,15 @@
     "effective_date": "2022-03-01",
     "supersedes": null,
     "issuing_authority": "الهيئة الملكية لمدينة الرياض (عينة)",
-    "applies_to": ["residential", "commercial", "mixed"],
-    "zone_ids": ["Z-WADI"],
+    "scope": "special",
+    "applies_to": [
+      "residential",
+      "commercial",
+      "mixed"
+    ],
+    "zone_ids": [
+      "Z-WADI"
+    ],
     "file": null
   },
   {
@@ -39,7 +54,11 @@
     "effective_date": "2024-01-01",
     "supersedes": null,
     "issuing_authority": "أمانة منطقة الرياض (عينة)",
-    "applies_to": ["commercial", "mixed"],
+    "scope": "general",
+    "applies_to": [
+      "commercial",
+      "mixed"
+    ],
     "zone_ids": [],
     "file": null
   }

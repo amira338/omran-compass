@@ -1,16 +1,21 @@
-# Fixed comparison rules. Values here are placeholders until real guides are loaded.
-tolerance:
-  height_m: 0.0
-  coverage_ratio: 0.0
-# When two active guides give different limits for the same metric:
-#   same issuing authority + one supersedes the other -> not a conflict (latest wins)
-#   different authorities, values differ             -> متعارض (refer to authority)
-#   text ambiguous / missing numeric value           -> يحتاج تفسير
+# Fixed comparison rules for numeric requirements.
+# kind: max  -> the guide sets an upper limit (stricter = smaller value)
+# kind: min  -> the guide sets a lower limit (stricter = larger value)
+tolerance: 0.001   # values closer than this are treated as equal
+
 metrics:
-  - floors
-  - height_m
-  - coverage_ratio
-  - setback_front_m
-  - setback_side_m
-  - setback_rear_m
-  - parking_per_unit
+  floors:            {kind: max, label: "عدد الأدوار",       unit: "دور"}
+  height_m:          {kind: max, label: "الارتفاع",          unit: "م"}
+  coverage_ratio:    {kind: max, label: "نسبة البناء",       unit: "%"}
+  setback_front_m:   {kind: min, label: "الارتداد الأمامي",  unit: "م"}
+  setback_side_m:    {kind: min, label: "الارتداد الجانبي",  unit: "م"}
+  setback_rear_m:    {kind: min, label: "الارتداد الخلفي",   unit: "م"}
+  parking_per_unit:  {kind: min, label: "المواقف لكل وحدة",  unit: "موقف"}
+
+# Classification policy (applied in order, per metric, across the guides in force):
+# 1. any value missing or flagged ambiguous            -> يحتاج تفسير من الجهة المختصة
+# 2. exact (=) values differ, or lower bound > upper    -> متعارض (cannot satisfy both; refer)
+# 3. a special-scope guide is MORE permissive than a
+#    general guide on the same metric                   -> يحتاج تفسير (does special override general? authority decides)
+# 4. otherwise                                          -> متكامل (the stricter value applies)
+# Superseded versions are removed earlier (ingest/versioning.py) and never reach this step.
