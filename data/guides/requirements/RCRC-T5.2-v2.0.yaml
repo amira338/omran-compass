@@ -51,3 +51,9 @@ requirements:
     applies_to: [residential, commercial, mixed]
     note: "ارتفاع منسوب الدور الأرضي عن منسوب الرصيف (من جهة الشوارع الرئيسية)"
     citation: {article: "الارتفاعات - تفصيل ارتفاعات المبنى", page: 15, printed_page: 15}
+  - metric: floors
+    value: 2
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "دوران + ملاحق علوية 50%، أو أرضي + ميزانين + ملاحق علوية 50%"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - عدد الأدوار المسموح بها", page: 9, printed_page: 9}

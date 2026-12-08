@@ -35,3 +35,12 @@ Python, FastAPI, LangGraph, GeoPandas (EPSG:32638), ChromaDB, BM25, bge-m3, bge-
 
 ## التقييم
 10 أسئلة ذهبية، دقة الاستشهاد (الدليل + المادة + الصفحة)، و3 إلى 4 حالات تعارض معروفة. انظر `eval/`.
+
+## استخراج الاشتراطات وقياس دقته
+
+```bash
+cd backend
+python -m app.ingest.extract --method rules     # مستخرج أساسي بالقواعد، بدون نموذج لغوي
+python -m app.ingest.extract --method llm       # Claude يقرأ صورة كل صفحة ونصها (ant auth login أو ANTHROPIC_API_KEY)
+python ../eval/eval_extraction.py rules         # الاستدعاء والدقة مقابل data/guides/requirements
+```
