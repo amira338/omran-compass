@@ -5,8 +5,9 @@ import { TileLayer } from '@deck.gl/geo-layers'
 import { getEnvelope } from '../api/client'
 import { Field, ProjectTypeSelect, VerdictTiles, typeLabel } from '../components/ui'
 
-const GUIDE_COLORS = [[31, 78, 95], [184, 100, 58], [92, 107, 160], [47, 125, 87]]
-const COMBINED_COLOR = [179, 54, 43]
+// brand-derived: palm green, ochre, slate; the combined envelope is Najdi clay
+const GUIDE_COLORS = [[63, 107, 74], [201, 138, 46], [88, 98, 150], [134, 181, 141]]
+const COMBINED_COLOR = [176, 96, 52]
 const BASEMAPS = {
   imagery: { label: 'صورة جوية', maxZoom: 19,
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -140,7 +141,7 @@ export default function EnvelopePage() {
           {data && (
             <div className="overlay top">
               <b>كيف تقرأ العرض</b>
-              <div className="muted">الأحمر: الغلاف المجمّع (استرشادي). أخفِه لتقارن أغلفة الأدلة.<br />الدليل الذي لا يحدد ارتفاعاً يظهر مسطحاً.</div>
+              <div className="muted">البني الطيني: الغلاف المجمّع (استرشادي). أخفِه لتقارن أغلفة الأدلة.<br />الدليل الذي لا يحدد ارتفاعاً يظهر مسطحاً.</div>
             </div>
           )}
           <div className="overlay basemap-switch">

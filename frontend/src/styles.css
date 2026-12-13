@@ -1,22 +1,47 @@
 /* بوصلة العمران - design tokens */
 :root {
   --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-  --ink: #1d2733;          /* main text */
-  --ink-2: #536170;        /* secondary text */
-  --ink-3: #8a96a3;        /* muted */
-  --bg: #f4f1ec;           /* warm paper */
-  --surface: #ffffff;
-  --surface-2: #faf8f4;
-  --line: #e3ddd3;
-  --primary: #1f4e5f;      /* deep teal-blue */
-  --primary-ink: #ffffff;
-  --primary-soft: #e3eef1;
-  --accent: #b8643a;       /* mud-brick terracotta */
-  --ok: #2f7d57;   --ok-soft: #e4f2ea;
-  --warn: #a86a12; --warn-soft: #fbf0dc;
-  --bad: #b3362b;  --bad-soft: #f9e3e0;
+  color-scheme: light;
+  --ink: #3b2a1e;          /* main text (dark mud) */
+  --ink-2: #6b5442;        /* secondary text */
+  --ink-3: #7a6450;        /* muted */
+  --bg: #f5eee2;           /* sand */
+  --surface: #fffbf4;
+  --surface-2: #faf3e8;
+  --line: #e4d6c0;
+  --primary: #9c5b34;      /* Najdi clay */
+  --primary-ink: #fffbf4;
+  --primary-soft: #efe3d1;
+  --accent: #3f6b4a;       /* palm green */
+  --ok: #2e7d4f;   --ok-soft: #e3f0e6;
+  --warn: #9a5b00; --warn-soft: #fbebcb;
+  --bad: #b3261e;  --bad-soft: #f8dedb;
+  --map-bg: #eadfcc;
+  --overlay-bg: rgba(255, 251, 244, .95);
   --radius: 10px;
-  --shadow: 0 1px 2px rgba(29, 39, 51, .06), 0 4px 14px rgba(29, 39, 51, .05);
+  --shadow: 0 1px 2px rgba(59, 42, 30, .07), 0 4px 14px rgba(59, 42, 30, .06);
+}
+
+/* dark mode: follows the system unless the user picks a theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f2e8da;
+  --ink-2: #d4c4ae;
+  --ink-3: #bca88f;
+  --bg: #1f1813;
+  --surface: #2a211a;
+  --surface-2: #30261e;
+  --line: #3e3127;
+  --primary: #d08a5c;
+  --primary-ink: #1f1813;
+  --primary-soft: #3d2e22;
+  --accent: #86b58d;
+  --ok: #6cc38f;   --ok-soft: #1f3527;
+  --warn: #e8ae48; --warn-soft: #3b2d14;
+  --bad: #f07a6e;  --bad-soft: #3f201c;
+  --map-bg: #251d17;
+  --overlay-bg: rgba(42, 33, 26, .95);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
 }
 
 * { box-sizing: border-box; }
@@ -28,7 +53,13 @@ h1, h2, h3 { margin: 0; line-height: 1.3; }
 .shell { min-height: 100%; display: flex; flex-direction: column; }
 .topbar { display: flex; align-items: center; gap: 2rem; padding: .7rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
 .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: inherit; }
-.brand-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--primary); display: grid; place-items: center; }
+.brand-mark { width: 40px; height: 40px; display: grid; place-items: center; flex-shrink: 0; }
+.brand-mark .lg-p { fill: var(--primary); }
+.brand-mark .lg-a { fill: var(--accent); }
+.brand-mark .lg-ring { fill: none; stroke: var(--primary); }
+.brand-mark .lg-hub { fill: var(--surface); stroke: var(--primary); }
+.theme-toggle { margin-inline-start: auto; font: inherit; font-size: .85rem; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: .4rem .8rem; cursor: pointer; }
+.theme-toggle:hover { color: var(--ink); border-color: var(--primary); }
 .brand-name { font-weight: 700; font-size: 1.1rem; }
 .brand-sub { font-size: .78rem; color: var(--ink-3); }
 .tabs { display: flex; gap: .25rem; }
@@ -99,8 +130,8 @@ details.audit ol { margin: .6rem 0 0; padding-inline-start: 1.2rem; font-size: .
 /* envelope workspace */
 .workspace { display: grid; grid-template-columns: 380px 1fr; flex: 1; min-height: calc(100vh - 110px); }
 .panel { background: var(--surface-2); border-inline-end: 1px solid var(--line); padding: 1rem; overflow-y: auto; max-height: calc(100vh - 110px); }
-.viewport { position: relative; background: #dfe3e6; }
-.overlay { position: absolute; background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); font-size: .8rem; padding: .5rem .7rem; }
+.viewport { position: relative; background: var(--map-bg); }
+.overlay { position: absolute; background: var(--overlay-bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); font-size: .8rem; padding: .5rem .7rem; }
 .overlay.top { top: 12px; inset-inline-start: 12px; }
 .overlay.bottom { bottom: 8px; inset-inline-end: 8px; font-size: .7rem; color: var(--ink-3); padding: .2rem .5rem; }
 .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); text-align: center; padding: 2rem; }
@@ -112,7 +143,7 @@ details.audit ol { margin: .6rem 0 0; padding-inline-start: 1.2rem; font-size: .
 .layer.off { opacity: .55; }
 .basemap-switch { top: 12px; inset-inline-end: 12px; display: flex; gap: 2px; padding: 3px; }
 .basemap-switch button { font: inherit; font-size: .8rem; border: 0; background: transparent; padding: .3rem .7rem; border-radius: 6px; cursor: pointer; color: var(--ink-2); }
-.basemap-switch button.on { background: var(--primary); color: #fff; }
+.basemap-switch button.on { background: var(--primary); color: var(--primary-ink); }
 .grid-2 > * { min-width: 0; }
 .field input, .field select { width: 100%; }
 .cite-val { display: inline-block; min-width: 3.2rem; color: var(--ink); }
