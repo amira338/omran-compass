@@ -5,18 +5,17 @@ import EnvelopePage from './pages/EnvelopePage'
 import GuidesPage from './pages/GuidesPage'
 
 function BrandMark() {
-  // compass rose framed by Najdi crenellation triangles; colors follow the theme tokens
+  // compass needle pointing at a land parcel; colors follow the theme tokens
   return (
     <span className="brand-mark" aria-hidden="true">
       <svg width="40" height="40" viewBox="0 0 64 64">
-        <path className="lg-p" d="M29.1 8.2L32 1.5L34.9 8.2ZM41.4 9.9L47.2 5.6L46.4 12.8ZM51.2 17.6L58.4 16.8L54.1 22.6ZM55.8 29.1L62.5 32L55.8 34.9ZM54.1 41.4L58.4 47.2L51.2 46.4ZM46.4 51.2L47.2 58.4L41.4 54.1ZM34.9 55.8L32 62.5L29.1 55.8ZM22.6 54.1L16.8 58.4L17.6 51.2ZM12.8 46.4L5.6 47.2L9.9 41.4ZM8.2 34.9L1.5 32L8.2 29.1ZM9.9 22.6L5.6 16.7L12.8 17.6ZM17.6 12.8L16.7 5.6L22.6 9.9Z" />
-        <circle className="lg-ring" cx="32" cy="32" r="22" strokeWidth="2.5" />
-        <circle className="lg-ring" cx="32" cy="32" r="17.5" strokeWidth="1" strokeDasharray="2 2.6" />
-        <path className="lg-p" d="M32 13L36 32L28 32Z" />
-        <path className="lg-a" d="M32 51L36 32L28 32Z" />
-        <path className="lg-a" d="M45 32L32 35L32 29Z" opacity=".55" />
-        <path className="lg-a" d="M19 32L32 35L32 29Z" opacity=".55" />
-        <circle className="lg-hub" cx="32" cy="32" r="2.6" strokeWidth="1.4" />
+        <circle className="lg-ring" cx="32" cy="32" r="27" strokeWidth="1.8" />
+        <path className="lg-ring" d="M32 3V9M32 55V61M3 32H9M55 32H61" strokeWidth="1.8" strokeLinecap="round" />
+        <path className="lg-parcel" d="M15 42L30 37.5L34.5 49L19.5 53.5Z" strokeWidth="1.6" strokeLinejoin="round" />
+        <path className="lg-ring-a" d="M17.5 47.5L32 43.2" strokeWidth=".9" strokeDasharray="1.6 1.6" />
+        <path className="lg-p" d="M27 42L36.7 31.7L31.3 28.3Z" />
+        <path className="lg-t" d="M41 19L36.7 31.7L31.3 28.3Z" />
+        <circle className="lg-hub" cx="34" cy="30" r="2.4" strokeWidth="1.4" />
       </svg>
     </span>
   )
