@@ -89,6 +89,7 @@ export default function AnalyzePage() {
                   فتأكد من انطباق الدليل الخاص على القطعة من الهيئة الملكية لمدينة الرياض قبل الاعتماد عليه.
                 </div>
               )}
+              {report.newer_versions?.map((n) => <div key={n.newer_id} className="alert info">{n.message}</div>)}
               <div className="card"><VerdictTiles counts={counts} /></div>
 
               <div className="card" style={{ padding: 0, overflow: 'hidden' }}>

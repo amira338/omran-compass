@@ -3,7 +3,7 @@ import json
 from datetime import date
 
 from app.core.config import settings
-from app.core.schemas import Guide, ProjectType
+from app.core.schemas import Guide, GuideStatus, ProjectType
 
 
 def load_registry() -> list[Guide]:
@@ -17,9 +17,11 @@ def save_registry(guides: list[Guide]) -> None:
 
 
 def active_guides(zone_ids: list[str], project_type: ProjectType, on: date | None = None) -> list[Guide]:
-    """Latest approved version per guide lineage, effective on the given date."""
+    """Latest approved version per guide lineage, effective on the given date.
+    Only verified guides (requirements extracted and checked) take part in the analysis."""
     on = on or date.today()
-    guides = [g for g in load_registry() if g.effective_date <= on]
+    guides = [g for g in load_registry() if g.status == GuideStatus.verified
+              and g.effective_date is not None and g.effective_date <= on]
     superseded = {g.supersedes for g in guides if g.supersedes}
     return [
         g for g in guides

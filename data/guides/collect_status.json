@@ -1,0 +1,159 @@
+{
+ "RCRC-WH-T3.1-2025": {
+  "ok": true,
+  "file": "RCRC-WH-T3.1-2025.pdf",
+  "size_mb": 26.5,
+  "sha256": "caf0b574326dee7f9c3727510377fe2d464f122fed23eb480cee63530640cc0a",
+  "pages": 38
+ },
+ "RCRC-WH-T3.2-2025": {
+  "ok": true,
+  "file": "RCRC-WH-T3.2-2025.pdf",
+  "size_mb": 28.0,
+  "sha256": "b5d17497a6db896d899adee1d8af3aa7c8d2d6ccd88f402abe5c13214dcd1ebe",
+  "pages": 40
+ },
+ "RCRC-WH-T4.1-2025": {
+  "ok": true,
+  "file": "RCRC-WH-T4.1-2025.pdf",
+  "size_mb": 6.2,
+  "sha256": "5eea120c2fe8255abf14dc967d13828c585cf18729da8ac64e27172bf4be6e93",
+  "pages": 99
+ },
+ "RCRC-WH-T4.2-2025": {
+  "ok": true,
+  "file": "RCRC-WH-T4.2-2025.pdf",
+  "size_mb": 38.0,
+  "sha256": "544363c494d6a1b036fe8c61711a972cfb54a5848c8ce7acaab5baad33d9abb4",
+  "pages": 99
+ },
+ "RCRC-WH-T5.1-2024": {
+  "ok": false,
+  "error": "HTTP Error 502: Bad Gateway",
+  "url": "https://hanifaurbancode.rcrc.gov.sa/wp-content/uploads/2024/11/T5.1.pdf"
+ },
+ "RCRC-WH-T5.2-2024": {
+  "ok": true,
+  "file": "RCRC-WH-T5.2-2024.pdf",
+  "size_mb": 22.7,
+  "sha256": "d5cd64161371d8e2fe1c00bc62d9628c31ce2bfbcb86dc6be686ea80365ffcfb",
+  "pages": 38
+ },
+ "RCRC-RUC-VILLA-A": {
+  "ok": true,
+  "file": "RCRC-RUC-VILLA-A.pdf",
+  "size_mb": 18.3,
+  "sha256": "57a186905b7398b433f8c884492cdf1fd9ed1e37e74a9df72170703148720f36",
+  "pages": 43
+ },
+ "RCRC-RUC-VILLA-B": {
+  "ok": true,
+  "file": "RCRC-RUC-VILLA-B.pdf",
+  "size_mb": 16.0,
+  "sha256": "d041da5b546fcee1451dddab98c5d79063284898cece736b92c54b1f42dfe8ce",
+  "pages": 43
+ },
+ "RCRC-RUC-VILLA-C": {
+  "ok": true,
+  "file": "RCRC-RUC-VILLA-C.pdf",
+  "size_mb": 16.4,
+  "sha256": "18a3cf55b800d3ab62fdca5eb78be00e90815fc3e2fd9dc1ee54f92e502877d8",
+  "pages": 43
+ },
+ "RCRC-RUC-VILLA-D": {
+  "ok": true,
+  "file": "RCRC-RUC-VILLA-D.pdf",
+  "size_mb": 15.9,
+  "sha256": "92071b414851162fdfc27a1b4b7bde140920716f033a73d21fcdfb61d1c3738c",
+  "pages": 43
+ },
+ "RCRC-METRO-UDM": {
+  "ok": false,
+  "error": "رابط صفحة فقط، لا يوجد رابط مباشر للملف",
+  "page_url": "https://www.rcrc.gov.sa/en/publications/metro-urban-design-and-streetscape-manual/"
+ },
+ "SBD-T3.1-v1.3": {
+  "ok": true,
+  "file": "SBD-T3.1-v1.3.pdf",
+  "size_mb": 21.5,
+  "sha256": "f7979b909e4473af00456706e904db54beeaa81463e0f7ed42b5e798765e63dd",
+  "pages": 34
+ },
+ "SBD-T3.2-v1.3": {
+  "ok": true,
+  "file": "SBD-T3.2-v1.3.pdf",
+  "size_mb": 21.4,
+  "sha256": "4f5ea49da7291ff728e106454bc6f325ebcc64429bed14e98906cb710012b895",
+  "pages": 36
+ },
+ "SBD-T4.1-v1.3": {
+  "ok": true,
+  "file": "SBD-T4.1-v1.3.pdf",
+  "size_mb": 23.7,
+  "sha256": "a3b8f4b553d1441c7ab71dea3f7d8a953d3cb5078d20dc1af295b96342562284",
+  "pages": 36
+ },
+ "SBD-T4.2-v1.3": {
+  "ok": true,
+  "file": "SBD-T4.2-v1.3.pdf",
+  "size_mb": 23.6,
+  "sha256": "53c8dbaae88a82620e57c5e9f1a25d1a2155ed1e287b215b17818eab8bfb206d",
+  "pages": 44
+ },
+ "SBD-T5.1-v1.3": {
+  "ok": true,
+  "file": "SBD-T5.1-v1.3.pdf",
+  "size_mb": 23.8,
+  "sha256": "0a0f02d34c2ddf0555e83a0b069700057eafa44577e843a19b3541d34e372317",
+  "pages": 40
+ },
+ "SBD-T5.2-v1.3": {
+  "ok": true,
+  "file": "SBD-T5.2-v1.3.pdf",
+  "size_mb": 24.1,
+  "sha256": "f05d6f4faae7178ed66d8b30976bebb48132abdab538aee21c3d51b6faec068a",
+  "pages": 40
+ },
+ "MOMAH-RES-2025-11": {
+  "ok": true,
+  "file": "MOMAH-RES-2025-11.pdf",
+  "size_mb": 26.7,
+  "sha256": "628328697d8c0576a5313ffec97e65033949056b63b32851dcc09e35799e1f54",
+  "pages": 48
+ },
+ "MOMAH-OFFICES-2024": {
+  "ok": true,
+  "file": "MOMAH-OFFICES-2024.pdf",
+  "size_mb": 4.2,
+  "sha256": "4cf01447dd019fc721c2691c2eef7c99361d491ac0470fe81cad62cfeefa630a",
+  "pages": 38
+ },
+ "MOMAH-MALLS-2024": {
+  "ok": true,
+  "file": "MOMAH-MALLS-2024.pdf",
+  "size_mb": 4.6,
+  "sha256": "9f03f8a0f06f1e5b2c3da34725bc5fde04d08d18f112f2e8adfc6eb64f290798",
+  "pages": 36
+ },
+ "MOMAH-TOWERS-2023": {
+  "ok": true,
+  "file": "MOMAH-TOWERS-2023.pdf",
+  "size_mb": 1.1,
+  "sha256": "120584441ef6b02184eb3054f0f7b896d82feb1c064fad68ee3987a5a2c23887",
+  "pages": 17
+ },
+ "MOMAH-PARKING-2023": {
+  "ok": true,
+  "file": "MOMAH-PARKING-2023.pdf",
+  "size_mb": 2.4,
+  "sha256": "5ca68ce89a4b38af460fc437e20608c5e86eb35791ad1a8e19ac5d99a9356d8f",
+  "pages": 33
+ },
+ "MOMAH-ROADS-BUILDINGS-LAW": {
+  "ok": true,
+  "file": "MOMAH-ROADS-BUILDINGS-LAW.pdf",
+  "size_mb": 0.9,
+  "sha256": "b26d43bc97b383f0d1f2811d114bd4e4eb4732146861d3afce44aabe90ffdada",
+  "pages": 26
+ }
+}

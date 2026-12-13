@@ -55,6 +55,11 @@ def add_guide(guide: Guide):
     guides = load_registry()
     if any(g.guide_id == guide.guide_id for g in guides):
         raise HTTPException(409, "guide_id exists")
+    # A guide enters the analysis only once its requirements are extracted and checked
+    from app.core.config import settings
+    from app.core.schemas import GuideStatus
+    if not (settings.requirements_dir / f"{guide.guide_id}.yaml").exists():
+        guide.status = GuideStatus.collected
     save_registry(guides + [guide])
     # TODO: trigger PDF parsing + reindex for this guide
     return guide

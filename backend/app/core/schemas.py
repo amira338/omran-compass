@@ -31,12 +31,18 @@ class Citation(BaseModel):
     printed_page: int | None = None  # page number printed on the page, when it differs
 
 
+class GuideStatus(str, Enum):
+    verified = "verified"    # requirements extracted and checked page by page; used in analysis
+    collected = "collected"  # official file downloaded and registered; not yet extracted, not used in analysis
+    unavailable = "unavailable"  # listed, but the official file could not be fetched
+
+
 class Guide(BaseModel):
     guide_id: str
     name: str
     short_name: str | None = None
     version: str
-    effective_date: date
+    effective_date: date | None = None  # None = not yet confirmed from the document itself
     supersedes: str | None = None
     issuing_authority: str
     scope: GuideScope = GuideScope.general
@@ -46,6 +52,10 @@ class Guide(BaseModel):
     source_url: str | None = None
     notes: str | None = None
     precedence_clause: dict | None = None  # the guide's own statement on precedence {text, article, page}; shown, never applied
+    status: GuideStatus = GuideStatus.verified
+    area: str | None = None  # where a special guide applies, in words (until its GIS zone exists)
+    pages: int | None = None
+    related_versions: list[str] = Field(default_factory=list, description="other files of the same guide; link only, not supersession")
 
 
 class Requirement(BaseModel):

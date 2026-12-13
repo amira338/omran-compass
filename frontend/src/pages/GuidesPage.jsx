@@ -16,8 +16,15 @@ export default function GuidesPage() {
   const toggleType = (t) => setForm({ ...form, applies_to: form.applies_to.includes(t)
     ? form.applies_to.filter((x) => x !== t) : [...form.applies_to, t] })
 
-  const superseded = new Set(guides.map((g) => g.supersedes).filter(Boolean))
-  const sorted = [...guides].sort((a, b) => a.name.localeCompare(b.name, 'ar') || b.effective_date.localeCompare(a.effective_date))
+  const verified = (g) => (g.status ?? 'verified') === 'verified'
+  // cancelled = superseded by a verified version; a newer version that is only collected is shown as a notice
+  const superseded = new Set(guides.filter(verified).map((g) => g.supersedes).filter(Boolean))
+  const newerPending = new Set(guides.filter((g) => !verified(g)).map((g) => g.supersedes).filter(Boolean))
+  const ORDER = { verified: 0, collected: 1, unavailable: 2 }
+  const sorted = [...guides].sort((a, b) => (ORDER[a.status] ?? 0) - (ORDER[b.status] ?? 0)
+    || a.issuing_authority.localeCompare(b.issuing_authority, 'ar') || a.name.localeCompare(b.name, 'ar')
+    || (b.effective_date ?? '').localeCompare(a.effective_date ?? ''))
+  const count = (st) => guides.filter((g) => (g.status ?? 'verified') === st).length
 
   const submit = async (e) => {
     e.preventDefault()
@@ -32,7 +39,10 @@ export default function GuidesPage() {
     <main className="page">
       <div className="page-head">
         <h2>الأدلة والنسخ</h2>
-        <p>سجل الأدلة المعتمدة، وأي نسخة سارية وأي نسخة أُلغيت.</p>
+        <p>سجل الأدلة، وأي نسخة سارية وأي نسخة أُلغيت.
+          {' '}<b>{count('verified')}</b> مستخرج ومُتحقق منه ويدخل في التحليل،
+          {' '}<b>{count('collected')}</b> مجموع من مصدره الرسمي بانتظار الاستخراج،
+          {' '}<b>{count('unavailable')}</b> تعذّر تنزيله.</p>
       </div>
       <div className="split" style={{ gridTemplateColumns: '1fr 340px' }}>
         <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
@@ -41,14 +51,19 @@ export default function GuidesPage() {
             <tbody>
               {sorted.map((g) => (
                 <tr key={g.guide_id}>
-                  <td><b>{g.name}</b><div className="muted">{g.issuing_authority} · <bdi dir="ltr">{g.guide_id}</bdi></div></td>
+                  <td><b>{g.name}</b><div className="muted">{g.issuing_authority}{g.area && g.scope === 'special' ? ` · ${g.area}` : ''} · <bdi dir="ltr">{g.guide_id}</bdi>
+                    {g.pages ? ` · ${g.pages} صفحة` : ''}
+                    {g.source_url && <> · <a className="link" href={g.source_url} target="_blank" rel="noreferrer">المصدر الرسمي ↗</a></>}</div></td>
                   <td className="num nowrap">{g.version}</td>
-                  <td className="num nowrap"><bdi dir="ltr">{g.effective_date}</bdi></td>
+                  <td className="num nowrap">{g.effective_date ? <bdi dir="ltr">{g.effective_date}</bdi> : <span className="muted">لم يُتحقق بعد</span>}</td>
                   <td>
-                    {superseded.has(g.guide_id)
-                      ? <span className="badge bad">ملغى</span>
+                    {g.status === 'collected' ? <span className="badge warn">بانتظار الاستخراج</span>
+                      : g.status === 'unavailable' ? <span className="badge plain">تعذّر التنزيل</span>
+                      : superseded.has(g.guide_id) ? <span className="badge bad">ملغى</span>
                       : <span className="badge ok">ساري</span>}
-                    {g.supersedes && <div className="muted">يلغي <bdi dir="ltr">{g.supersedes}</bdi></div>}
+                    {verified(g) && !superseded.has(g.guide_id) && newerPending.has(g.guide_id) && <div className="muted">يوجد إصدار أحدث بانتظار الاستخراج</div>}
+                    {g.notes && !verified(g) && <div className="muted">{g.notes}</div>}
+                    {g.supersedes && <div className="muted">{verified(g) ? 'يلغي' : 'أحدث من'} <bdi dir="ltr">{g.supersedes}</bdi></div>}
                   </td>
                   <td><span className="badge plain">{g.scope === 'special' ? 'خاص' : 'عام'}</span></td>
                 </tr>

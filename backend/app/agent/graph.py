@@ -23,6 +23,7 @@ class State(TypedDict, total=False):
     report: dict
     audit: list[str]
     parcel_info: dict
+    newer_versions: list
 
 
 def locate_parcel(s: State) -> State:
@@ -52,10 +53,19 @@ def select_guides(s: State) -> State:
     guides = active_guides(s["zones"], pt)
     audit = [f"الأدلة السارية: {[f'{g.name} ({g.version})' for g in guides]}"]
     active_ids = {g.guide_id for g in guides}
+    newer = []
     for g in load_registry():
         if g.supersedes and g.guide_id in active_ids:
             audit.append(f"استُبعدت النسخة {g.supersedes} لأن {g.guide_id} ألغتها.")
-    return {"guides": [g.model_dump(mode="json") for g in guides], "audit": s["audit"] + audit}
+        # an official newer version exists but is not extracted yet: say so, keep using the verified one
+        if g.supersedes in active_ids and g.status.value != "verified":
+            old = next(x for x in guides if x.guide_id == g.supersedes)
+            msg = (f"يوجد إصدار أحدث من «{old.short_name or old.name}» هو {g.version} ({g.guide_id})، "
+                   f"مجموع من مصدره الرسمي ولم تُستخرج اشتراطاته بعد. النتائج مبنية على الإصدار {old.version}.")
+            newer.append({"guide_id": old.guide_id, "newer_id": g.guide_id, "newer_version": g.version, "message": msg})
+            audit.append(msg)
+    return {"guides": [g.model_dump(mode="json") for g in guides], "newer_versions": newer,
+            "audit": s["audit"] + audit}
 
 
 def extract_requirements(s: State) -> State:
@@ -79,6 +89,7 @@ def report(s: State) -> State:
     pid = "drawn" if r.get("parcel_geometry") else (r.get("parcel_id") or "point")
     rep = build_report(pid, s["findings"], s["audit"], s["guides"])
     rep["parcel"] = s.get("parcel_info")
+    rep["newer_versions"] = s.get("newer_versions", [])
     return {"report": rep}
 
 
