@@ -19,7 +19,7 @@ def load_rules() -> dict:
 
 def _src(r: Requirement) -> str:
     c = r.citation
-    return f"{c.guide_name} (المادة {c.article}، ص{c.page})"
+    return f"{c.short_name or c.guide_name} ({c.article}، ص{c.printed_page or c.page})"
 
 
 def _fmt(v: float) -> str:

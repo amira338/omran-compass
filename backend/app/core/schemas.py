@@ -24,6 +24,7 @@ class Verdict(str, Enum):
 class Citation(BaseModel):
     guide_id: str
     guide_name: str
+    short_name: str | None = None
     article: str  # article / clause number, or section heading when the guide has no numbering
     page: int  # PDF page index (1-based)
     printed_page: int | None = None  # page number printed on the page, when it differs
@@ -32,6 +33,7 @@ class Citation(BaseModel):
 class Guide(BaseModel):
     guide_id: str
     name: str
+    short_name: str | None = None
     version: str
     effective_date: date
     supersedes: str | None = None

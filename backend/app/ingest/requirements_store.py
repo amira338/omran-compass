@@ -51,7 +51,7 @@ def requirements_for(guide: Guide, project_type: ProjectType, inputs: dict) -> t
     for rec in data.get("requirements", []):
         if project_type.value not in rec.get("applies_to", [pt.value for pt in ProjectType]):
             continue
-        cit = Citation(guide_id=guide.guide_id, guide_name=guide.name, **rec["citation"])
+        cit = Citation(guide_id=guide.guide_id, guide_name=guide.name, short_name=guide.short_name, **rec["citation"])
         base = dict(metric=rec["metric"], operator=rec.get("operator"), scope=guide.scope,
                     issuing_authority=guide.issuing_authority, note=rec.get("note"), citation=cit)
         try:

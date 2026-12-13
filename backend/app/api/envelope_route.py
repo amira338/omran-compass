@@ -15,6 +15,10 @@ _graph = build_graph()
 METRICS = ("setback_front_m", "setback_side_m", "setback_rear_m", "coverage_ratio", "floors", "height_m")
 
 
+def _num(v):
+    return None if v is None else float(v)
+
+
 def _to_wgs84(geom):
     return gpd.GeoSeries([geom], crs=settings.crs_metric).to_crs("EPSG:4326").iloc[0]
 
@@ -36,7 +40,7 @@ def build_envelopes(req: AnalyzeRequest) -> dict:
             if f["metric"] not in METRICS or r["value"] is None:
                 continue
             gid = r["citation"]["guide_id"]
-            names[gid] = r["citation"]["guide_name"]
+            names[gid] = r["citation"].get("short_name") or r["citation"]["guide_name"]
             cur = per_guide[gid].get(f["metric"])
             stricter = min if f["metric"] in ("coverage_ratio", "floors", "height_m") else max
             per_guide[gid][f["metric"]] = r["value"] if cur is None else stricter(cur, r["value"])
@@ -66,7 +70,14 @@ def build_envelopes(req: AnalyzeRequest) -> dict:
 
     features.append({"type": "Feature", "geometry": mapping(_to_wgs84(parcel)),
                      "properties": {"kind": "parcel", "area_m2": round(parcel.area, 1), "front_side": front}})
-    return {"type": "FeatureCollection", "features": features, "disclaimer": report["disclaimer"]}
+    counts = {"متكامل": 0, "يحتاج تفسير من الجهة المختصة": 0, "متعارض": 0}
+    for f in report["findings"]:
+        counts[f["verdict"]] = counts.get(f["verdict"], 0) + 1
+    attrs = parcel_attributes(parcel_gdf)
+    return {"type": "FeatureCollection", "features": features, "disclaimer": report["disclaimer"],
+            "summary": {"verdicts": counts, "parcel_id": req.parcel_id, "project_type": req.project_type.value,
+                        "area_m2": round(parcel.area, 1),
+                        "street_width_m": _num(req.street_width_m or attrs.get("street_width_m"))}}
 
 
 @router.post("/envelope")
