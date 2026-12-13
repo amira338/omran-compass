@@ -26,11 +26,11 @@ def _to_wgs84(geom):
 def build_envelopes(req: AnalyzeRequest) -> dict:
     out = _graph.invoke({"request": req.model_dump(), "audit": []})
     report = out["report"]
-    parcel_gdf = parcel_geometry(req.parcel_id, req.lon, req.lat)
+    parcel_gdf = parcel_geometry(req.parcel_id, req.lon, req.lat, req.parcel_geometry, req.front_side)
     parcel = parcel_gdf.geometry.iloc[0]
     if parcel.geom_type != "Polygon":
         raise ValueError("envelope needs a parcel polygon (use parcel_id)")
-    front = parcel_attributes(parcel_gdf).get("front_side") or "S"
+    front = req.front_side or parcel_attributes(parcel_gdf).get("front_side") or "S"
 
     # per guide: its own values (strictest of its own records per metric)
     per_guide: dict[str, dict] = defaultdict(dict)
@@ -75,7 +75,7 @@ def build_envelopes(req: AnalyzeRequest) -> dict:
         counts[f["verdict"]] = counts.get(f["verdict"], 0) + 1
     attrs = parcel_attributes(parcel_gdf)
     return {"type": "FeatureCollection", "features": features, "disclaimer": report["disclaimer"],
-            "summary": {"verdicts": counts, "parcel_id": req.parcel_id, "project_type": req.project_type.value,
+            "summary": {"verdicts": counts, "parcel_id": report["parcel_id"], "parcel": report.get("parcel"), "project_type": req.project_type.value,
                         "area_m2": round(parcel.area, 1),
                         "street_width_m": _num(req.street_width_m or attrs.get("street_width_m"))}}
 

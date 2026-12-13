@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException
 
 from app.agent.graph import build_graph
 from app.core.schemas import AnalyzeRequest, Guide
+from app.gis.spatial_join import districts
 from app.ingest.versioning import load_registry, save_registry
 
 router = APIRouter()
@@ -15,6 +16,33 @@ def analyze(req: AnalyzeRequest):
     except ValueError as e:
         raise HTTPException(400, str(e))
     return out["report"]
+
+
+def _norm(t: str) -> str:
+    t = (t or "").strip()
+    for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ة", "ه"), ("ى", "ي")):
+        t = t.replace(a, b)
+    return t.removeprefix("حي ").strip().lower()
+
+
+@router.get("/districts")
+def search_districts(q: str = "", limit: int = 8):
+    """Search Riyadh districts (OpenStreetMap, ODbL) by Arabic or English name; returns bbox to fly to."""
+    d = districts()
+    if d.empty:
+        return []
+    wgs = d.to_crs("EPSG:4326")
+    nq = _norm(q)
+    out = []
+    for _, row in wgs.iterrows():
+        en = row.get("name_en") if isinstance(row.get("name_en"), str) else None
+        if nq and nq not in _norm(row["name"]) and nq not in (en or "").lower():
+            continue
+        x0, y0, x1, y1 = row.geometry.bounds
+        out.append({"name": row["name"], "name_en": en, "bbox": [x0, y0, x1, y1]})
+        if len(out) >= limit:
+            break
+    return out
 
 
 @router.get("/guides", response_model=list[Guide])

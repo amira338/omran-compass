@@ -1,5 +1,6 @@
 """Shared data contracts. No user data is persisted: requests live only in memory."""
 from datetime import date
+from typing import Literal
 from enum import Enum
 from pydantic import BaseModel, Field
 
@@ -74,6 +75,9 @@ class AnalyzeRequest(BaseModel):
     parcel_id: str | None = None
     lon: float | None = None
     lat: float | None = None
+    # A parcel the user drew on the map: GeoJSON Polygon in WGS84. Used for this request only, never stored.
+    parcel_geometry: dict | None = None
+    front_side: Literal["N", "E", "S", "W"] | None = None  # side of the parcel that faces the street
     project_type: ProjectType
     # Optional project inputs used by conditional requirements. Kept in memory only.
     street_width_m: float | None = None  # overrides the parcel layer value

@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { analyze } from '../api/client'
 import { Citation, Field, ProjectTypeSelect, VerdictBadge, VerdictTiles } from '../components/ui'
 
@@ -6,7 +7,11 @@ const UNITS = { coverage_ratio: '%', floors: 'دور', parking_per_unit: 'موق
 const unitOf = (m) => UNITS[m] ?? 'م'
 
 export default function AnalyzePage() {
-  const [form, setForm] = useState({ parcel_id: 'P-001', project_type: 'residential', street_width_m: '', unit_area_m2: '', courtyard: '' })
+  // A parcel drawn on the map arrives here in router state (memory only, never stored)
+  const drawn = useLocation().state
+  const [form, setForm] = useState({ parcel_id: 'P-001', project_type: drawn?.request?.project_type ?? 'residential',
+    street_width_m: drawn?.request?.street_width_m ?? '', unit_area_m2: '',
+    courtyard: drawn?.request?.has_courtyard == null ? '' : drawn.request.has_courtyard ? 'yes' : 'no' })
   const [report, setReport] = useState(null)
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -16,14 +21,22 @@ export default function AnalyzePage() {
     e.preventDefault()
     setError(null); setLoading(true)
     try {
+      const g = drawn?.request?.parcel_geometry
       setReport(await analyze({
-        parcel_id: form.parcel_id.trim(), project_type: form.project_type,
+        ...(g ? { parcel_geometry: g, front_side: drawn.request.front_side } : { parcel_id: form.parcel_id.trim() }),
+        project_type: form.project_type,
         street_width_m: form.street_width_m ? Number(form.street_width_m) : null,
         unit_area_m2: form.unit_area_m2 ? Number(form.unit_area_m2) : null,
         has_courtyard: form.courtyard === '' ? null : form.courtyard === 'yes',
       }))
     } catch (err) { setError(err.message) } finally { setLoading(false) }
   }
+
+  useEffect(() => {
+    if (!drawn?.request) return
+    setLoading(true)
+    analyze(drawn.request).then(setReport).catch((err) => setError(err.message)).finally(() => setLoading(false))
+  }, [drawn])
 
   const counts = report ? report.findings.reduce((a, f) => ({ ...a, [f.verdict]: (a[f.verdict] ?? 0) + 1 }), {}) : {}
 
@@ -36,7 +49,9 @@ export default function AnalyzePage() {
       <div className="split">
         <form className="card stack" onSubmit={run}>
           <div className="card-title">بيانات الطلب</div>
-          <Field label="رقم القطعة"><input value={form.parcel_id} onChange={(e) => set('parcel_id')(e.target.value)} /></Field>
+          {drawn?.request?.parcel_geometry
+            ? <div className="alert info">تحليل {drawn.label}. لتغيير القطعة ارجع إلى <Link to="/envelope">الخريطة</Link>.</div>
+            : <Field label="رقم القطعة التجريبية"><input value={form.parcel_id} onChange={(e) => set('parcel_id')(e.target.value)} /></Field>}
           <Field label="نوع المشروع"><ProjectTypeSelect value={form.project_type} onChange={set('project_type')} /></Field>
           <div className="grid-2">
             <Field label="عرض الشارع (م)"><input type="number" placeholder="من الطبقة" value={form.street_width_m} onChange={(e) => set('street_width_m')(e.target.value)} /></Field>
@@ -53,11 +68,11 @@ export default function AnalyzePage() {
         </form>
 
         <div className="stack">
-          {!report && <div className="card muted">أدخل رقم القطعة واضغط «حلّل القطعة». القطع التجريبية: P-001 وP-002 وP-003.</div>}
+          {!report && <div className="card muted">أدخل رقم قطعة تجريبية (P-001 أو P-002 أو P-003) واضغط «حلّل القطعة»، أو <Link to="/envelope">ارسم قطعتك الحقيقية على الخريطة</Link>.</div>}
           {report && (
             <>
               <div className="card">
-                <div className="card-title">الأدلة السارية على {report.parcel_id}</div>
+                <div className="card-title">الأدلة السارية على {report.parcel_id === 'drawn' ? (drawn?.label ?? 'قطعتك') : `${report.parcel_id} (تجريبية)`}</div>
                 <div className="stack">
                   {report.guides.map((g) => (
                     <div key={g.guide_id} style={{ display: 'flex', justifyContent: 'space-between', gap: '.5rem' }}>
@@ -68,6 +83,12 @@ export default function AnalyzePage() {
                 </div>
               </div>
 
+              {report.parcel?.approximate_zones?.length > 0 && (
+                <div className="alert warn-box">
+                  تحذير: القطعة وقعت داخل نطاق {report.parcel?.approximate_zones.join('، ')}. حدود هذا النطاق في العرض تقريبية وليست طبقة رسمية،
+                  فتأكد من انطباق الدليل الخاص على القطعة من الهيئة الملكية لمدينة الرياض قبل الاعتماد عليه.
+                </div>
+              )}
               <div className="card"><VerdictTiles counts={counts} /></div>
 
               <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
