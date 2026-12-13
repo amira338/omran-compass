@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import AnalyzePage from './pages/AnalyzePage'
+import LandingPage from './pages/LandingPage'
 import EnvelopePage from './pages/EnvelopePage'
 import GuidesPage from './pages/GuidesPage'
 
@@ -50,14 +51,15 @@ export default function App() {
           </span>
         </Link>
         <nav className="tabs">
-          <NavLink to="/" end>تحليل القطعة</NavLink>
+          <NavLink to="/analyze">تحليل القطعة</NavLink>
           <NavLink to="/envelope">الغلاف ثلاثي الأبعاد</NavLink>
           <NavLink to="/guides">الأدلة والنسخ</NavLink>
         </nav>
         <ThemeToggle />
       </header>
       <Routes>
-        <Route path="/" element={<AnalyzePage />} />
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/analyze" element={<AnalyzePage />} />
         <Route path="/envelope" element={<EnvelopePage />} />
         <Route path="/guides" element={<GuidesPage />} />
       </Routes>
