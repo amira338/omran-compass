@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { derive, type NumField, type ProjectInputState } from './useProjectInput'
+import { derive, type Courtyard, type NumField, type ProjectInputState } from './useProjectInput'
 
 const LAND_USE_LABEL = { residential: 'سكني', commercial: 'تجاري', mixed: 'مختلط' } as const
 
@@ -82,6 +82,24 @@ export default function ProjectForm({ state, parcelArea, exampleNote }: ProjectF
         <NumberInput {...common} field="units_count" label="عدد الوحدات" unit="وحدة" placeholder="4" integer />
         <NumberInput {...common} field="parking_spaces" label="عدد المواقف" unit="موقف" placeholder="6" integer />
       </div>
+
+      <fieldset className="setbacks extra" disabled={disabled}>
+        <legend>معلومات إضافية (اختيارية)</legend>
+        <div className="muted">تحسم بنودًا تبقى «غير مؤكد» بدونها، مثل المواقف ونسبة البناء. عرض الشارع يُدخل مع القطعة.</div>
+        <div className="grid-2">
+          <NumberInput {...common} field="avg_unit_area_m2" label="متوسط مساحة الوحدة" unit="م²" placeholder="120" />
+          <NumberInput {...common} field="ground_floor_level_m" label="منسوب الأرضي فوق الرصيف" unit="م" placeholder="0.5" />
+        </div>
+        <div className="grid-2">
+          <div className="field">
+            <label htmlFor="pf-courtyard">فناء داخلي</label>
+            <select id="pf-courtyard" value={state.draft.has_courtyard}
+              onChange={(e) => state.set('has_courtyard', e.target.value as Courtyard)}>
+              <option value="">غير محدد</option><option value="no">لا</option><option value="yes">نعم</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
 
       <div className="derived" aria-live="polite">
         <div className="derived-head">محسوب تلقائيًا <span className="muted">من مساحة القطعة {fmt(parcelArea ?? null)} م²</span></div>

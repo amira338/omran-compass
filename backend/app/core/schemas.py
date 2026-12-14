@@ -109,7 +109,8 @@ class AnalyzeRequest(BaseModel):
 # allowed on a parcel is for the rule engine and the guides, never for this model.
 
 LIMITS = {"building_height_m": 300, "floors": 80, "setback_m": 50, "area_m2": 1_000_000,
-          "units_count": 2000, "parking_spaces": 10_000}
+          "units_count": 2000, "parking_spaces": 10_000, "street_width_m": 200, "unit_area_m2": 10_000,
+          "ground_floor_level_m": 5}
 
 
 def _check(value: float | None, label: str, *, high: float, allow_zero: bool = False) -> float | None:
@@ -143,6 +144,26 @@ class ProjectInput(BaseModel):
     total_floor_area_m2: float | None = Field(None, description="إجمالي مسطحات البناء (م²)؛ افتراضياً الأرضي × الأدوار")
     units_count: int = Field(description="عدد الوحدات")
     parking_spaces: int = Field(description="عدد المواقف")
+    # Optional facts some requirements depend on. Left empty, those checks stay «غير مؤكد».
+    street_width_m: float | None = Field(None, description="عرض الشارع الأمامي (م)")
+    avg_unit_area_m2: float | None = Field(None, description="متوسط مساحة الوحدة السكنية (م²)")
+    ground_floor_level_m: float | None = Field(None, description="منسوب الدور الأرضي فوق الرصيف (م)")
+    has_courtyard: bool | None = Field(None, description="وجود فناء داخلي")
+
+    @field_validator("street_width_m")
+    @classmethod
+    def _street(cls, v: float | None) -> float | None:
+        return _check(v, "عرض الشارع", high=LIMITS["street_width_m"])
+
+    @field_validator("avg_unit_area_m2")
+    @classmethod
+    def _unit_area(cls, v: float | None) -> float | None:
+        return _check(v, "متوسط مساحة الوحدة", high=LIMITS["unit_area_m2"])
+
+    @field_validator("ground_floor_level_m")
+    @classmethod
+    def _gf_level(cls, v: float | None) -> float | None:
+        return _check(v, "منسوب الدور الأرضي", high=LIMITS["ground_floor_level_m"], allow_zero=True)
 
     @field_validator("building_height_m")
     @classmethod
@@ -200,3 +221,12 @@ class CheckRequest(BaseModel):
     parcel_geometry: dict
     project: ProjectInput
     conditions: SiteConditions = Field(default_factory=SiteConditions)
+
+
+class WhatIfRequest(BaseModel):
+    """Two versions of the same project on the same parcel. Used for this request only, never stored."""
+    parcel_geometry: dict
+    base: ProjectInput
+    variant: ProjectInput
+    conditions: SiteConditions = Field(default_factory=SiteConditions)
+    front_side: Literal["N", "E", "S", "W"] | None = None  # for drawing the scenario building on the map

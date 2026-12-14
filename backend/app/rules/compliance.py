@@ -6,7 +6,8 @@ check says so and refers the point to the competent authority. It never picks on
 
 Statuses per metric:
   compliant  (متوافق)    the project meets every applicable requirement
-  conflict   (متعارض)    the project breaks every applicable requirement, and at least one of them certainly applies
+  conflict   (متعارض)    the project breaks a requirement that certainly applies, and no other guide sets a
+                          more permissive limit in the same direction that might override it
   uncertain  (غير مؤكد)  anything else: a missing input, an unevaluated condition, a zone boundary that is
                           approximate or splits the parcel, or guides whose limits the project meets only in part
 """
@@ -70,7 +71,7 @@ def project_values(project: ProjectInput, parcel_area_m2: float | None) -> dict[
         "coverage_ratio": 100 * project.built_footprint_m2 / area if area else None,
         "far": project.total_floor_area_m2 / area if area else None,
         "parking_per_unit": project.parking_per_unit,
-        "ground_floor_level_m": None,  # not asked in the project form yet
+        "ground_floor_level_m": project.ground_floor_level_m,
     }
 
 
@@ -139,14 +140,20 @@ def check_metric(metric: str, value: float | None, reqs: list[Requirement],
     sources = [s for _, s in rows]
 
     numeric = [(r, s) for r, s in rows if r.value is not None and not r.ambiguous]
-    # strictest numeric limit on the side the metric is about (upper for max, lower for min)
-    side = [(r, s) for r, s in numeric if _op(r, kind) in (("<=", "=") if kind == "max" else (">=", "="))] or numeric
-    strict = (min if kind == "max" else max)(side, key=lambda x: x[0].value) if side else None
-    limit = strict[0].value if strict else None
-    op = _op(strict[0], kind) if strict else None
-    margin = None
-    if value is not None and limit is not None:
-        margin = round(limit - value if op == "<=" else value - limit, 2)
+
+    def room(r: Requirement) -> float:  # how far the project is from this limit (negative = beyond it)
+        return r.value - value if _op(r, kind) == "<=" else value - r.value
+
+    if value is not None and numeric:
+        # the binding limit: the one the project is closest to, or furthest beyond (works for ranges too)
+        bind = min(numeric, key=lambda x: room(x[0]))
+    else:
+        # no project value: show the strictest limit on the side the metric is about
+        side = [(r, s) for r, s in numeric if _op(r, kind) in (("<=", "=") if kind == "max" else (">=", "="))] or numeric
+        bind = (min if kind == "max" else max)(side, key=lambda x: x[0].value) if side else None
+    limit = bind[0].value if bind else None
+    op = _op(bind[0], kind) if bind else None
+    margin = round(room(bind[0]), 2) if (bind and value is not None) else None
 
     # guides whose limits cannot all be met at once (a lower bound above an upper bound)
     lows = [s for _, s in numeric if s["operator"] in (">=", "=")]
@@ -157,8 +164,8 @@ def check_metric(metric: str, value: float | None, reqs: list[Requirement],
              f"في {_cite(hi)}، فلا يمكن تحقيقهما معاً. {REFER}") if lo and hi and lo["value"] > hi["value"] + tol else ""
 
     def result(status: str, audit: str) -> CheckResult:
-        if clash:  # never "compliant" when the guides themselves cannot be met together
-            status, audit = ("conflict" if status == "conflict" else "uncertain"), audit + clash
+        if clash:  # guides that cannot be met together: whatever the value, it is referred
+            status, audit = "uncertain", audit + clash
         return CheckResult(metric=metric, label=label, unit=unit, project_value=None if value is None else round(value, 2),
                            limit=limit, operator=op, margin=margin, status=status, status_ar=STATUS_AR[status],
                            audit=audit, sources=sources)
@@ -172,8 +179,6 @@ def check_metric(metric: str, value: float | None, reqs: list[Requirement],
 
     unresolved = [s for r, s in rows if r.value is None or r.ambiguous]
     fails = [s for s in sources if s["passes"] is False]
-    passes = [s for s in sources if s["passes"] is True]
-    unsure = [s for s in sources if not s["applies_certainly"]]
     distinct = sorted({(s["operator"], s["value"]) for _, s in numeric}, key=lambda x: x[1])
 
     # 1. meets every requirement, each with a number
@@ -185,12 +190,16 @@ def check_metric(metric: str, value: float | None, reqs: list[Requirement],
         txt += f" الهامش المتبقي {_fmt(margin)}{u}."
         return result("compliant", txt)
 
-    # 2. breaks every requirement, each with a number, and at least one of them certainly applies
-    #    (whether or not the others apply, the project is beyond a limit that does)
-    if fails and len(fails) == len(sources) and len(unsure) < len(sources):
+    # 2. breaks a limit that certainly applies, and no other guide sets a more permissive limit in the
+    #    same direction (which might override it): a plain violation
+    def overridden(f: dict) -> list[dict]:
+        return [s for s in sources if s["guide_id"] != f["guide_id"] and s["operator"] == f["operator"]
+                and s["passes"] is not False]
+    hard = [f for f in fails if f["applies_certainly"] and not overridden(f)]
+    if hard:
         txt = (f"قيمة مشروعك {_fmt(value)}{u} تخالف "
                + "، ".join(f"«{_limit_words(s['operator'], s['value'], unit)}» في {_cite(s)}" for s in fails)
-               + f"، بفارق {_fmt(abs(margin))}{u} عن الحد الأشد.")
+               + f"، بفارق {_fmt(abs(margin))}{u}.")
         return result("conflict", txt)
 
     # 3. anything else is referred, with every reason that applies
@@ -203,12 +212,13 @@ def check_metric(metric: str, value: float | None, reqs: list[Requirement],
         why.append("مشروعك يخالف اشتراطاً قد لا ينطبق على القطعة: "
                    + "، ".join(f"«{_limit_words(s['operator'], s['value'], unit)}» في {_cite(s)}، لأن {s['applicability_note']}"
                                for s in unsure_fails))
-    if fails and passes:
+    split = [(f, o) for f in fails if f["applies_certainly"] for o in overridden(f) if o["passes"]]
+    if split:
         why.append("الأدلة السارية تختلف في الحد، ومشروعك يحقق بعضها دون بعض: "
-                   + "، ".join(f"{'يحقق' if s['passes'] else 'يخالف'} «{_limit_words(s['operator'], s['value'], unit)}» في {_cite(s)}"
-                               for s in sources if s["passes"] is not None)
+                   + "، ".join(f"يخالف «{_limit_words(f['operator'], f['value'], unit)}» في {_cite(f)} "
+                               f"ويحقق «{_limit_words(o['operator'], o['value'], unit)}» في {_cite(o)}" for f, o in split)
                    + ". لا يختار الفحص بين الدليلين")
-    if not why:  # fails only, some of which apply uncertainly, already covered; keep a safe fallback
+    if not why:
         why.append("تعذّر الحكم بيقين على هذا البند")
     return result("uncertain", f"قيمة مشروعك {_fmt(value)}{u}. " + "؛ ".join(why) + ". " + REFER)
 
@@ -235,6 +245,63 @@ def not_covered(results: list[CheckResult]) -> list[dict]:
     done = {r.metric for r in results}
     return [{"metric": m, "label": labels[m]["label"]} for m in METRICS
             if m not in done and m != "ground_floor_level_m"]
+
+
+# --- what-if: the same check on two versions of a project ------------------------------------
+
+RANK = {"conflict": 0, "uncertain": 1, "compliant": 2}
+CHANGE_AR = {"better": "تحسّن", "worse": "ساء", "same": "بدون تغيير"}
+
+
+def compare(before: list[CheckResult], after: list[CheckResult]) -> list[dict]:
+    """Per metric: status and value before and after. A metric checked on one side only is compared
+    as «not checked» on the other (this happens when the land use changes)."""
+    b = {r.metric: r for r in before}
+    a = {r.metric: r for r in after}
+    out = []
+    for m in [x for x in METRICS if x in b or x in a]:
+        rb, ra = b.get(m), a.get(m)
+        sb, sa = (rb.status if rb else None), (ra.status if ra else None)
+        if sb == sa:
+            change = "same"
+        elif sb is None or sa is None:
+            change = "better" if sb == "conflict" else "worse" if sa == "conflict" else "same"
+        else:
+            change = "better" if RANK[sa] > RANK[sb] else "worse" if RANK[sa] < RANK[sb] else "same"
+        vb, va = (rb.project_value if rb else None), (ra.project_value if ra else None)
+        r = ra or rb
+        out.append({"metric": m, "label": r.label, "unit": r.unit,
+                    "status_before": sb, "status_after": sa,
+                    "value_before": vb, "value_after": va,
+                    "value_change": round(va - vb, 2) if va is not None and vb is not None else None,
+                    "change": change, "change_ar": CHANGE_AR[change]})
+    return out
+
+
+def _count(n: int, one: str, two: str, few: str, many: str) -> str:
+    if n == 1:
+        return one
+    if n == 2:
+        return two
+    return f"{n} {few if 3 <= n <= 10 else many}"
+
+
+def diff_summary(diff: list[dict]) -> str:
+    """One Arabic sentence, from a fixed template: conflicts the variant resolves or adds."""
+    resolved = sum(1 for d in diff if d["status_before"] == "conflict" and d["status_after"] != "conflict")
+    added = sum(1 for d in diff if d["status_after"] == "conflict" and d["status_before"] != "conflict")
+    parts = []
+    if resolved:
+        parts.append("يحل " + _count(resolved, "تعارضًا واحدًا", "تعارضين", "تعارضات", "تعارضًا"))
+    if added:
+        parts.append(("ويضيف " if resolved else "يضيف ")
+                     + _count(added, "واحدًا" if resolved else "تعارضًا واحدًا", "اثنين" if resolved else "تعارضين",
+                              "تعارضات", "تعارضًا"))
+    if not parts:
+        changed = sum(1 for d in diff if d["change"] != "same")
+        return ("البديل لا يغيّر عدد التعارضات" + (f"، ويغيّر حالة {_count(changed, 'بند واحد', 'بندين', 'بنود', 'بندًا')}."
+                                                    if changed else "، ولا يغيّر حالة أي بند."))
+    return "البديل " + " ".join(parts) + "."
 
 
 def summary(results: list[CheckResult]) -> dict:

@@ -1,12 +1,7 @@
 import type { CheckRequest, CheckResult, CheckSource, CheckStatus } from '../../api/check'
 import { keyOf, type ComplianceState } from './useCompliance'
+import { STATUS, StatusChip } from './status'
 
-/** Each state has its own icon and words, not colour alone. */
-const STATUS: Record<CheckStatus, { label: string; icon: string; cls: string }> = {
-  compliant: { label: 'متوافق', icon: '✓', cls: 'ok' },
-  conflict: { label: 'متعارض', icon: '✕', cls: 'bad' },
-  uncertain: { label: 'غير مؤكد', icon: '؟', cls: 'warn' },
-}
 const ORDER: CheckStatus[] = ['conflict', 'uncertain', 'compliant']
 const DISCLAIMER = 'تقرير استرشادي وليس قرارًا رسميًا. لا يحسم التعارض بين الأدلة بل يحيله للجهة المختصة، ولا تُحفظ أي بيانات.'
 
@@ -80,7 +75,7 @@ function CheckCard({ r }: { r: CheckResult }) {
     <article className={`check-card ${s.cls}`} aria-label={`${r.label}: ${s.label}`}>
       <header className="check-head">
         <b>{r.label}</b>
-        <span className={`status ${s.cls}`}><span className="status-icon" aria-hidden="true">{s.icon}</span>{s.label}</span>
+        <StatusChip status={r.status} />
       </header>
       <div className="check-values">
         <div><span className="muted">قيمة مشروعك</span>

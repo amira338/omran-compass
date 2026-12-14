@@ -320,3 +320,30 @@ a.src-chip:hover { border-color: var(--primary); color: var(--primary); }
 .why p, .why ul { margin: .35rem 0 0; font-size: .82rem; color: var(--ink-2); line-height: 1.8; }
 .why ul { padding-inline-start: 1.1rem; }
 .results .disclaimer { margin-bottom: 0; font-weight: 600; }
+
+/* what-if (features/whatif) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.status.plain { color: var(--ink-3); background: var(--surface-2); }
+.status { white-space: nowrap; }
+.status.compact { font-size: .7rem; padding-inline-end: .4rem; gap: .25rem; }
+.status.compact .status-icon { width: 1.05rem; height: 1.05rem; font-size: .68rem; }
+.wi-controls { display: grid; gap: .55rem; }
+.wi-row { display: grid; grid-template-columns: 1fr 6.5rem; grid-template-areas: "label label" "range num"; align-items: center; gap: .15rem .6rem;
+  padding: .35rem .5rem; border-radius: 6px; }
+.wi-row.changed { background: var(--primary-soft); }
+.wi-row label { grid-area: label; font-size: .82rem; font-weight: 600; }
+.wi-row input[type="range"] { grid-area: range; width: 100%; accent-color: var(--primary); }
+.wi-num { grid-area: num; }
+.wi-num input { width: 100%; }
+.wi-status { min-height: 1.6rem; }
+.table-wrap { overflow-x: auto; }
+.wi-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.wi-table th, .wi-table td { padding: .4rem .25rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.wi-table thead th { color: var(--ink-3); font-weight: 600; font-size: .75rem; }
+.wi-table tbody th { font-weight: 600; }
+.wi-table tr.row-ok { background: var(--ok-soft); }
+.wi-table tr.row-bad { background: var(--bad-soft); }
+.change { font-weight: 700; white-space: nowrap; }
+.change.ok { color: var(--ok); } .change.bad { color: var(--bad); } .change.plain { color: var(--ink-3); }
+.scenario-legend { bottom: 40px; inset-inline-end: 12px; display: flex; align-items: center; gap: .4rem; font-weight: 600; }
+.scenario-swatch { background: #a8643a; border: 2px dashed #ffffff; }

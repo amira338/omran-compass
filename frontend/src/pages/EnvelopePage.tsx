@@ -5,10 +5,11 @@ import MapView, { type Basemap, type EnvelopeProps, type LngLat, type MapHandle 
 import ProjectForm from '../features/project-form/ProjectForm'
 import ParcelInfoCard from '../features/parcel/ParcelInfoCard'
 import ResultsPanel from '../features/results/ResultsPanel'
+import WhatIfPanel from '../features/whatif/WhatIfPanel'
 import { useCompliance } from '../features/results/useCompliance'
 import type { CheckRequest } from '../api/check'
 import { getParcelInfo, getZones, type ParcelInfo } from '../api/parcel'
-import { EXAMPLE_P002, toNumber, useProjectInput, type Draft, type LandUse } from '../features/project-form/useProjectInput'
+import { EXAMPLE_P002, toDraft, toNumber, useProjectInput, type Draft, type LandUse } from '../features/project-form/useProjectInput'
 import { getEnvelope, searchDistricts } from '../api/client'
 import { Field, ProjectTypeSelect, VerdictTiles, typeLabel } from '../components/ui'
 
@@ -67,7 +68,7 @@ const errorText = (err: unknown) => (err instanceof Error ? err.message : String
 export default function EnvelopePage() {
   const navigate = useNavigate()
   const [mode, setMode] = useState<'draw' | 'sample'>('draw') // draw: user's own parcel; sample: demo parcels
-  const [form, setForm] = useState({ parcel_id: 'P-001', courtyard: 'no', front_side: 'S' as Side, street_width_m: '' })
+  const [form, setForm] = useState({ parcel_id: 'P-001', front_side: 'S' as Side })
   // the user's project; one state for the whole page so What-if can reuse it later
   const project = useProjectInput()
   const [points, setPoints] = useState<LngLat[]>([]) // vertices of the parcel being drawn (memory only)
@@ -88,6 +89,7 @@ export default function EnvelopePage() {
   const [infoLoading, setInfoLoading] = useState(false)
   const [sampleGeom, setSampleGeom] = useState<GeoJSON.Polygon | null>(null) // demo parcel outline, for the check
   const compliance = useCompliance()
+  const [scenario, setScenario] = useState<GeoJSON.Feature | null>(null) // what-if block on the map
   const set = <K extends keyof typeof form>(k: K) => (v: (typeof form)[K]) => setForm({ ...form, [k]: v })
 
   const closed = !drawing && points.length >= 3
@@ -131,20 +133,23 @@ export default function EnvelopePage() {
 
   const requestBody = () => {
     // the building's floors decide the ministry guide's side/rear setback (2 m up to five floors, 3 m above)
-    const fl = project.errors.floors ? null : toNumber(project.draft.floors)
-    const common = { project_type: project.draft.land_use, has_courtyard: form.courtyard === 'yes', floors: fl }
+    const num = (f: 'floors' | 'street_width_m') => (project.errors[f] ? null : toNumber(project.draft[f]))
+    const courtyard = project.draft.has_courtyard === '' ? null : project.draft.has_courtyard === 'yes'
+    const common = { project_type: project.draft.land_use, has_courtyard: courtyard, floors: num('floors') }
     if (mode === 'sample') return { ...common, parcel_id: form.parcel_id.trim() }
-    return { ...common, parcel_geometry: polygon, front_side: form.front_side,
-      street_width_m: form.street_width_m ? Number(form.street_width_m) : null }
+    return { ...common, parcel_geometry: polygon, front_side: form.front_side, street_width_m: num('street_width_m') }
   }
 
   // the compliance check request, rebuilt whenever an input changes (re-run in one click)
   const checkGeom = mode === 'draw' ? polygon : sampleGeom
-  const streetWidth = mode === 'draw' ? (Number(form.street_width_m) || null) : (data?.summary.street_width_m ?? null)
+  // a demo parcel carries its street width; what the user types in the project form wins (server side)
+  const streetWidth = mode === 'sample' ? (data?.summary.street_width_m ?? null) : null
+  const conditions = useMemo(() => ({ street_width_m: streetWidth }), [streetWidth])
   const checkRequest = useMemo<CheckRequest | null>(() => (checkGeom && project.value ? {
-    parcel_geometry: checkGeom, project: project.value,
-    conditions: { street_width_m: streetWidth, has_courtyard: form.courtyard === 'yes' },
-  } : null), [checkGeom, project.value, streetWidth, form.courtyard])
+    parcel_geometry: checkGeom, project: project.value, conditions,
+  } : null), [checkGeom, project.value, conditions])
+  const sampleFront = data?.features.find(isParcel)?.properties.front_side ?? null
+  const frontSide: Side | null = mode === 'draw' ? form.front_side : sampleFront
   const checkBlocked = !checkGeom
     ? (mode === 'draw' ? 'ارسم القطعة وأنهِ الرسم أولاً.' : 'احسب غلاف القطعة التجريبية أولاً.')
     : !project.value ? 'أكمل بيانات المشروع بقيم صحيحة أولاً.' : null
@@ -156,10 +161,13 @@ export default function EnvelopePage() {
     if (mode === 'draw' && !polygon) { setError('ارسم حدود القطعة أولاً ثم اضغط «إنهاء الرسم».'); return }
     setError(null); setLoading(true)
     try {
-      const res: EnvelopeResponse = await getEnvelope(requestBody())
+      const body = requestBody()
+      // demo parcel: start the project form from example values the user can change; the envelope already
+      // uses the example's floors (the ministry side setback depends on them)
+      const example = mode === 'sample' && form.parcel_id.trim() === 'P-002' && projectIsEmpty
+      if (example) { project.fill(EXAMPLE_P002); body.floors = Number(EXAMPLE_P002.floors) }
+      const res: EnvelopeResponse = await getEnvelope(body)
       setData(res); setHidden({})
-      // demo parcel: start the project form from example values the user can change
-      if (res.summary.parcel_id === 'P-002' && projectIsEmpty) project.fill(EXAMPLE_P002)
       const parcelFeature = res.features.find(isParcel)
       if (parcelFeature) {
         map.current?.flyTo({ center: centroidOf(parcelFeature.geometry.coordinates[0]),
@@ -241,7 +249,11 @@ export default function EnvelopePage() {
                     </select>
                   </Field>
                   <Field label="عرض الشارع (م)">
-                    <input type="number" min="0" placeholder="مثال: 20" value={form.street_width_m} onChange={(e) => set('street_width_m')(e.target.value)} />
+                    <input type="text" inputMode="decimal" dir="ltr" placeholder="مثال: 20" value={project.draft.street_width_m}
+                      aria-invalid={!!project.errors.street_width_m}
+                      onChange={(e) => project.set('street_width_m', e.target.value)} onBlur={() => project.touch('street_width_m')} />
+                    {project.touched.street_width_m && project.errors.street_width_m &&
+                      <div className="field-error" role="alert">{project.errors.street_width_m}</div>}
                   </Field>
                 </div>
               </>
@@ -251,16 +263,9 @@ export default function EnvelopePage() {
                 <Field label="رقم القطعة (P-001 / P-002 / P-003)"><input value={form.parcel_id} onChange={(e) => set('parcel_id')(e.target.value)} /></Field>
               </>
             )}
-            <div className="grid-2">
-              <Field label="نوع المشروع">
-                <ProjectTypeSelect value={project.draft.land_use} onChange={(v: LandUse) => project.set('land_use', v)} />
-              </Field>
-              <Field label="فناء داخلي">
-                <select value={form.courtyard} onChange={(e) => set('courtyard')(e.target.value)}>
-                  <option value="no">لا</option><option value="yes">نعم</option>
-                </select>
-              </Field>
-            </div>
+            <Field label="نوع المشروع">
+              <ProjectTypeSelect value={project.draft.land_use} onChange={(v: LandUse) => project.set('land_use', v)} />
+            </Field>
             <button className="btn block" disabled={loading || drawing}>{loading ? 'جاري الحساب...' : 'احسب الغلاف'}</button>
             {error && <div className="alert bad">{error}</div>}
             {mode === 'draw' && <div className="muted">الرسم يبقى في متصفحك ويُرسل للتحليل فقط، ولا يُحفظ.</div>}
@@ -271,6 +276,10 @@ export default function EnvelopePage() {
           <ProjectForm state={project} parcelArea={info?.area_m2} exampleNote={isExample} />
 
           <ResultsPanel state={compliance} request={checkRequest} blockedReason={checkBlocked} />
+
+          <WhatIfPanel base={project.value} geometry={checkGeom} frontSide={frontSide} conditions={conditions}
+            parcelArea={info?.area_m2} onBuilding={setScenario}
+            onAdopt={(v) => { project.fill(toDraft(v)); compliance.clear() }} />
 
           {s && (
             <>
@@ -327,7 +336,13 @@ export default function EnvelopePage() {
           <MapView ref={map} basemap={base} draft={draft} vertices={mode === 'draw' && !data ? points : NO_POINTS}
             parcel={parcel} envelopes={shownEnvelopes} drawing={drawing} onMapClick={onMapClick}
             tooltip={(p) => `${p.guide_name}\nالارتفاع: ${fmt(p.height_m)} م`}
-            zones={zones} showZones={showZones} />
+            zones={zones} showZones={showZones} scenario={scenario} />
+          {scenario && (
+            <div className="overlay scenario-legend" role="note">
+              <span className="zone-swatch scenario-swatch" aria-hidden="true" /> مبنى البديل من «ماذا لو؟»
+              (ارتفاع {fmt(Number(scenario.properties?.height_m))} م)
+            </div>
+          )}
           {!data && mode === 'sample' && <div className="empty"><div><b>اختر قطعة تجريبية واحسب الغلاف</b></div></div>}
           {data && (
             <div className="overlay top">

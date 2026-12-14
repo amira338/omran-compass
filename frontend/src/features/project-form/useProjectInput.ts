@@ -11,13 +11,20 @@ export interface ProjectInput {
   total_floor_area_m2: number
   units_count: number
   parking_spaces: number
+  // optional facts some requirements depend on; empty = that check stays «غير مؤكد»
+  street_width_m?: number | null
+  avg_unit_area_m2?: number | null
+  ground_floor_level_m?: number | null
+  has_courtyard?: boolean | null
 }
 
 export type NumField = 'building_height_m' | 'floors' | 'setback_front' | 'setback_side' | 'setback_rear'
   | 'built_footprint_m2' | 'total_floor_area_m2' | 'units_count' | 'parking_spaces'
+  | 'street_width_m' | 'avg_unit_area_m2' | 'ground_floor_level_m'
+export type Courtyard = '' | 'yes' | 'no'
 
 /** What the inputs hold: text as typed, so a half-typed number is not lost. */
-export type Draft = Record<NumField, string> & { land_use: LandUse }
+export type Draft = Record<NumField, string> & { land_use: LandUse; has_courtyard: Courtyard }
 
 // same limits and wording as the backend model; they only catch typing mistakes
 const RULES: Record<NumField, { label: string; max: number; zero?: boolean; int?: boolean; optional?: boolean }> = {
@@ -30,11 +37,15 @@ const RULES: Record<NumField, { label: string; max: number; zero?: boolean; int?
   total_floor_area_m2: { label: 'إجمالي مسطحات البناء', max: 1_000_000, optional: true },
   units_count: { label: 'عدد الوحدات', max: 2000, int: true },
   parking_spaces: { label: 'عدد المواقف', max: 10_000, zero: true, int: true },
+  street_width_m: { label: 'عرض الشارع', max: 200, optional: true },
+  avg_unit_area_m2: { label: 'متوسط مساحة الوحدة', max: 10_000, optional: true },
+  ground_floor_level_m: { label: 'منسوب الدور الأرضي', max: 5, zero: true, optional: true },
 }
 
 const EMPTY: Draft = { land_use: 'residential', building_height_m: '', floors: '', setback_front: '',
   setback_side: '', setback_rear: '', built_footprint_m2: '', total_floor_area_m2: '',
-  units_count: '', parking_spaces: '' }
+  units_count: '', parking_spaces: '', street_width_m: '', avg_unit_area_m2: '', ground_floor_level_m: '',
+  has_courtyard: '' }
 
 /** Example values for the demo parcel P-002 (3,362 m²): a small residential block of 12 flats,
  *  editable, not a recommendation. */
@@ -85,6 +96,7 @@ export function useProjectInput(initial: Partial<Draft> = {}) {
   const value = useMemo<ProjectInput | null>(() => {
     if (Object.keys(errors).length) return null
     const n = (f: NumField) => toNumber(draft[f]) as number
+    const opt = (f: NumField) => toNumber(draft[f])
     const footprint = n('built_footprint_m2'), floors = n('floors')
     return {
       land_use: draft.land_use, building_height_m: n('building_height_m'), floors,
@@ -92,6 +104,9 @@ export function useProjectInput(initial: Partial<Draft> = {}) {
       built_footprint_m2: footprint,
       total_floor_area_m2: toNumber(draft.total_floor_area_m2) ?? footprint * floors,
       units_count: n('units_count'), parking_spaces: n('parking_spaces'),
+      street_width_m: opt('street_width_m'), avg_unit_area_m2: opt('avg_unit_area_m2'),
+      ground_floor_level_m: opt('ground_floor_level_m'),
+      has_courtyard: draft.has_courtyard === '' ? null : draft.has_courtyard === 'yes',
     }
   }, [draft, errors])
 
@@ -117,5 +132,21 @@ export function derive(draft: Draft, parcelArea: number | null | undefined,
     far: ok(total) ? total / parcelArea : null,
     total: ok(total) ? total : null,
     parkingPerUnit,
+  }
+}
+
+/** Back from a validated project to form text, e.g. to adopt a what-if scenario. */
+export function toDraft(p: ProjectInput): Draft {
+  const s = (v: number | null | undefined) => (v == null ? '' : String(Math.round(v * 100) / 100))
+  return {
+    land_use: p.land_use, building_height_m: s(p.building_height_m), floors: s(p.floors),
+    setback_front: s(p.setbacks_m.front), setback_side: s(p.setbacks_m.side), setback_rear: s(p.setbacks_m.rear),
+    built_footprint_m2: s(p.built_footprint_m2),
+    // keep "empty = footprint x floors" when the total still follows that rule
+    total_floor_area_m2: p.total_floor_area_m2 === p.built_footprint_m2 * p.floors ? '' : s(p.total_floor_area_m2),
+    units_count: s(p.units_count), parking_spaces: s(p.parking_spaces),
+    street_width_m: s(p.street_width_m), avg_unit_area_m2: s(p.avg_unit_area_m2),
+    ground_floor_level_m: s(p.ground_floor_level_m),
+    has_courtyard: p.has_courtyard == null ? '' : p.has_courtyard ? 'yes' : 'no',
   }
 }
