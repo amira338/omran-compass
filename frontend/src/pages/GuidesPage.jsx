@@ -28,14 +28,12 @@ function lineageOf(g) {
 const versionNum = (g) => parseFloat((g.version.match(/\d+(\.\d+)?/) || ['0'])[0])
 const yearOf = (g) => g.effective_date?.slice(0, 4) ?? (g.version.match(/(19|20)\d\d/) || [])[0]
 
-const FILTERS = [['all', 'الكل'], ['active', 'جاهز'], ['collected', 'قيد الإعداد']]
 
 export default function GuidesPage() {
   const [guides, setGuides] = useState([])
   const [form, setForm] = useState(EMPTY)
   const [showForm, setShowForm] = useState(false)
   const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState('all')
   const [open, setOpen] = useState(() => new Set())
   const toggleOpen = (id) => setOpen((o) => { const n = new Set(o); n.has(id) ? n.delete(id) : n.add(id); return n })
   const [error, setError] = useState(null)
@@ -46,14 +44,8 @@ export default function GuidesPage() {
   const toggleType = (t) => setForm({ ...form, applies_to: form.applies_to.includes(t)
     ? form.applies_to.filter((x) => x !== t) : [...form.applies_to, t] })
 
-  const isVerified = (g) => (g.status ?? 'verified') === 'verified'
-  const superseded = useMemo(() => new Set(guides.filter(isVerified).map((g) => g.supersedes).filter(Boolean)), [guides])
-  const stateOf = (g) => g.status === 'collected' ? 'collected' : g.status === 'unavailable' ? 'unavailable'
-    : superseded.has(g.guide_id) ? 'superseded' : 'active'
-  // a guide line is shown by its newest version, so filters and counts go by lineage
   const shown = guides.filter((g) => g.status !== 'unavailable')
 
-  const lineState = (vs) => vs.some((g) => stateOf(g) === 'active') ? 'active' : 'collected'
 
   // authority -> program -> lineage -> versions (newest first)
   const sections = useMemo(() => {
@@ -76,18 +68,12 @@ export default function GuidesPage() {
       programs: [...progs.entries()].sort(([a], [b]) => (a === 'أدلة أخرى') - (b === 'أدلة أخرى') || a.localeCompare(b, 'ar')).map(([prog, lin]) => ({
         prog,
         lineages: [...lin.values()].map((vs) => [...vs].sort((a, b) => versionNum(b) - versionNum(a)))
-          .filter((vs) => filter === 'all' || lineState(vs) === filter)
           .sort((a, b) => a[0].name.localeCompare(b[0].name, 'ar')),
       })),
     })).map((s) => ({ ...s, programs: s.programs.filter((p) => p.lineages.length) }))
       .map((s) => ({ ...s, total: s.programs.reduce((n, p) => n + p.lineages.length, 0) }))
       .filter((s) => s.total)
-  }, [guides, query, filter, superseded])
-  const allLineages = useMemo(() => {
-    const m = new Map(); for (const g of shown) m.set(lineageOf(g), [...(m.get(lineageOf(g)) ?? []), g]); return [...m.values()]
-  }, [guides])
-  const counts = { all: allLineages.length, active: allLineages.filter((vs) => lineState(vs) === 'active').length,
-    collected: allLineages.filter((vs) => lineState(vs) === 'collected').length }
+  }, [guides, query])
 
   const submit = async (e) => {
     e.preventDefault()
@@ -98,19 +84,12 @@ export default function GuidesPage() {
     } catch (err) { setError(err.message) }
   }
 
-  const badge = (g) => {
-    const st = stateOf(g)
-    if (st === 'collected') return <span className="badge warn">قيد الإعداد</span>
-    if (st === 'superseded') return <span className="badge plain">إصدار سابق</span>
-    return <span className="badge ok">جاهز</span>
-  }
-
   return (
     <main className="page">
       <div className="page-head guides-head">
         <div>
           <h2>الأدلة والنسخ</h2>
-          <p>الأدلة مرتبة حسب الجهة المصدرة. <b>جاهز</b>: تُستخدم أرقامه عند تحليل أي قطعة. <b>قيد الإعداد</b>: نزّلناه من مصدره الرسمي ولم نقرأ أرقامه بعد.</p>
+          <p>الأدلة والاشتراطات العمرانية في الرياض مرتبة حسب الجهة المصدرة، مع رابط كل دليل في مصدره الرسمي.</p>
         </div>
         <button type="button" className="btn" onClick={() => setShowForm(!showForm)}>{showForm ? 'إغلاق النموذج' : '+ إضافة دليل'}</button>
       </div>
@@ -145,22 +124,14 @@ export default function GuidesPage() {
               </div>
             </div>
           </div>
-          <div className="muted">الدليل المضاف يُسجّل «بانتظار الاستخراج»، ولا يدخل في التحليل حتى تُستخرج اشتراطاته ويُتحقق منها.</div>
-          <button className="btn">إضافة إلى السجل</button>
+                    <button className="btn">إضافة إلى السجل</button>
         </form>
       )}
       {error && <div className="alert bad">{error}</div>}
-      {saved && <div className="alert info">أُضيف {saved} بانتظار الاستخراج.</div>}
+      {saved && <div className="alert info">أُضيف {saved} إلى السجل.</div>}
 
       <div className="guides-tools">
         <input className="guides-search" placeholder="ابحث باسم الدليل أو رمزه، مثل: T5.2" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <div className="chips">
-          {FILTERS.map(([k, l]) => (
-            <button key={k} type="button" className={`chip ${filter === k ? 'on' : ''}`} onClick={() => setFilter(k)}>
-              {l} <span className="chip-n">{counts[k]}</span>
-            </button>
-          ))}
-        </div>
       </div>
 
       {sections.length === 0 && <div className="card muted">لا توجد أدلة تطابق البحث.</div>}
@@ -177,25 +148,21 @@ export default function GuidesPage() {
                       <b>{vs[0].name}</b>
                     </div>
                     <div className="lineage-row">
-                      {badge(vs[0])}
                       <span className="v-num">الإصدار {vs[0].version}{yearOf(vs[0]) && !vs[0].version.includes(yearOf(vs[0])) ? ` · ${yearOf(vs[0])}` : ''}</span>
                       {vs[0].source_url && <a className="link v-link" href={vs[0].source_url} target="_blank" rel="noreferrer">المصدر الرسمي ↗</a>}
                     </div>
-                    {stateOf(vs[0]) === 'collected' && vs.some((g) => stateOf(g) === 'active') &&
-                      <div className="muted v-note">التحليل يستخدم الإصدار {vs.find((g) => stateOf(g) === 'active').version} حتى يجهز هذا الإصدار.</div>}
                     <button type="button" className="more" onClick={() => toggleOpen(vs[0].guide_id)}>
                       {open.has(vs[0].guide_id) ? 'إخفاء التفاصيل' : vs.length > 1 ? `التفاصيل والإصدارات السابقة (${vs.length - 1})` : 'التفاصيل'}
                     </button>
                     {open.has(vs[0].guide_id) && (
                       <ul className="versions">
                         {vs.map((g) => (
-                          <li key={g.guide_id} className={`version ${stateOf(g)}`}>
+                          <li key={g.guide_id} className="version">
                             <span className="v-num">الإصدار {g.version}</span>
-                            {badge(g)}
                             <span className="muted v-meta">الرمز <bdi dir="ltr">{g.guide_id}</bdi>{g.pages ? ` · ${g.pages} صفحة` : ''}
                               {' · '}{g.scope === 'special' ? `خاص بـ${g.area ?? 'نطاق محدد'}` : 'عام'} · {g.applies_to.map(typeLabel).join('، ')}</span>
                             {g.source_url && g !== vs[0] && <a className="link v-link" href={g.source_url} target="_blank" rel="noreferrer">المصدر ↗</a>}
-                            {g.notes && !isVerified(g) && <div className="muted v-note">{g.notes}</div>}
+                            {g.notes && g.status !== 'verified' && <div className="muted v-note">{g.notes}</div>}
                           </li>
                         ))}
                       </ul>
