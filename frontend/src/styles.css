@@ -143,6 +143,9 @@ details.audit ol { margin: .6rem 0 0; padding-inline-start: 1.2rem; font-size: .
 .workspace { display: grid; grid-template-columns: 380px 1fr; flex: 1; min-height: calc(100vh - 110px); }
 .panel { background: var(--surface-2); border-inline-end: 1px solid var(--line); padding: 1rem; overflow-y: auto; max-height: calc(100vh - 110px); }
 .viewport { position: relative; background: var(--map-bg); }
+.viewport > .map-canvas { position: absolute; inset: 0; } /* beats .maplibregl-map { position: relative } */
+.map-tip .maplibregl-popup-content { font: inherit; font-size: .8rem; white-space: pre-line; direction: rtl; background: var(--overlay-bg); color: var(--ink); border-radius: 8px; box-shadow: var(--shadow); padding: .4rem .6rem; }
+.map-tip .maplibregl-popup-tip { display: none; }
 .overlay { position: absolute; background: var(--overlay-bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); font-size: .8rem; padding: .5rem .7rem; }
 .overlay.top { top: 12px; inset-inline-start: 12px; }
 .overlay.bottom { bottom: 8px; inset-inline-end: 8px; font-size: .7rem; color: var(--ink-3); padding: .2rem .5rem; }

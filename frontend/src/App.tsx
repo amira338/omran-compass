@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import AnalyzePage from './pages/AnalyzePage'
 import LandingPage from './pages/LandingPage'
-import EnvelopePage from './pages/EnvelopePage'
 import GuidesPage from './pages/GuidesPage'
+
+// the map (MapLibre) is the heaviest part, so it loads only when its page is opened
+const EnvelopePage = lazy(() => import('./pages/EnvelopePage'))
 
 function BrandMark() {
   // compass needle pointing at a land parcel; colors follow the theme tokens
@@ -60,7 +62,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/analyze" element={<AnalyzePage />} />
-        <Route path="/envelope" element={<EnvelopePage />} />
+        <Route path="/envelope" element={<Suspense fallback={null}><EnvelopePage /></Suspense>} />
         <Route path="/guides" element={<GuidesPage />} />
       </Routes>
       <footer className="footnote">النتائج استرشادية ولا تغني عن قرار الجهة المختصة. الوكيل لا يحسم التعارض بل يحيله. لا تُحفظ أي بيانات للمستخدم.</footer>

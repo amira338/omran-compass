@@ -1,0 +1,162 @@
+import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import { Map as MapLibreMap, Popup, type ExpressionSpecification, type GeoJSONSource,
+  setWorkerUrl, type MapLayerMouseEvent, type MapMouseEvent, type StyleSpecification } from 'maplibre-gl'
+import type * as GeoJSON from 'geojson'
+import 'maplibre-gl/dist/maplibre-gl.css'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+
+// MapLibre 6 finds its worker next to its own file, which breaks once Vite bundles it:
+// hand it the worker file explicitly (Vite serves it in dev and copies it into dist on build)
+setWorkerUrl(workerUrl)
+
+export type Basemap = 'imagery' | 'streets'
+export type LngLat = [number, number]
+type Bbox = [number, number, number, number]
+
+/** An allowed-envelope polygon as the API returns it, plus the colour the page picked for it. */
+export interface EnvelopeProps {
+  kind: 'guide' | 'combined'
+  guide_name: string
+  height_m: number | null
+  color: string
+}
+
+export interface MapViewProps {
+  basemap: Basemap
+  /** the parcel being drawn: a LineString while open, a Polygon once closed */
+  draft?: GeoJSON.Feature | null
+  vertices?: LngLat[]
+  parcel?: GeoJSON.Feature[]
+  envelopes?: GeoJSON.Feature<GeoJSON.Geometry, EnvelopeProps>[]
+  drawing?: boolean
+  onMapClick?: (p: LngLat) => void
+  tooltip?: (p: EnvelopeProps) => string
+}
+
+export interface MapHandle {
+  fitBounds: (bbox: Bbox, maxZoom?: number) => void
+  flyTo: (o: { center: LngLat; zoom: number; pitch?: number; bearing?: number; duration?: number }) => void
+  /** zoom in place, keeping the current centre; resets tilt so a parcel can be drawn */
+  zoomTo: (zoom: number, duration?: number) => void
+  getZoom: () => number
+}
+
+export const START = { center: [46.64, 24.72] as LngLat, zoom: 11.5 }
+const DRAW_COLOR = '#ffd666'
+const OFM = 'https://tiles.openfreemap.org'
+
+const STYLES: Record<Basemap, string | StyleSpecification> = {
+  // free OSM vector map, no key: https://openfreemap.org
+  streets: `${OFM}/styles/liberty`,
+  imagery: {
+    version: 8,
+    glyphs: `${OFM}/fonts/{fontstack}/{range}.pbf`,
+    sources: {
+      imagery: {
+        type: 'raster', tileSize: 256, maxzoom: 19,
+        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+      },
+    },
+    layers: [{ id: 'imagery', type: 'raster', source: 'imagery' }],
+  },
+}
+
+// Arabic names first; MapLibre 6 shapes Arabic itself, no RTL plugin needed
+const ARABIC_LABEL: ExpressionSpecification = ['coalesce', ['get', 'name:ar'], ['get', 'name'], ['get', 'name_en']]
+function arabicLabels(_prev: StyleSpecification | undefined, next: StyleSpecification): StyleSpecification {
+  return {
+    ...next,
+    layers: next.layers.map((l) => (l.type === 'symbol' && l.layout?.['text-field']
+      ? { ...l, layout: { ...l.layout, 'text-field': ARABIC_LABEL } } : l)),
+  }
+}
+
+const fc = (features: GeoJSON.Feature[] = []): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features })
+const ENVELOPE_LAYERS = ['envelopes-guide', 'envelopes-combined']
+
+function addOverlays(map: MapLibreMap) {
+  for (const id of ['draft', 'vertices', 'parcel', 'envelopes']) map.addSource(id, { type: 'geojson', data: fc() })
+  const height: ExpressionSpecification = ['coalesce', ['get', 'height_m'], 0.3]
+  map.addLayer({ id: 'parcel-fill', type: 'fill', source: 'parcel', paint: { 'fill-color': '#ffffff', 'fill-opacity': 0.24 } })
+  map.addLayer({ id: 'parcel-line', type: 'line', source: 'parcel', paint: { 'line-color': '#ffffff', 'line-width': 2 } })
+  map.addLayer({ id: 'envelopes-base', type: 'line', source: 'envelopes',
+    paint: { 'line-color': ['get', 'color'], 'line-width': 1.5 } })
+  map.addLayer({ id: 'envelopes-guide', type: 'fill-extrusion', source: 'envelopes', filter: ['==', ['get', 'kind'], 'guide'],
+    paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': height, 'fill-extrusion-opacity': 0.47 } })
+  map.addLayer({ id: 'envelopes-combined', type: 'fill-extrusion', source: 'envelopes', filter: ['==', ['get', 'kind'], 'combined'],
+    paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': height, 'fill-extrusion-opacity': 0.67 } })
+  map.addLayer({ id: 'draft-fill', type: 'fill', source: 'draft', filter: ['==', ['geometry-type'], 'Polygon'],
+    paint: { 'fill-color': DRAW_COLOR, 'fill-opacity': 0.24 } })
+  map.addLayer({ id: 'draft-line', type: 'line', source: 'draft', paint: { 'line-color': DRAW_COLOR, 'line-width': 2 } })
+  map.addLayer({ id: 'vertices', type: 'circle', source: 'vertices',
+    paint: { 'circle-radius': 4, 'circle-color': DRAW_COLOR, 'circle-stroke-color': '#000000', 'circle-stroke-width': 1 } })
+}
+
+const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref) {
+  const box = useRef<HTMLDivElement>(null)
+  const mapRef = useRef<MapLibreMap | null>(null)
+  const latest = useRef(props)
+  latest.current = props
+
+  const sync = () => {
+    const map = mapRef.current
+    if (!map || !map.getSource('draft')) return
+    const p = latest.current
+    const set = (id: string, data: GeoJSON.FeatureCollection) => (map.getSource(id) as GeoJSONSource).setData(data)
+    set('draft', fc(p.draft ? [p.draft] : []))
+    set('vertices', fc((p.vertices ?? []).map((c) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: c } }))))
+    set('parcel', fc(p.parcel))
+    set('envelopes', fc(p.envelopes))
+  }
+
+  useEffect(() => {
+    const map = new MapLibreMap({
+      container: box.current!, style: STYLES[latest.current.basemap], transformStyle: arabicLabels,
+      center: START.center, zoom: START.zoom, maxPitch: 70, attributionControl: false,
+    })
+    mapRef.current = map
+    // overlays live outside the basemap style, so they are re-added whenever the style changes
+    map.on('style.load', () => { addOverlays(map); sync() })
+    map.on('click', (e: MapMouseEvent) => latest.current.onMapClick?.([e.lngLat.lng, e.lngLat.lat]))
+
+    const popup = new Popup({ closeButton: false, closeOnClick: false, className: 'map-tip' })
+    for (const id of ENVELOPE_LAYERS) {
+      map.on('mousemove', id, (e: MapLayerMouseEvent) => {
+        const f = e.features?.[0]
+        const text = f && latest.current.tooltip?.(f.properties as EnvelopeProps)
+        if (!text || latest.current.drawing) { popup.remove(); return }
+        popup.setLngLat(e.lngLat).setText(text).addTo(map)
+      })
+      map.on('mouseleave', id, () => popup.remove())
+    }
+    return () => { popup.remove(); map.remove(); mapRef.current = null }
+  }, [])
+
+  const shownBase = useRef(props.basemap)
+  useEffect(() => {
+    if (!mapRef.current || shownBase.current === props.basemap) return
+    shownBase.current = props.basemap
+    // full reload (no diff) so 'style.load' fires and the overlays come back on the new basemap
+    mapRef.current.setStyle(STYLES[props.basemap], { diff: false, transformStyle: arabicLabels })
+  }, [props.basemap])
+  useEffect(sync, [props.draft, props.vertices, props.parcel, props.envelopes])
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map) return
+    if (props.drawing) map.doubleClickZoom.disable(); else map.doubleClickZoom.enable()
+    map.getCanvas().style.cursor = props.drawing ? 'crosshair' : ''
+  }, [props.drawing])
+
+  useImperativeHandle(ref, () => ({
+    fitBounds: (b, maxZoom = 17) => mapRef.current?.fitBounds([[b[0], b[1]], [b[2], b[3]]],
+      { padding: 40, maxZoom, pitch: 0, bearing: 0, duration: 800 }),
+    flyTo: ({ center, zoom, pitch = 0, bearing = 0, duration = 800 }) =>
+      mapRef.current?.flyTo({ center, zoom, pitch, bearing, duration }),
+    zoomTo: (zoom, duration = 600) => mapRef.current?.easeTo({ zoom, pitch: 0, bearing: 0, duration }),
+    getZoom: () => mapRef.current?.getZoom() ?? START.zoom,
+  }), [])
+
+  return <div ref={box} className="map-canvas" />
+})
+
+export default MapView

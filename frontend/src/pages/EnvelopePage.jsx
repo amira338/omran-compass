@@ -1,35 +1,21 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import DeckGL from '@deck.gl/react'
-import { WebMercatorViewport } from '@deck.gl/core'
-import { BitmapLayer, GeoJsonLayer, ScatterplotLayer } from '@deck.gl/layers'
-import { TileLayer } from '@deck.gl/geo-layers'
+import MapView from '../features/map/MapView'
 import { getEnvelope, searchDistricts } from '../api/client'
 import { Field, ProjectTypeSelect, VerdictTiles, typeLabel } from '../components/ui'
 
 // brand-derived: clay, ochre, slate; the combined envelope is palm green
 const GUIDE_COLORS = [[168, 100, 58], [201, 138, 46], [88, 98, 150], [150, 110, 160]]
 const COMBINED_COLOR = [95, 181, 133]
-const DRAW_COLOR = [255, 214, 102]
 const BASEMAPS = {
-  imagery: { label: 'صورة جوية', maxZoom: 19,
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  imagery: { label: 'صورة جوية',
     credit: 'صور: Esri, Maxar, Earthstar Geographics · الأحياء: © OpenStreetMap contributors' },
-  streets: { label: 'خريطة', maxZoom: 19,
-    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    credit: '© OpenStreetMap contributors' },
+  streets: { label: 'خريطة',
+    credit: 'OpenFreeMap · © OpenMapTiles · بيانات © OpenStreetMap contributors' },
 }
+const NO_POINTS = []
 const SIDES = [['N', 'شمال'], ['E', 'شرق'], ['S', 'جنوب'], ['W', 'غرب']]
 const GEOPORTAL = 'https://mapservice.alriyadh.gov.sa/geoportal/geomap'
-const START = { longitude: 46.64, latitude: 24.72, zoom: 11.5, pitch: 0, bearing: 0 }
-
-const makeBasemap = (key) => new TileLayer({
-  id: `basemap-${key}`, data: BASEMAPS[key].url, minZoom: 0, maxZoom: BASEMAPS[key].maxZoom, tileSize: 256,
-  renderSubLayers: (props) => {
-    const [[w, s], [e, n]] = props.tile.boundingBox
-    return new BitmapLayer(props, { data: null, image: props.data, bounds: [w, s, e, n] })
-  },
-})
 
 function centroidOf(ring) {
   const pts = ring.slice(0, -1)
@@ -48,23 +34,18 @@ export default function EnvelopePage() {
   const [drawing, setDrawing] = useState(false)
   const [query, setQuery] = useState('')
   const [hits, setHits] = useState(null)
-  const [viewState, setViewState] = useState(START)
+  const map = useRef(null)
   const [data, setData] = useState(null)
   const [hidden, setHidden] = useState({})
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
   const [base, setBase] = useState('imagery')
-  const basemap = useMemo(() => makeBasemap(base), [base])
   const set = (k) => (v) => setForm({ ...form, [k]: v })
 
   const closed = !drawing && points.length >= 3
   const polygon = closed ? { type: 'Polygon', coordinates: [[...points, points[0]]] } : null
 
-  const flyTo = (bbox) => {
-    const vp = new WebMercatorViewport({ width: 800, height: 600 })
-    const { longitude, latitude, zoom } = vp.fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding: 40 })
-    setViewState({ longitude, latitude, zoom: Math.min(zoom, 17), pitch: 0, bearing: 0, transitionDuration: 800 })
-  }
+  const flyTo = (bbox) => map.current?.fitBounds(bbox, 17)
 
   const search = async (e) => {
     e.preventDefault()
@@ -74,12 +55,13 @@ export default function EnvelopePage() {
 
   const startDrawing = () => {
     setPoints([]); setData(null); setError(null); setDrawing(true)
-    if (viewState.zoom < 16) setViewState({ ...viewState, zoom: 17, pitch: 0, bearing: 0, transitionDuration: 600 })
+    const m = map.current
+    if (m && m.getZoom() < 16) m.zoomTo(17)
   }
   const finishDrawing = () => { if (points.length >= 3) setDrawing(false) }
 
-  const onMapClick = ({ coordinate }) => {
-    if (!drawing || !coordinate) return
+  const onMapClick = (coordinate) => {
+    if (!drawing) return
     setPoints((p) => [...p, coordinate])
   }
 
@@ -98,8 +80,7 @@ export default function EnvelopePage() {
       const res = await getEnvelope(requestBody())
       setData(res); setHidden({})
       const ring = res.features.find((f) => f.properties.kind === 'parcel').geometry.coordinates[0]
-      const [longitude, latitude] = centroidOf(ring)
-      setViewState({ longitude, latitude, zoom: 18.4, pitch: 55, bearing: 30, transitionDuration: 900 })
+      map.current?.flyTo({ center: centroidOf(ring), zoom: 18.4, pitch: 55, bearing: 30, duration: 900 })
     } catch (err) { setError(err.message) } finally { setLoading(false) }
   }
 
@@ -109,30 +90,16 @@ export default function EnvelopePage() {
     ? COMBINED_COLOR : GUIDE_COLORS[guideList.indexOf(f) % GUIDE_COLORS.length]
   const keyOf = (f) => f.properties.guide_id ?? 'combined'
 
-  const layers = useMemo(() => {
-    const out = [basemap]
-    if (mode === 'draw' && points.length && !data) {
-      const ring = closed ? [...points, points[0]] : points
-      out.push(new GeoJsonLayer({ id: 'draft', data: { type: 'Feature', geometry: closed
-        ? { type: 'Polygon', coordinates: [ring] } : { type: 'LineString', coordinates: ring } },
-        stroked: true, filled: closed, getFillColor: [...DRAW_COLOR, 60], getLineColor: DRAW_COLOR, lineWidthMinPixels: 2 }))
-      out.push(new ScatterplotLayer({ id: 'vertices', data: points, getPosition: (p) => p, getRadius: 4,
-        radiusUnits: 'pixels', getFillColor: DRAW_COLOR, getLineColor: [0, 0, 0], stroked: true, lineWidthMinPixels: 1 }))
-    }
-    if (data) {
-      const parcel = data.features.filter((f) => f.properties.kind === 'parcel')
-      const visible = envelopes.filter((f) => !hidden[keyOf(f)])
-      out.push(
-        new GeoJsonLayer({ id: 'parcel', data: parcel, stroked: true, filled: true,
-          getFillColor: [255, 255, 255, 60], getLineColor: [255, 255, 255], lineWidthMinPixels: 2 }),
-        new GeoJsonLayer({ id: 'envelopes', data: visible, extruded: true, wireframe: true, pickable: true,
-          getElevation: (f) => f.properties.height_m ?? 0.3,
-          getFillColor: (f) => [...colorOf(f), f.properties.kind === 'combined' ? 170 : 120],
-          getLineColor: (f) => colorOf(f),
-          updateTriggers: { getFillColor: [hidden, data], getLineColor: [hidden, data] } }))
-    }
-    return out
-  }, [data, hidden, basemap, points, drawing, mode])
+  const rgb = (c) => `rgb(${c.join(',')})`
+  const draft = useMemo(() => {
+    if (mode !== 'draw' || !points.length || data) return null
+    const ring = closed ? [...points, points[0]] : points
+    return { type: 'Feature', properties: {}, geometry: closed
+      ? { type: 'Polygon', coordinates: [ring] } : { type: 'LineString', coordinates: ring } }
+  }, [mode, points, data, closed])
+  const parcel = useMemo(() => (data ? data.features.filter((f) => f.properties.kind === 'parcel') : []), [data])
+  const shownEnvelopes = useMemo(() => envelopes.filter((f) => !hidden[keyOf(f)])
+    .map((f) => ({ ...f, properties: { ...f.properties, color: rgb(colorOf(f)) } })), [data, hidden])
 
   const s = data?.summary
   const district = s?.parcel?.district?.name
@@ -243,7 +210,7 @@ export default function EnvelopePage() {
                     <label key={k} className={`layer ${hidden[k] ? 'off' : ''}`}>
                       <input type="checkbox" checked={!hidden[k]} onChange={() => setHidden({ ...hidden, [k]: !hidden[k] })} />
                       <div>
-                        <div><span className="swatch" style={{ background: `rgb(${colorOf(f).join(',')})` }} /><b>{p.guide_name}</b></div>
+                        <div><span className="swatch" style={{ background: rgb(colorOf(f)) }} /><b>{p.guide_name}</b></div>
                         <div className="muted">الارتفاع {fmt(p.height_m)} م · المساحة القابلة للبناء {fmt(p.footprint_area_m2)} م²</div>
                         {p.notes.length > 0 && <ul>{p.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
                       </div>
@@ -260,11 +227,9 @@ export default function EnvelopePage() {
         </aside>
 
         <section className={`viewport ${drawing ? 'drawing' : ''}`}>
-          <DeckGL viewState={viewState} onViewStateChange={({ viewState: v }) => setViewState(v)}
-            controller={{ doubleClickZoom: !drawing }} layers={layers} onClick={onMapClick}
-            getCursor={({ isDragging }) => (drawing ? 'crosshair' : isDragging ? 'grabbing' : 'grab')}
-            getTooltip={({ object }) => object?.properties && object.properties.kind !== 'parcel' &&
-              `${object.properties.guide_name}\nالارتفاع: ${fmt(object.properties.height_m)} م`} />
+          <MapView ref={map} basemap={base} draft={draft} vertices={mode === 'draw' && !data ? points : NO_POINTS}
+            parcel={parcel} envelopes={shownEnvelopes} drawing={drawing} onMapClick={onMapClick}
+            tooltip={(p) => `${p.guide_name}\nالارتفاع: ${fmt(p.height_m)} م`} />
           {!data && mode === 'sample' && <div className="empty"><div><b>اختر قطعة تجريبية واحسب الغلاف</b></div></div>}
           {data && (
             <div className="overlay top">
