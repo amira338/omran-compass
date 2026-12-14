@@ -148,3 +148,37 @@ def test_llm_extractor_refuses_clearly_when_unavailable(monkeypatch, tmp_path):
     monkeypatch.setattr(extract_llm, "get_provider", lambda: Down())
     with pytest.raises(LLMUnavailable, match="--method rules"):
         extract_llm.extract_pdf(tmp_path / "x.pdf")
+
+
+# --- /api/health ---------------------------------------------------------------
+
+def test_health_reports_provider_without_calling_it(monkeypatch):
+    from fastapi.testclient import TestClient
+    import app.main as main
+
+    class NoKey:
+        name = "claude"
+        def is_available(self): return False
+        def generate(self, *a, **k): raise AssertionError("health must not call the model")
+
+    monkeypatch.setattr(main, "get_provider", lambda: NoKey())
+    client = TestClient(main.app)
+    for path in ("/api/health", "/health"):
+        assert client.get(path).json() == {"status": "ok", "llm_provider": "claude", "llm_available": False}
+
+
+def test_health_pings_ollama_with_short_timeout(monkeypatch):
+    from fastapi.testclient import TestClient
+    import app.main as main
+
+    seen = {}
+
+    class Ollama:
+        name = "ollama"
+        def is_available(self, timeout=3):
+            seen["timeout"] = timeout
+            return True
+
+    monkeypatch.setattr(main, "get_provider", lambda: Ollama())
+    r = TestClient(main.app).get("/api/health").json()
+    assert r["llm_provider"] == "ollama" and r["llm_available"] is True and seen["timeout"] == 1

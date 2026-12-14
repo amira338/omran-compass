@@ -37,20 +37,45 @@ eval/       الأسئلة الذهبية وحالات التعارض وسكرب
 docs/       المعمارية والحوكمة
 ```
 
-## التشغيل
+## التشغيل محلياً
 
-```bash
-# Backend
+تحتاجين نافذتي طرفية: وحدة للخادم ووحدة للواجهة.
+
+**1. الإعدادات (مرة وحدة):** انسخي `.env.example` إلى `.env` في مجلد المشروع.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+مفتاح الذكاء الاصطناعي اختياري. بدونه يشتغل التحليل والمطابقة والتقرير والغلاف عادي، لأنها قواعد ثابتة. اختاري المزوّد بـ `LLM_PROVIDER` (`claude` أو `ollama`).
+
+**2. الخادم (Backend):**
+
+```powershell
 cd backend
-python -m venv .venv && .venv\Scripts\activate   # Windows
-pip install -r requirements.txt
-uvicorn app.main:app --reload            # http://localhost:8000/docs
-pytest
+python -m venv .venv          # أول مرة فقط
+.venv\Scripts\activate
+pip install -r requirements.txt   # أول مرة فقط
+uvicorn app.main:app --reload --port 8000    # http://localhost:8000/docs
+```
 
-# Frontend
+**3. الواجهة (Frontend):**
+
+```powershell
 cd frontend
-npm install
-npm run dev                              # http://localhost:5173
+npm install                   # أول مرة فقط
+npm run dev                   # http://localhost:5173
+```
+
+الواجهة ترسل طلبات `/api` للخادم على المنفذ 8000 عبر Vite. وإذا كان الخادم على منفذ ثاني، عدّلي `API_PROXY_TARGET` قبل `npm run dev`، مثلاً: `$env:API_PROXY_TARGET="http://127.0.0.1:8010"`.
+
+**للتأكد إن كل شي شغّال:** افتحي http://localhost:5173/api/health. لازم يطلع `"status":"ok"`، و `llm_available` يوضح إذا الذكاء الاصطناعي متاح.
+
+**الفحوصات:**
+
+```powershell
+cd backend; .venv\Scripts\python -m pytest
+cd frontend; npm run typecheck; npm run build
 ```
 
 ## الحزمة التقنية

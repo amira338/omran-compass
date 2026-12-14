@@ -89,9 +89,9 @@ class OllamaProvider:
         self.model = model or settings.ollama_model
         self.http = client or httpx.Client(timeout=120)
 
-    def is_available(self) -> bool:
+    def is_available(self, timeout: float = 3) -> bool:
         try:
-            return self.http.get(f"{self.base_url}/api/tags", timeout=3).status_code == 200
+            return self.http.get(f"{self.base_url}/api/tags", timeout=timeout).status_code == 200
         except httpx.HTTPError:
             return False
 
