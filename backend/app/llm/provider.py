@@ -1,4 +1,4 @@
-"""One switchable LLM layer. Pick the provider with LLM_PROVIDER in .env ("claude" or "ollama").
+"""One switchable LLM layer. Pick the provider with LLM_PROVIDER in .env ("claude", "gemini" or "ollama").
 
 The LLM only reads text and writes explanations or extraction candidates. It never decides
 compliance: rules/engine.py does that deterministically. When no provider is available
@@ -123,13 +123,72 @@ class OllamaProvider:
             return None
 
 
-PROVIDERS = {"claude": ClaudeProvider, "anthropic": ClaudeProvider, "ollama": OllamaProvider}
+class GeminiProvider:
+    """Google Gemini through the official google-genai SDK. Key: GEMINI_API_KEY (Google AI Studio).
+    Free tier: Google may use the inputs to improve its products, so callers send only public guide text
+    and rule results, never parcel geometry or anything that identifies the user."""
+    name = "gemini"
+
+    def __init__(self, model: str | None = None, api_key: str | None = None, client=None, timeout_s: float = 20):
+        self.model = model or settings.gemini_model
+        self._key = api_key if api_key is not None else settings.gemini_api_key
+        self._client = client
+        self.timeout_ms = int(timeout_s * 1000)
+
+    @property
+    def client(self):
+        if self._client is None:
+            if not self._key:
+                raise LLMUnavailable("GEMINI_API_KEY is not set")
+            from google import genai
+            from google.genai import types
+            self._client = genai.Client(api_key=self._key, http_options=types.HttpOptions(timeout=self.timeout_ms))
+        return self._client
+
+    def is_available(self) -> bool:
+        return bool(self._client is not None or self._key)
+
+    def _config(self, system, max_tokens, **extra):
+        from google.genai import types
+        # Gemini 3.6+ ignores temperature (and warns), so it is not sent
+        return types.GenerateContentConfig(system_instruction=system, max_output_tokens=max_tokens, **extra)
+
+    def generate(self, system, prompt, *, max_tokens=1024, temperature=0.0):
+        try:
+            r = self.client.models.generate_content(model=self.model, contents=prompt,
+                                                    config=self._config(system, max_tokens))
+        except LLMUnavailable:
+            raise
+        except Exception as e:
+            raise LLMUnavailable(f"Gemini did not answer: {type(e).__name__}") from e
+        return r.text or ""
+
+    def generate_structured(self, system, prompt, schema, *, images=None, max_tokens=1024):
+        from google.genai import types
+        contents = [types.Part.from_bytes(data=img, mime_type="image/png") for img in images or []] + [prompt]
+        try:
+            r = self.client.models.generate_content(
+                model=self.model, contents=contents,
+                config=self._config(system, max_tokens, response_mime_type="application/json",
+                                    response_schema=schema))
+        except LLMUnavailable:
+            raise
+        except Exception as e:
+            raise LLMUnavailable(f"Gemini did not answer: {type(e).__name__}") from e
+        try:
+            return schema.model_validate(json.loads(r.text or ""))
+        except (json.JSONDecodeError, ValidationError):
+            return None
+
+
+PROVIDERS = {"claude": ClaudeProvider, "anthropic": ClaudeProvider, "gemini": GeminiProvider,
+             "google": GeminiProvider, "ollama": OllamaProvider}
 
 
 def get_provider(name: str | None = None) -> LLMProvider:
     key = (name or os.environ.get("LLM_PROVIDER") or settings.llm_provider or "claude").strip().lower()
     if key not in PROVIDERS:
-        raise ValueError(f"Unknown LLM_PROVIDER '{key}'. Use one of: claude, ollama.")
+        raise ValueError(f"Unknown LLM_PROVIDER '{key}'. Use one of: claude, gemini, ollama.")
     return PROVIDERS[key]()
 
 

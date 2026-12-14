@@ -7,7 +7,7 @@ import pytest
 from pydantic import BaseModel
 
 from app.llm import provider as llm
-from app.llm import ClaudeProvider, LLMUnavailable, OllamaProvider, get_provider, try_generate
+from app.llm import ClaudeProvider, GeminiProvider, LLMUnavailable, OllamaProvider, get_provider, try_generate
 
 
 class Answer(BaseModel):
@@ -23,7 +23,8 @@ def ollama(handler):
 # --- selection ---------------------------------------------------------------
 
 @pytest.mark.parametrize("value, cls", [("claude", ClaudeProvider), ("anthropic", ClaudeProvider),
-                                        ("OLLAMA", OllamaProvider), (" ollama ", OllamaProvider)])
+                                        ("OLLAMA", OllamaProvider), (" ollama ", OllamaProvider),
+                                        ("gemini", GeminiProvider), ("Google", GeminiProvider)])
 def test_provider_selected_by_env(monkeypatch, value, cls):
     monkeypatch.setenv("LLM_PROVIDER", value)
     assert isinstance(get_provider(), cls)
@@ -36,8 +37,8 @@ def test_default_is_claude(monkeypatch):
 
 
 def test_unknown_provider_is_a_clear_error(monkeypatch):
-    monkeypatch.setenv("LLM_PROVIDER", "gemini")
-    with pytest.raises(ValueError, match="Unknown LLM_PROVIDER 'gemini'"):
+    monkeypatch.setenv("LLM_PROVIDER", "mistral")
+    with pytest.raises(ValueError, match="Unknown LLM_PROVIDER 'mistral'"):
         get_provider()
 
 
@@ -182,3 +183,54 @@ def test_health_pings_ollama_with_short_timeout(monkeypatch):
     monkeypatch.setattr(main, "get_provider", lambda: Ollama())
     r = TestClient(main.app).get("/api/health").json()
     assert r["llm_provider"] == "ollama" and r["llm_available"] is True and seen["timeout"] == 1
+
+
+# --- Gemini (google-genai client faked) ---------------------------------------
+
+class FakeModels:
+    def __init__(self, text="", error=None):
+        self.text, self.error, self.calls = text, error, []
+
+    def generate_content(self, *, model, contents, config):
+        self.calls.append({"model": model, "contents": contents, "config": config})
+        if self.error:
+            raise self.error
+        return SimpleNamespace(text=self.text)
+
+
+def gemini(text="", error=None):
+    models = FakeModels(text, error)
+    return GeminiProvider(model="gemini-3.8-flash", api_key="test", client=SimpleNamespace(models=models)), models
+
+
+def test_gemini_generate_sends_system_and_limits_without_temperature():
+    p, models = gemini("شرح قصير")
+    assert p.generate("نظام", "سؤال", max_tokens=200, temperature=0.7) == "شرح قصير"
+    call = models.calls[0]
+    assert call["model"] == "gemini-3.8-flash" and call["contents"] == "سؤال"
+    assert call["config"].system_instruction == "نظام" and call["config"].max_output_tokens == 200
+    assert call["config"].temperature is None  # Gemini 3.6+ ignores it
+
+
+def test_gemini_structured_parses_json_and_rejects_bad_output():
+    p, models = gemini(json.dumps({"value": 3, "note": "ص22"}))
+    assert p.generate_structured("s", "p", Answer) == Answer(value=3, note="ص22")
+    assert models.calls[0]["config"].response_mime_type == "application/json"
+    p, _ = gemini("ليس JSON")
+    assert p.generate_structured("s", "p", Answer) is None
+
+
+def test_gemini_errors_become_unavailable():
+    p, _ = gemini(error=TimeoutError("slow"))
+    with pytest.raises(LLMUnavailable):
+        p.generate("s", "p")
+
+
+def test_gemini_without_key_is_unavailable(monkeypatch):
+    monkeypatch.setattr(llm.settings, "gemini_api_key", None)
+    p = GeminiProvider()
+    assert not p.is_available()
+    with pytest.raises(LLMUnavailable):
+        p.generate("s", "p")
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    assert try_generate("s", "p") is None

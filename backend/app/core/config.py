@@ -28,10 +28,12 @@ class Settings(BaseSettings):
     guides_raw_dir: Path = ROOT / "data/guides/raw"
     guides_text_dir: Path = ROOT / "data/guides/text"
 
-    # LLM layer (app/llm): "claude" or "ollama"
+    # LLM layer (app/llm): "claude", "gemini" or "ollama". Keys go in the repo-root .env (ROOT / ".env").
     llm_provider: str = "claude"
     anthropic_api_key: str | None = None
     claude_model: str = "claude-opus-5-5"
+    gemini_api_key: str | None = None
+    gemini_model: str = "gemini-3.8-flash"  # stable Flash with a free tier (Google AI Studio, Dec 2026)
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:1.5b"
 
