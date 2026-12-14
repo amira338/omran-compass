@@ -101,6 +101,7 @@ class AnalyzeRequest(BaseModel):
     street_width_m: float | None = None  # overrides the parcel layer value
     unit_area_m2: float | None = None
     has_courtyard: bool | None = None
+    floors: int | None = Field(None, gt=0, le=80)  # the building's floors (some setbacks depend on it)
 
 
 # --- the user's project (what they intend to build) ------------------------------------------

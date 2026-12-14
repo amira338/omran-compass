@@ -37,6 +37,7 @@ def locate_parcel(s: State) -> State:
         "street_width_m": r.get("street_width_m") or attrs.get("street_width_m"),
         "unit_area_m2": r.get("unit_area_m2"),
         "has_courtyard": r.get("has_courtyard"),
+        "floors": r.get("floors"),
     }
     source = "مرسومة من المستخدم" if r.get("parcel_geometry") else "قطعة تجريبية"
     where = f"حي {district['name']} (OpenStreetMap)" if district else "حي غير محدد في OpenStreetMap"

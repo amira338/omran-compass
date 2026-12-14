@@ -34,10 +34,15 @@ def build_envelopes(req: AnalyzeRequest) -> dict:
 
     # per guide: its own values (strictest of its own records per metric)
     per_guide: dict[str, dict] = defaultdict(dict)
+    pending: dict[str, list[str]] = defaultdict(list)  # values that wait for a project input
     names = {}
     for f in report["findings"]:
         for r in f["requirements"]:
-            if f["metric"] not in METRICS or r["value"] is None:
+            if f["metric"] not in METRICS:
+                continue
+            if r["value"] is None:
+                if r.get("note"):
+                    pending[r["citation"]["guide_id"]].append(f"{f['label']}: {r['note']}")
                 continue
             gid = r["citation"]["guide_id"]
             names[gid] = r["citation"].get("short_name") or r["citation"]["guide_name"]
@@ -56,7 +61,7 @@ def build_envelopes(req: AnalyzeRequest) -> dict:
             "values": values, "notes": e["notes"] + (extra or [])}})
 
     for gid, values in per_guide.items():
-        add("guide", gid, names[gid], values)
+        add("guide", gid, names[gid], values, pending.get(gid))
 
     # combined: governing values from the classification; conflicts are listed, not resolved
     gov, flagged = {}, []

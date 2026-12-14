@@ -43,7 +43,7 @@ export const EXAMPLE_P002: Partial<Draft> = { building_height_m: '12', floors: '
   units_count: '12', parking_spaces: '18' }
 
 // accept Arabic-Indic digits and the Arabic decimal separator as typed on a phone
-const toNumber = (s: string): number | null => {
+export const toNumber = (s: string): number | null => {
   const t = s.trim().replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace('٫', '.')
   if (!t) return null
   const n = Number(t)

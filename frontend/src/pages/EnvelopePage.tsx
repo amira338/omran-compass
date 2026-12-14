@@ -8,7 +8,7 @@ import ResultsPanel from '../features/results/ResultsPanel'
 import { useCompliance } from '../features/results/useCompliance'
 import type { CheckRequest } from '../api/check'
 import { getParcelInfo, getZones, type ParcelInfo } from '../api/parcel'
-import { EXAMPLE_P002, useProjectInput, type Draft, type LandUse } from '../features/project-form/useProjectInput'
+import { EXAMPLE_P002, toNumber, useProjectInput, type Draft, type LandUse } from '../features/project-form/useProjectInput'
 import { getEnvelope, searchDistricts } from '../api/client'
 import { Field, ProjectTypeSelect, VerdictTiles, typeLabel } from '../components/ui'
 
@@ -130,7 +130,9 @@ export default function EnvelopePage() {
   }
 
   const requestBody = () => {
-    const common = { project_type: project.draft.land_use, has_courtyard: form.courtyard === 'yes' }
+    // the building's floors decide the ministry guide's side/rear setback (2 m up to five floors, 3 m above)
+    const fl = project.errors.floors ? null : toNumber(project.draft.floors)
+    const common = { project_type: project.draft.land_use, has_courtyard: form.courtyard === 'yes', floors: fl }
     if (mode === 'sample') return { ...common, parcel_id: form.parcel_id.trim() }
     return { ...common, parcel_geometry: polygon, front_side: form.front_side,
       street_width_m: form.street_width_m ? Number(form.street_width_m) : null }

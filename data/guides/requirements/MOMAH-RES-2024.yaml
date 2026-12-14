@@ -32,15 +32,35 @@ requirements:
     applies_to: [residential, mixed]
     note: "الحد الأدنى لارتفاع أرضية الدور الأرضي عن منتصف الرصيف أمام المدخل"
     citation: {article: "البند 5-1-5 فقرة 2", page: 26, printed_page: 25}
+  # Clause 2-4 item 4 (PDF p.22, printed p.21): the setback from neighbours is at least 3 m for buildings
+  # of more than five floors and 2 m for five floors or fewer. Side and rear are taken as neighbour
+  # boundaries. A side or rear facing a STREET (corner parcel) follows a different rule in the same item
+  # (one fifth of the street width, at least 2 m), which is not modelled yet.
   - metric: setback_side_m
     value: 2
     operator: ">="
+    when: "floors <= 5"
     applies_to: [residential, mixed]
-    note: "الارتداد من المجاورين 2م للمباني خمسة أدوار فأقل (3م لأكثر من خمسة أدوار)"
+    note: "الارتداد من المجاورين 2م للمباني خمسة أدوار فأقل"
+    citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
+  - metric: setback_side_m
+    value: 3
+    operator: ">="
+    when: "floors > 5"
+    applies_to: [residential, mixed]
+    note: "الارتداد من المجاورين 3م للمباني أكثر من خمسة أدوار"
     citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
   - metric: setback_rear_m
     value: 2
     operator: ">="
+    when: "floors <= 5"
     applies_to: [residential, mixed]
-    note: "الارتداد من المجاورين 2م للمباني خمسة أدوار فأقل (3م لأكثر من خمسة أدوار)"
+    note: "الارتداد من المجاورين 2م للمباني خمسة أدوار فأقل"
+    citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
+  - metric: setback_rear_m
+    value: 3
+    operator: ">="
+    when: "floors > 5"
+    applies_to: [residential, mixed]
+    note: "الارتداد من المجاورين 3م للمباني أكثر من خمسة أدوار"
     citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}

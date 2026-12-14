@@ -38,7 +38,8 @@ def evaluate(expr: str, inputs: dict):
     return eval(compile(tree, "<rule>", "eval"), {"__builtins__": {}}, {**_FUNCS, **inputs})
 
 
-INPUT_LABELS = {"street_width_m": "عرض الشارع", "unit_area_m2": "مساحة الوحدة السكنية", "has_courtyard": "وجود فناء داخلي"}
+INPUT_LABELS = {"street_width_m": "عرض الشارع", "unit_area_m2": "مساحة الوحدة السكنية", "has_courtyard": "وجود فناء داخلي",
+                "floors": "عدد أدوار المبنى"}
 
 
 def requirements_for(guide: Guide, project_type: ProjectType, inputs: dict) -> tuple[list[Requirement], list[str]]:
