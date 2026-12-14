@@ -161,6 +161,19 @@ details.audit ol { margin: .6rem 0 0; padding-inline-start: 1.2rem; font-size: .
 .basemap-switch button.on { background: var(--primary); color: var(--primary-ink); }
 .grid-2 > * { min-width: 0; }
 .field input, .field select { width: 100%; }
+
+/* project form */
+.unit-input { position: relative; }
+.unit-input input { padding-left: 2.6rem; text-align: right; } /* number on the right, unit on the left (physical: the input itself is ltr) */
+.unit-input .unit { position: absolute; left: .65rem; top: 50%; transform: translateY(-50%); font-size: .78rem; color: var(--ink-3); pointer-events: none; }
+.field.has-error input { border-color: var(--bad); }
+.field.has-error input:focus { box-shadow: 0 0 0 3px var(--bad-soft); }
+.field-error { color: var(--bad); font-size: .78rem; font-weight: 500; }
+.field input:disabled { opacity: .6; cursor: not-allowed; }
+.setbacks { border: 0; padding: 0; margin: 0; min-width: 0; }
+.setbacks legend { font-size: .85rem; color: var(--ink-2); font-weight: 600; margin-bottom: .3rem; padding: 0; }
+.derived { background: var(--surface-2); border: 1px dashed var(--line); border-radius: 8px; padding: .7rem .8rem; display: flex; flex-direction: column; gap: .4rem; }
+.derived-head { font-size: .85rem; font-weight: 600; color: var(--primary); display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
 .cite-val { display: inline-block; min-width: 3.2rem; color: var(--ink); }
 .cite-val.missing { color: var(--warn); font-size: .75rem; font-weight: 600; }
 table.data td.sources { min-width: 280px; }

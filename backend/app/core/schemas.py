@@ -2,7 +2,7 @@
 from datetime import date
 from typing import Literal
 from enum import Enum
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class ProjectType(str, Enum):
@@ -93,3 +93,69 @@ class AnalyzeRequest(BaseModel):
     street_width_m: float | None = None  # overrides the parcel layer value
     unit_area_m2: float | None = None
     has_courtyard: bool | None = None
+
+
+# --- the user's project (what they intend to build) ------------------------------------------
+# Kept in memory for one request only. The limits only catch typing mistakes; whether a value is
+# allowed on a parcel is for the rule engine and the guides, never for this model.
+
+LIMITS = {"building_height_m": 300, "floors": 80, "setback_m": 50, "area_m2": 1_000_000}
+
+
+def _check(value: float | None, label: str, *, high: float, allow_zero: bool = False) -> float | None:
+    if value is None:
+        return None
+    if value < 0 or (value == 0 and not allow_zero):
+        raise ValueError(f"{label} يجب أن يكون {'صفراً أو أكثر' if allow_zero else 'أكبر من صفر'}")
+    if value > high:
+        raise ValueError(f"{label} لا يمكن أن يزيد على {high:g}؛ تأكد من القيمة")
+    return value
+
+
+class Setbacks(BaseModel):
+    front: float = Field(description="الارتداد الأمامي (م)")
+    side: float = Field(description="الارتداد الجانبي (م)")
+    rear: float = Field(description="الارتداد الخلفي (م)")
+
+    @field_validator("front", "side", "rear")
+    @classmethod
+    def _sane(cls, v: float, info) -> float:
+        label = {"front": "الارتداد الأمامي", "side": "الارتداد الجانبي", "rear": "الارتداد الخلفي"}[info.field_name]
+        return _check(v, label, high=LIMITS["setback_m"], allow_zero=True)
+
+
+class ProjectInput(BaseModel):
+    land_use: ProjectType
+    building_height_m: float = Field(description="ارتفاع المبنى (م)")
+    floors: int = Field(description="عدد الأدوار")
+    setbacks_m: Setbacks
+    built_footprint_m2: float = Field(description="مساحة الدور الأرضي المبنية (م²)")
+    total_floor_area_m2: float | None = Field(None, description="إجمالي مسطحات البناء (م²)؛ افتراضياً الأرضي × الأدوار")
+
+    @field_validator("building_height_m")
+    @classmethod
+    def _height(cls, v: float) -> float:
+        return _check(v, "ارتفاع المبنى", high=LIMITS["building_height_m"])
+
+    @field_validator("floors")
+    @classmethod
+    def _floors(cls, v: int) -> int:
+        return _check(v, "عدد الأدوار", high=LIMITS["floors"])
+
+    @field_validator("built_footprint_m2")
+    @classmethod
+    def _footprint(cls, v: float) -> float:
+        return _check(v, "مساحة الدور الأرضي", high=LIMITS["area_m2"])
+
+    @field_validator("total_floor_area_m2")
+    @classmethod
+    def _total(cls, v: float | None) -> float | None:
+        return _check(v, "إجمالي مسطحات البناء", high=LIMITS["area_m2"])
+
+    @model_validator(mode="after")
+    def _derive_total(self):
+        if self.total_floor_area_m2 is None:
+            self.total_floor_area_m2 = self.built_footprint_m2 * self.floors
+        elif self.total_floor_area_m2 < self.built_footprint_m2:
+            raise ValueError("إجمالي مسطحات البناء لا يمكن أن يكون أقل من مساحة الدور الأرضي")
+        return self

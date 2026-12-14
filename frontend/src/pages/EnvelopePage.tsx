@@ -1,56 +1,91 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import MapView from '../features/map/MapView'
+import type * as GeoJSON from 'geojson'
+import MapView, { type Basemap, type EnvelopeProps, type LngLat, type MapHandle } from '../features/map/MapView'
+import ProjectForm from '../features/project-form/ProjectForm'
+import { EXAMPLE_P002, useProjectInput, type Draft, type LandUse } from '../features/project-form/useProjectInput'
 import { getEnvelope, searchDistricts } from '../api/client'
 import { Field, ProjectTypeSelect, VerdictTiles, typeLabel } from '../components/ui'
 
+// --- API shapes (backend/app/api/envelope_route.py, routes.py) --------------------------------
+type RGB = [number, number, number]
+type Side = 'N' | 'E' | 'S' | 'W'
+interface District { name: string; name_en?: string | null; bbox: [number, number, number, number] }
+interface ParcelProps { kind: 'parcel'; area_m2: number; front_side: Side }
+interface GuideEnvelopeProps {
+  kind: 'guide' | 'combined'
+  guide_id?: string
+  guide_name: string
+  height_m: number | null
+  footprint_area_m2: number
+  notes: string[]
+}
+type EnvelopeFeature = GeoJSON.Feature<GeoJSON.Polygon | GeoJSON.MultiPolygon, ParcelProps | GuideEnvelopeProps>
+interface EnvelopeResponse {
+  features: EnvelopeFeature[]
+  summary: {
+    parcel_id: string
+    project_type: LandUse
+    area_m2: number
+    street_width_m: number | null
+    verdicts: Record<string, number>
+    parcel?: { district?: { name: string } | null; approximate_zones?: string[] }
+  }
+}
+const isParcel = (f: EnvelopeFeature): f is GeoJSON.Feature<GeoJSON.Polygon, ParcelProps> => f.properties.kind === 'parcel'
+type GuideFeature = GeoJSON.Feature<GeoJSON.Polygon | GeoJSON.MultiPolygon, GuideEnvelopeProps>
+
 // brand-derived: clay, ochre, slate; the combined envelope is palm green
-const GUIDE_COLORS = [[168, 100, 58], [201, 138, 46], [88, 98, 150], [150, 110, 160]]
-const COMBINED_COLOR = [95, 181, 133]
-const BASEMAPS = {
+const GUIDE_COLORS: RGB[] = [[168, 100, 58], [201, 138, 46], [88, 98, 150], [150, 110, 160]]
+const COMBINED_COLOR: RGB = [95, 181, 133]
+const BASEMAPS: Record<Basemap, { label: string; credit: string }> = {
   imagery: { label: 'صورة جوية',
     credit: 'صور: Esri, Maxar, Earthstar Geographics · الأحياء: © OpenStreetMap contributors' },
   streets: { label: 'خريطة',
     credit: 'OpenFreeMap · © OpenMapTiles · بيانات © OpenStreetMap contributors' },
 }
-const NO_POINTS = []
-const SIDES = [['N', 'شمال'], ['E', 'شرق'], ['S', 'جنوب'], ['W', 'غرب']]
+const NO_POINTS: LngLat[] = []
+const SIDES: [Side, string][] = [['N', 'شمال'], ['E', 'شرق'], ['S', 'جنوب'], ['W', 'غرب']]
 const GEOPORTAL = 'https://mapservice.alriyadh.gov.sa/geoportal/geomap'
 
-function centroidOf(ring) {
+function centroidOf(ring: number[][]): LngLat {
   const pts = ring.slice(0, -1)
   const [x, y] = pts.reduce(([a, b], [c, d]) => [a + c, b + d], [0, 0])
   return [x / pts.length, y / pts.length]
 }
 
-const fmt = (n) => (n == null ? 'غير محدد' : Number(n).toLocaleString('ar-SA-u-nu-latn', { maximumFractionDigits: 1 }))
+const fmt = (n: number | null | undefined) =>
+  (n == null ? 'غير محدد' : Number(n).toLocaleString('ar-SA-u-nu-latn', { maximumFractionDigits: 1 }))
+const rgb = (c: RGB) => `rgb(${c.join(',')})`
+const errorText = (err: unknown) => (err instanceof Error ? err.message : String(err))
 
 export default function EnvelopePage() {
   const navigate = useNavigate()
-  const [mode, setMode] = useState('draw') // draw: user's own parcel; sample: demo parcels
-  const [form, setForm] = useState({ parcel_id: 'P-001', project_type: 'residential', courtyard: 'no',
-    front_side: 'S', street_width_m: '' })
-  const [points, setPoints] = useState([])   // vertices of the parcel being drawn (memory only)
+  const [mode, setMode] = useState<'draw' | 'sample'>('draw') // draw: user's own parcel; sample: demo parcels
+  const [form, setForm] = useState({ parcel_id: 'P-001', courtyard: 'no', front_side: 'S' as Side, street_width_m: '' })
+  // the user's project; one state for the whole page so What-if can reuse it later
+  const project = useProjectInput()
+  const [points, setPoints] = useState<LngLat[]>([]) // vertices of the parcel being drawn (memory only)
   const [drawing, setDrawing] = useState(false)
   const [query, setQuery] = useState('')
-  const [hits, setHits] = useState(null)
-  const map = useRef(null)
-  const [data, setData] = useState(null)
-  const [hidden, setHidden] = useState({})
-  const [error, setError] = useState(null)
+  const [hits, setHits] = useState<District[] | null>(null)
+  const map = useRef<MapHandle>(null)
+  const [data, setData] = useState<EnvelopeResponse | null>(null)
+  const [hidden, setHidden] = useState<Record<string, boolean>>({})
+  const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const [base, setBase] = useState('imagery')
-  const set = (k) => (v) => setForm({ ...form, [k]: v })
+  const [base, setBase] = useState<Basemap>('imagery')
+  const set = <K extends keyof typeof form>(k: K) => (v: (typeof form)[K]) => setForm({ ...form, [k]: v })
 
   const closed = !drawing && points.length >= 3
-  const polygon = closed ? { type: 'Polygon', coordinates: [[...points, points[0]]] } : null
+  const polygon: GeoJSON.Polygon | null = closed ? { type: 'Polygon', coordinates: [[...points, points[0]]] } : null
 
-  const flyTo = (bbox) => map.current?.fitBounds(bbox, 17)
+  const flyTo = (bbox: District['bbox']) => map.current?.fitBounds(bbox, 17)
 
-  const search = async (e) => {
+  const search = async (e: FormEvent) => {
     e.preventDefault()
     if (!query.trim()) return
-    try { setHits(await searchDistricts(query.trim())) } catch (err) { setError(err.message) }
+    try { setHits(await searchDistricts(query.trim())) } catch (err) { setError(errorText(err)) }
   }
 
   const startDrawing = () => {
@@ -60,49 +95,58 @@ export default function EnvelopePage() {
   }
   const finishDrawing = () => { if (points.length >= 3) setDrawing(false) }
 
-  const onMapClick = (coordinate) => {
+  const onMapClick = (coordinate: LngLat) => {
     if (!drawing) return
     setPoints((p) => [...p, coordinate])
   }
 
   const requestBody = () => {
-    const common = { project_type: form.project_type, has_courtyard: form.courtyard === 'yes' }
+    const common = { project_type: project.draft.land_use, has_courtyard: form.courtyard === 'yes' }
     if (mode === 'sample') return { ...common, parcel_id: form.parcel_id.trim() }
     return { ...common, parcel_geometry: polygon, front_side: form.front_side,
       street_width_m: form.street_width_m ? Number(form.street_width_m) : null }
   }
 
-  const run = async (e) => {
+  const projectIsEmpty = (['building_height_m', 'floors', 'built_footprint_m2'] as const).every((k) => !project.draft[k])
+
+  const run = async (e: FormEvent) => {
     e.preventDefault()
     if (mode === 'draw' && !polygon) { setError('ارسم حدود القطعة أولاً ثم اضغط «إنهاء الرسم».'); return }
     setError(null); setLoading(true)
     try {
-      const res = await getEnvelope(requestBody())
+      const res: EnvelopeResponse = await getEnvelope(requestBody())
       setData(res); setHidden({})
-      const ring = res.features.find((f) => f.properties.kind === 'parcel').geometry.coordinates[0]
-      map.current?.flyTo({ center: centroidOf(ring), zoom: 18.4, pitch: 55, bearing: 30, duration: 900 })
-    } catch (err) { setError(err.message) } finally { setLoading(false) }
+      // demo parcel: start the project form from example values the user can change
+      if (res.summary.parcel_id === 'P-002' && projectIsEmpty) project.fill(EXAMPLE_P002)
+      const parcelFeature = res.features.find(isParcel)
+      if (parcelFeature) map.current?.flyTo({ center: centroidOf(parcelFeature.geometry.coordinates[0]),
+        zoom: 18.4, pitch: 55, bearing: 30, duration: 900 })
+    } catch (err) { setError(errorText(err)) } finally { setLoading(false) }
   }
 
-  const envelopes = data ? data.features.filter((f) => f.properties.kind !== 'parcel') : []
+  const envelopes = useMemo(() => (data ? data.features.filter((f): f is GuideFeature => !isParcel(f)) : []), [data])
   const guideList = envelopes.filter((f) => f.properties.kind === 'guide')
-  const colorOf = (f) => f.properties.kind === 'combined'
-    ? COMBINED_COLOR : GUIDE_COLORS[guideList.indexOf(f) % GUIDE_COLORS.length]
-  const keyOf = (f) => f.properties.guide_id ?? 'combined'
+  const colorOf = (f: GuideFeature): RGB => (f.properties.kind === 'combined'
+    ? COMBINED_COLOR : GUIDE_COLORS[guideList.indexOf(f) % GUIDE_COLORS.length])
+  const keyOf = (f: GuideFeature) => f.properties.guide_id ?? 'combined'
 
-  const rgb = (c) => `rgb(${c.join(',')})`
-  const draft = useMemo(() => {
+  const draft = useMemo<GeoJSON.Feature | null>(() => {
     if (mode !== 'draw' || !points.length || data) return null
     const ring = closed ? [...points, points[0]] : points
     return { type: 'Feature', properties: {}, geometry: closed
       ? { type: 'Polygon', coordinates: [ring] } : { type: 'LineString', coordinates: ring } }
   }, [mode, points, data, closed])
-  const parcel = useMemo(() => (data ? data.features.filter((f) => f.properties.kind === 'parcel') : []), [data])
+  const parcel = useMemo(() => (data ? data.features.filter(isParcel) : []), [data])
   const shownEnvelopes = useMemo(() => envelopes.filter((f) => !hidden[keyOf(f)])
-    .map((f) => ({ ...f, properties: { ...f.properties, color: rgb(colorOf(f)) } })), [data, hidden])
+    .map((f) => ({ ...f, properties: { ...f.properties, color: rgb(colorOf(f)) } as EnvelopeProps })),
+  [envelopes, hidden])
+
+  const isExample = (Object.entries(EXAMPLE_P002) as [keyof Draft, string][])
+    .every(([k, v]) => project.draft[k] === v)
 
   const s = data?.summary
   const district = s?.parcel?.district?.name
+  const approxZones = s?.parcel?.approximate_zones ?? []
   return (
     <main className="page full">
       <div className="workspace">
@@ -147,7 +191,7 @@ export default function EnvelopePage() {
                 {closed && <button type="button" className="btn ghost block" onClick={startDrawing}>أعد الرسم</button>}
                 <div className="grid-2">
                   <Field label="واجهة القطعة على الشارع">
-                    <select value={form.front_side} onChange={(e) => set('front_side')(e.target.value)}>
+                    <select value={form.front_side} onChange={(e) => set('front_side')(e.target.value as Side)}>
                       {SIDES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                     </select>
                   </Field>
@@ -163,7 +207,9 @@ export default function EnvelopePage() {
               </>
             )}
             <div className="grid-2">
-              <Field label="نوع المشروع"><ProjectTypeSelect value={form.project_type} onChange={set('project_type')} /></Field>
+              <Field label="نوع المشروع">
+                <ProjectTypeSelect value={project.draft.land_use} onChange={(v: LandUse) => project.set('land_use', v)} />
+              </Field>
               <Field label="فناء داخلي">
                 <select value={form.courtyard} onChange={(e) => set('courtyard')(e.target.value)}>
                   <option value="no">لا</option><option value="yes">نعم</option>
@@ -174,6 +220,8 @@ export default function EnvelopePage() {
             {error && <div className="alert bad">{error}</div>}
             {mode === 'draw' && <div className="muted">الرسم يبقى في متصفحك ويُرسل للتحليل فقط، ولا يُحفظ.</div>}
           </form>
+
+          <ProjectForm state={project} parcelArea={s?.area_m2} exampleNote={isExample} />
 
           {s && (
             <>
@@ -192,9 +240,9 @@ export default function EnvelopePage() {
                   onClick={() => navigate('/analyze', { state: { request: requestBody(), label: s.parcel_id === 'drawn' ? `قطعتك${district ? ` في حي ${district}` : ''}` : s.parcel_id } })}>
                   التقرير الكامل بالمصادر</button>
               </div>
-              {s.parcel?.approximate_zones?.length > 0 && (
+              {approxZones.length > 0 && (
                 <div className="alert warn-box">
-                  تحذير: القطعة وقعت داخل نطاق {s.parcel?.approximate_zones.join('، ')}. حدود هذا النطاق في العرض تقريبية وليست طبقة رسمية،
+                  تحذير: القطعة وقعت داخل نطاق {approxZones.join('، ')}. حدود هذا النطاق في العرض تقريبية وليست طبقة رسمية،
                   فتأكد من انطباق الدليل الخاص على القطعة من الهيئة الملكية لمدينة الرياض قبل الاعتماد عليه.
                 </div>
               )}
@@ -238,7 +286,7 @@ export default function EnvelopePage() {
             </div>
           )}
           <div className="overlay basemap-switch">
-            {Object.entries(BASEMAPS).map(([k, b]) => (
+            {(Object.entries(BASEMAPS) as [Basemap, (typeof BASEMAPS)[Basemap]][]).map(([k, b]) => (
               <button key={k} type="button" className={k === base ? 'on' : ''} onClick={() => setBase(k)}>{b.label}</button>
             ))}
           </div>
