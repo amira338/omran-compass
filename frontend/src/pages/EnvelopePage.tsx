@@ -4,6 +4,9 @@ import type * as GeoJSON from 'geojson'
 import MapView, { type Basemap, type EnvelopeProps, type LngLat, type MapHandle } from '../features/map/MapView'
 import ProjectForm from '../features/project-form/ProjectForm'
 import ParcelInfoCard from '../features/parcel/ParcelInfoCard'
+import ResultsPanel from '../features/results/ResultsPanel'
+import { useCompliance } from '../features/results/useCompliance'
+import type { CheckRequest } from '../api/check'
 import { getParcelInfo, getZones, type ParcelInfo } from '../api/parcel'
 import { EXAMPLE_P002, useProjectInput, type Draft, type LandUse } from '../features/project-form/useProjectInput'
 import { getEnvelope, searchDistricts } from '../api/client'
@@ -83,6 +86,8 @@ export default function EnvelopePage() {
   const [info, setInfo] = useState<ParcelInfo | null>(null)
   const [infoError, setInfoError] = useState<string | null>(null)
   const [infoLoading, setInfoLoading] = useState(false)
+  const [sampleGeom, setSampleGeom] = useState<GeoJSON.Polygon | null>(null) // demo parcel outline, for the check
+  const compliance = useCompliance()
   const set = <K extends keyof typeof form>(k: K) => (v: (typeof form)[K]) => setForm({ ...form, [k]: v })
 
   const closed = !drawing && points.length >= 3
@@ -100,7 +105,7 @@ export default function EnvelopePage() {
     getParcelInfo(poly).then(setInfo).catch((err) => { setInfo(null); setInfoError(errorText(err)) })
       .finally(() => setInfoLoading(false))
   }
-  const clearInfo = () => { setInfo(null); setInfoError(null) }
+  const clearInfo = () => { setInfo(null); setInfoError(null); setSampleGeom(null); compliance.clear() }
   // a drawn parcel is analysed as soon as it is closed
   useEffect(() => { if (mode === 'draw' && polygon) loadInfo(polygon) }, [mode, polygon])
 
@@ -131,6 +136,17 @@ export default function EnvelopePage() {
       street_width_m: form.street_width_m ? Number(form.street_width_m) : null }
   }
 
+  // the compliance check request, rebuilt whenever an input changes (re-run in one click)
+  const checkGeom = mode === 'draw' ? polygon : sampleGeom
+  const streetWidth = mode === 'draw' ? (Number(form.street_width_m) || null) : (data?.summary.street_width_m ?? null)
+  const checkRequest = useMemo<CheckRequest | null>(() => (checkGeom && project.value ? {
+    parcel_geometry: checkGeom, project: project.value,
+    conditions: { street_width_m: streetWidth, has_courtyard: form.courtyard === 'yes' },
+  } : null), [checkGeom, project.value, streetWidth, form.courtyard])
+  const checkBlocked = !checkGeom
+    ? (mode === 'draw' ? 'ارسم القطعة وأنهِ الرسم أولاً.' : 'احسب غلاف القطعة التجريبية أولاً.')
+    : !project.value ? 'أكمل بيانات المشروع بقيم صحيحة أولاً.' : null
+
   const projectIsEmpty = (['building_height_m', 'floors', 'built_footprint_m2'] as const).every((k) => !project.draft[k])
 
   const run = async (e: FormEvent) => {
@@ -146,7 +162,7 @@ export default function EnvelopePage() {
       if (parcelFeature) {
         map.current?.flyTo({ center: centroidOf(parcelFeature.geometry.coordinates[0]),
           zoom: 18.4, pitch: 55, bearing: 30, duration: 900 })
-        if (mode === 'sample') loadInfo(parcelFeature.geometry)
+        if (mode === 'sample') { loadInfo(parcelFeature.geometry); setSampleGeom(parcelFeature.geometry) }
       }
     } catch (err) { setError(errorText(err)) } finally { setLoading(false) }
   }
@@ -251,6 +267,8 @@ export default function EnvelopePage() {
           <ParcelInfoCard info={info} loading={infoLoading} error={infoError} />
 
           <ProjectForm state={project} parcelArea={info?.area_m2} exampleNote={isExample} />
+
+          <ResultsPanel state={compliance} request={checkRequest} blockedReason={checkBlocked} />
 
           {s && (
             <>
