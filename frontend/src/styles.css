@@ -255,3 +255,8 @@ table.data td.sources { min-width: 280px; }
 .v-link { justify-self: end; font-size: .82rem; grid-column: 3; grid-row: 1; }
 .v-note { grid-column: 1 / -1; font-size: .78rem; }
 @media (max-width: 900px) { .lineages, .grid-3 { grid-template-columns: 1fr; } }
+.lineage-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.lineage-row .v-link { margin-inline-start: auto; }
+.more { font: inherit; font-size: .8rem; background: none; border: 0; padding: 0; margin-top: .55rem; color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.lineage .versions { margin-top: .5rem; }
+.lineage > .v-note { margin-top: .4rem; font-size: .8rem; }
