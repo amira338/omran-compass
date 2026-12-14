@@ -14,7 +14,9 @@
    "properties": {
     "zone_id": "Z-RIYADH",
     "name": "نطاق مدينة الرياض (توضيحي)",
-    "boundary": "city"
+    "boundary": "city",
+    "data_quality": "synthetic",
+    "data_source": "مستطيل يحيط بمدينة الرياض للتوضيح، وليس حدود المدينة الرسمية"
    },
    "geometry": {
     "type": "Polygon",
@@ -49,7 +51,9 @@
    "properties": {
     "zone_id": "Z-WH-T2.1",
     "name": "وادي حنيفة - مقطع المزارع T2.1 (توضيحي)",
-    "boundary": "approximate"
+    "boundary": "approximate",
+    "data_quality": "approximate",
+    "data_source": "مستطيل مرسوم يدوياً بالتقريب حول مقطع وادي حنيفة، وليس طبقة الهيئة الملكية الرسمية"
    },
    "geometry": {
     "type": "Polygon",
@@ -84,7 +88,9 @@
    "properties": {
     "zone_id": "Z-WH-T4.1",
     "name": "وادي حنيفة - المقطع الحضري T4.1 (توضيحي)",
-    "boundary": "approximate"
+    "boundary": "approximate",
+    "data_quality": "approximate",
+    "data_source": "مستطيل مرسوم يدوياً بالتقريب حول مقطع وادي حنيفة، وليس طبقة الهيئة الملكية الرسمية"
    },
    "geometry": {
     "type": "Polygon",
@@ -119,7 +125,9 @@
    "properties": {
     "zone_id": "Z-WH-T5.2",
     "name": "وادي حنيفة - المقطع المركزي T5.2 (توضيحي)",
-    "boundary": "approximate"
+    "boundary": "approximate",
+    "data_quality": "approximate",
+    "data_source": "مستطيل مرسوم يدوياً بالتقريب حول مقطع وادي حنيفة، وليس طبقة الهيئة الملكية الرسمية"
    },
    "geometry": {
     "type": "Polygon",

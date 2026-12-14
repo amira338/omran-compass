@@ -1,8 +1,10 @@
+import json
+
 from fastapi import APIRouter, HTTPException
 
 from app.agent.graph import build_graph
-from app.core.schemas import AnalyzeRequest, Guide
-from app.gis.spatial_join import districts
+from app.core.schemas import AnalyzeRequest, Guide, ParcelInfoRequest
+from app.gis.spatial_join import districts, load_layer, parcel_info
 from app.ingest.versioning import load_registry, save_registry
 
 router = APIRouter()
@@ -23,6 +25,22 @@ def _norm(t: str) -> str:
     for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ة", "ه"), ("ى", "ي")):
         t = t.replace(a, b)
     return t.removeprefix("حي ").strip().lower()
+
+
+@router.get("/zones")
+def zones_layer():
+    """Guide zones as GeoJSON (EPSG:4326) for the map. Each feature says how reliable its boundary is."""
+    z = load_layer("sample_zones.geojson").to_crs("EPSG:4326")
+    return json.loads(z.to_json(drop_id=True))
+
+
+@router.post("/parcel/info")
+def parcel_information(req: ParcelInfoRequest):
+    """Area, perimeter, district and the zones a drawn parcel falls in (EPSG:32638). Not stored."""
+    try:
+        return parcel_info(req.parcel_geometry)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
 
 
 @router.get("/districts")

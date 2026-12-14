@@ -55,7 +55,7 @@ export default function ProjectForm({ state, parcelArea, exampleNote }: ProjectF
         <span className="badge plain">{LAND_USE_LABEL[state.draft.land_use]}</span>
       </div>
       {disabled
-        ? <div className="alert info">ارسم القطعة أو اختر قطعة تجريبية واحسب الغلاف أولاً، ثم أدخل بيانات مشروعك.</div>
+        ? <div className="alert info">ارسم القطعة وأنهِ الرسم (أو احسب غلاف قطعة تجريبية) أولاً، ثم أدخل بيانات مشروعك.</div>
         : exampleNote && <div className="muted">القيم الحالية مثال للتجربة، عدّلها لتطابق مشروعك.</div>}
 
       <div className="grid-2">

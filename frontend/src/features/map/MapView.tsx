@@ -31,6 +31,9 @@ export interface MapViewProps {
   drawing?: boolean
   onMapClick?: (p: LngLat) => void
   tooltip?: (p: EnvelopeProps) => string
+  /** guide zones (GeoJSON from /api/zones); drawn dashed because their boundaries are not official */
+  zones?: GeoJSON.FeatureCollection | null
+  showZones?: boolean
 }
 
 export interface MapHandle {
@@ -43,6 +46,8 @@ export interface MapHandle {
 
 export const START = { center: [46.64, 24.72] as LngLat, zoom: 11.5 }
 const DRAW_COLOR = '#ffd666'
+const ZONE_COLOR = '#e09a2c' // ochre, from the brand palette
+const ZONE_LAYERS = ['zones-fill', 'zones-line', 'zones-label']
 const OFM = 'https://tiles.openfreemap.org'
 
 const STYLES: Record<Basemap, string | StyleSpecification> = {
@@ -75,7 +80,14 @@ const fc = (features: GeoJSON.Feature[] = []): GeoJSON.FeatureCollection => ({ t
 const ENVELOPE_LAYERS = ['envelopes-guide', 'envelopes-combined']
 
 function addOverlays(map: MapLibreMap) {
-  for (const id of ['draft', 'vertices', 'parcel', 'envelopes']) map.addSource(id, { type: 'geojson', data: fc() })
+  for (const id of ['zones', 'draft', 'vertices', 'parcel', 'envelopes']) map.addSource(id, { type: 'geojson', data: fc() })
+  // zones first, so parcels and envelopes draw on top of them
+  map.addLayer({ id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': ZONE_COLOR, 'fill-opacity': 0.18 } })
+  map.addLayer({ id: 'zones-line', type: 'line', source: 'zones',
+    paint: { 'line-color': ZONE_COLOR, 'line-width': 3, 'line-dasharray': [3, 2] } })
+  map.addLayer({ id: 'zones-label', type: 'symbol', source: 'zones',
+    layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13, 'symbol-placement': 'point' },
+    paint: { 'text-color': '#ffffff', 'text-halo-color': '#6b4a17', 'text-halo-width': 1.6 } })
   const height: ExpressionSpecification = ['coalesce', ['get', 'height_m'], 0.3]
   map.addLayer({ id: 'parcel-fill', type: 'fill', source: 'parcel', paint: { 'fill-color': '#ffffff', 'fill-opacity': 0.24 } })
   map.addLayer({ id: 'parcel-line', type: 'line', source: 'parcel', paint: { 'line-color': '#ffffff', 'line-width': 2 } })
@@ -107,6 +119,8 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
     set('vertices', fc((p.vertices ?? []).map((c) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: c } }))))
     set('parcel', fc(p.parcel))
     set('envelopes', fc(p.envelopes))
+    set('zones', p.zones ?? fc())
+    for (const id of ZONE_LAYERS) map.setLayoutProperty(id, 'visibility', p.showZones ? 'visible' : 'none')
   }
 
   useEffect(() => {
@@ -139,7 +153,7 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
     // full reload (no diff) so 'style.load' fires and the overlays come back on the new basemap
     mapRef.current.setStyle(STYLES[props.basemap], { diff: false, transformStyle: arabicLabels })
   }, [props.basemap])
-  useEffect(sync, [props.draft, props.vertices, props.parcel, props.envelopes])
+  useEffect(sync, [props.draft, props.vertices, props.parcel, props.envelopes, props.zones, props.showZones])
   useEffect(() => {
     const map = mapRef.current
     if (!map) return

@@ -81,6 +81,11 @@ class Finding(BaseModel):
     reason: str  # audit-trail explanation
 
 
+class ParcelInfoRequest(BaseModel):
+    # GeoJSON Polygon in WGS84 (EPSG:4326). Used for this request only, never stored.
+    parcel_geometry: dict
+
+
 class AnalyzeRequest(BaseModel):
     parcel_id: str | None = None
     lon: float | None = None

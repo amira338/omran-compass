@@ -1,8 +1,10 @@
-import { useMemo, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type * as GeoJSON from 'geojson'
 import MapView, { type Basemap, type EnvelopeProps, type LngLat, type MapHandle } from '../features/map/MapView'
 import ProjectForm from '../features/project-form/ProjectForm'
+import ParcelInfoCard from '../features/parcel/ParcelInfoCard'
+import { getParcelInfo, getZones, type ParcelInfo } from '../api/parcel'
 import { EXAMPLE_P002, useProjectInput, type Draft, type LandUse } from '../features/project-form/useProjectInput'
 import { getEnvelope, searchDistricts } from '../api/client'
 import { Field, ProjectTypeSelect, VerdictTiles, typeLabel } from '../components/ui'
@@ -75,10 +77,32 @@ export default function EnvelopePage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [base, setBase] = useState<Basemap>('imagery')
+  // guide zones for the map, and the spatial facts about the current parcel (memory only)
+  const [zones, setZones] = useState<GeoJSON.FeatureCollection | null>(null)
+  const [showZones, setShowZones] = useState(true)
+  const [info, setInfo] = useState<ParcelInfo | null>(null)
+  const [infoError, setInfoError] = useState<string | null>(null)
+  const [infoLoading, setInfoLoading] = useState(false)
   const set = <K extends keyof typeof form>(k: K) => (v: (typeof form)[K]) => setForm({ ...form, [k]: v })
 
   const closed = !drawing && points.length >= 3
-  const polygon: GeoJSON.Polygon | null = closed ? { type: 'Polygon', coordinates: [[...points, points[0]]] } : null
+  const polygon = useMemo<GeoJSON.Polygon | null>(
+    () => (closed ? { type: 'Polygon', coordinates: [[...points, points[0]]] } : null), [closed, points])
+
+  // the city-wide zone is a synthetic rectangle: only the guide zones are drawn on the map
+  useEffect(() => {
+    getZones().then((fc) => setZones({ ...fc, features: fc.features.filter((f) => f.properties?.boundary !== 'city') }))
+      .catch(() => setZones(null))
+  }, [])
+
+  const loadInfo = (poly: GeoJSON.Polygon) => {
+    setInfoLoading(true); setInfoError(null)
+    getParcelInfo(poly).then(setInfo).catch((err) => { setInfo(null); setInfoError(errorText(err)) })
+      .finally(() => setInfoLoading(false))
+  }
+  const clearInfo = () => { setInfo(null); setInfoError(null) }
+  // a drawn parcel is analysed as soon as it is closed
+  useEffect(() => { if (mode === 'draw' && polygon) loadInfo(polygon) }, [mode, polygon])
 
   const flyTo = (bbox: District['bbox']) => map.current?.fitBounds(bbox, 17)
 
@@ -89,7 +113,7 @@ export default function EnvelopePage() {
   }
 
   const startDrawing = () => {
-    setPoints([]); setData(null); setError(null); setDrawing(true)
+    setPoints([]); setData(null); setError(null); clearInfo(); setDrawing(true)
     const m = map.current
     if (m && m.getZoom() < 16) m.zoomTo(17)
   }
@@ -119,8 +143,11 @@ export default function EnvelopePage() {
       // demo parcel: start the project form from example values the user can change
       if (res.summary.parcel_id === 'P-002' && projectIsEmpty) project.fill(EXAMPLE_P002)
       const parcelFeature = res.features.find(isParcel)
-      if (parcelFeature) map.current?.flyTo({ center: centroidOf(parcelFeature.geometry.coordinates[0]),
-        zoom: 18.4, pitch: 55, bearing: 30, duration: 900 })
+      if (parcelFeature) {
+        map.current?.flyTo({ center: centroidOf(parcelFeature.geometry.coordinates[0]),
+          zoom: 18.4, pitch: 55, bearing: 30, duration: 900 })
+        if (mode === 'sample') loadInfo(parcelFeature.geometry)
+      }
     } catch (err) { setError(errorText(err)) } finally { setLoading(false) }
   }
 
@@ -152,8 +179,8 @@ export default function EnvelopePage() {
       <div className="workspace">
         <aside className="panel">
           <div className="seg" role="tablist">
-            <button type="button" className={mode === 'draw' ? 'on' : ''} onClick={() => { setMode('draw'); setData(null) }}>ارسم قطعتك</button>
-            <button type="button" className={mode === 'sample' ? 'on' : ''} onClick={() => { setMode('sample'); setData(null); setDrawing(false) }}>قطع تجريبية</button>
+            <button type="button" className={mode === 'draw' ? 'on' : ''} onClick={() => { setMode('draw'); setData(null); clearInfo() }}>ارسم قطعتك</button>
+            <button type="button" className={mode === 'sample' ? 'on' : ''} onClick={() => { setMode('sample'); setData(null); setDrawing(false); clearInfo() }}>قطع تجريبية</button>
           </div>
 
           {mode === 'draw' && (
@@ -221,7 +248,9 @@ export default function EnvelopePage() {
             {mode === 'draw' && <div className="muted">الرسم يبقى في متصفحك ويُرسل للتحليل فقط، ولا يُحفظ.</div>}
           </form>
 
-          <ProjectForm state={project} parcelArea={s?.area_m2} exampleNote={isExample} />
+          <ParcelInfoCard info={info} loading={infoLoading} error={infoError} />
+
+          <ProjectForm state={project} parcelArea={info?.area_m2} exampleNote={isExample} />
 
           {s && (
             <>
@@ -277,7 +306,8 @@ export default function EnvelopePage() {
         <section className={`viewport ${drawing ? 'drawing' : ''}`}>
           <MapView ref={map} basemap={base} draft={draft} vertices={mode === 'draw' && !data ? points : NO_POINTS}
             parcel={parcel} envelopes={shownEnvelopes} drawing={drawing} onMapClick={onMapClick}
-            tooltip={(p) => `${p.guide_name}\nالارتفاع: ${fmt(p.height_m)} م`} />
+            tooltip={(p) => `${p.guide_name}\nالارتفاع: ${fmt(p.height_m)} م`}
+            zones={zones} showZones={showZones} />
           {!data && mode === 'sample' && <div className="empty"><div><b>اختر قطعة تجريبية واحسب الغلاف</b></div></div>}
           {data && (
             <div className="overlay top">
@@ -290,6 +320,15 @@ export default function EnvelopePage() {
               <button key={k} type="button" className={k === base ? 'on' : ''} onClick={() => setBase(k)}>{b.label}</button>
             ))}
           </div>
+          {zones && (
+            <div className="overlay zones-legend">
+              <label>
+                <input type="checkbox" checked={showZones} onChange={(e) => setShowZones(e.target.checked)} />
+                <span className="zone-swatch" aria-hidden="true" />نطاقات الأدلة
+              </label>
+              <span className="muted">حدود تقريبية — ليست بيانات رسمية</span>
+            </div>
+          )}
           <div className="overlay bottom">{BASEMAPS[base].credit}</div>
         </section>
       </div>
