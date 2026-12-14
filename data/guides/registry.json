@@ -44,7 +44,7 @@
     "notes": "السنة فقط مذكورة على الغلاف.",
     "precedence_clause": null,
     "status": "verified",
-    "area": null,
+    "area": "وادي حنيفة",
     "pages": null,
     "related_versions": []
   },
@@ -74,7 +74,7 @@
       "page": 3
     },
     "status": "verified",
-    "area": null,
+    "area": "وادي حنيفة",
     "pages": null,
     "related_versions": []
   },
@@ -100,7 +100,7 @@
     "notes": "السنة فقط مذكورة على الغلاف.",
     "precedence_clause": null,
     "status": "verified",
-    "area": null,
+    "area": "وادي حنيفة",
     "pages": null,
     "related_versions": []
   },
@@ -126,7 +126,7 @@
     "notes": "السنة فقط مذكورة على الغلاف.",
     "precedence_clause": null,
     "status": "verified",
-    "area": null,
+    "area": "وادي حنيفة",
     "pages": null,
     "related_versions": []
   },
@@ -152,7 +152,7 @@
     "notes": "اسم الملف 2.2 والغلاف يذكر الإصدار 2.0 لعام 2021.",
     "precedence_clause": null,
     "status": "verified",
-    "area": null,
+    "area": "وادي حنيفة",
     "pages": null,
     "related_versions": []
   },
@@ -272,7 +272,7 @@
   },
   {
     "guide_id": "RCRC-WH-T5.2-2024",
-    "name": "الكود العمراني لمنطقة وادي حنيفة - المقطع المركزي بالارتداد النظامي T5.2 (موقع الكود)",
+    "name": "الكود العمراني لمنطقة وادي حنيفة - المقطع المركزي بالارتداد النظامي T5.2",
     "short_name": "وادي حنيفة T5.2 (2.3)",
     "version": "2.3 (2024)",
     "effective_date": null,

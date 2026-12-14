@@ -228,3 +228,30 @@ table.data td.sources { min-width: 280px; }
 .data-note { margin-top: .8rem; line-height: 1.7; }
 .alert.warn-box { background: var(--warn-soft); color: var(--warn); line-height: 1.7; margin-bottom: .8rem; }
 .stack > .alert.warn-box { margin-bottom: 0; }
+
+/* guides register */
+.guides-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.add-form { margin-bottom: 1rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.grid-3 > * { min-width: 0; }
+.guides-tools { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1.2rem; }
+.guides-search { flex: 1 1 260px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .55rem .75rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: .3rem .75rem; cursor: pointer; }
+.chip.on { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.chip-n { opacity: .75; margin-inline-start: .2rem; }
+.auth-section { margin-bottom: 1.8rem; }
+.auth-title { font-size: 1.15rem; display: flex; align-items: center; gap: .6rem; padding-bottom: .5rem; margin-bottom: .8rem; border-bottom: 2px solid var(--primary-soft); }
+.program { margin-bottom: 1rem; }
+.program-title { font-weight: 600; color: var(--primary); margin-bottom: .5rem; }
+.lineages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.lineages .card + .card { margin-top: 0; }
+.lineage-head { display: flex; flex-direction: column; gap: .15rem; margin-bottom: .6rem; }
+.versions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.version { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: .35rem .6rem; padding: .5rem .6rem; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); }
+.version.superseded { opacity: .7; }
+.v-num { font-weight: 600; font-size: .9rem; }
+.v-meta { grid-column: 1 / -1; font-size: .78rem; }
+.v-link { justify-self: end; font-size: .82rem; grid-column: 3; grid-row: 1; }
+.v-note { grid-column: 1 / -1; font-size: .78rem; }
+@media (max-width: 900px) { .lineages, .grid-3 { grid-template-columns: 1fr; } }
