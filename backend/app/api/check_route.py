@@ -1,6 +1,7 @@
 """POST /api/check and /api/whatif: the user's project against the guides that apply to the parcel.
 
-Rule-based only (rules/compliance.py); no language model takes part. Nothing is stored.
+Verdicts are rule-based only (rules/compliance.py); no language model takes part in them. With
+?explain=true a language model may word the explanations, never the verdicts. Nothing is stored.
 """
 import math
 from dataclasses import asdict
@@ -90,8 +91,13 @@ def run_whatif(req: WhatIfRequest) -> dict:
 
 
 @router.post("/check")
-def check_project(req: CheckRequest):
+def check_project(req: CheckRequest, explain: bool = False, llm: bool = True):
+    """explain=true runs the analysis graph (agent/check_graph.py): the same rule-based verdicts plus the clause
+    text, a short explanation per result (LLM when available and `llm`, else templates) and the node trail."""
     try:
+        if explain:
+            from app.agent.check_graph import run_check_graph
+            return run_check_graph(req.parcel_geometry, req.project, req.conditions, use_llm=llm)
         return run_check(req)
     except ValueError as e:
         raise HTTPException(422, str(e))

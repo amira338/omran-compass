@@ -90,6 +90,14 @@ function CheckCard({ r }: { r: CheckResult }) {
         </div>
       )}
       <div className="chips">{r.sources.map((src, i) => <SourceChip key={i} src={src} unit={r.unit} />)}</div>
+      {r.explanation && (
+        <div className="explain">
+          <p>{r.explanation.text}</p>
+          <span className={`explain-src ${r.explanation.source}`}
+            title={r.explanation.source === 'llm' ? 'صاغه الذكاء الاصطناعي من نتيجة الفحص ونص المادة، وفُحص أنه لا يغيّر الحكم ولا يضيف أرقامًا' : 'جمل ثابتة مبنية من نتيجة الفحص'}>
+            {r.explanation.source_ar}</span>
+        </div>
+      )}
       <details className="why">
         <summary>لماذا؟</summary>
         <p>{r.audit}</p>

@@ -363,3 +363,10 @@ a.src-chip:hover { border-color: var(--primary); color: var(--primary); }
 .search-hits li { display: grid; gap: .3rem; }
 .hit-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .85rem; }
 .search-hits p { white-space: normal; }
+
+/* explanation per result (phase 7) */
+.explain { display: grid; gap: .25rem; margin-top: .45rem; }
+.explain p { margin: 0; font-size: .85rem; line-height: 1.85; color: var(--ink); }
+.explain-src { justify-self: start; font-size: .68rem; padding: .05rem .45rem; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--ink-3); }
+.explain-src.llm { border-color: var(--primary); color: var(--primary); }

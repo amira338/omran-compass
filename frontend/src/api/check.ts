@@ -38,6 +38,8 @@ export interface CheckResult {
   status_ar: string
   audit: string
   sources: CheckSource[]
+  /** only with ?explain=true: 2-3 plain sentences. "llm" text passed checks that it keeps the verdict and numbers */
+  explanation?: { text: string; source: 'template' | 'llm'; source_ar: string } | null
 }
 
 /** Facts some requirements depend on. Missing ones make those checks «غير مؤكد», never guessed. */
@@ -62,10 +64,13 @@ export interface CheckResponse {
   not_covered: { metric: string; label: string }[]
   notes: string[]
   disclaimer: string
+  /** only with ?explain=true: the analysis graph nodes that ran, in order */
+  trail?: { node: string; detail: string }[]
 }
 
 export async function checkProject(body: CheckRequest): Promise<CheckResponse> {
-  const res = await fetch(`${BASE}/api/check`, {
+  // explain=true: same rule-based verdicts, plus a short explanation per result (What-if never asks for it)
+  const res = await fetch(`${BASE}/api/check?explain=true`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   })
   if (res.ok) return res.json()

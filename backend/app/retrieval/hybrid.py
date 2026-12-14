@@ -83,7 +83,8 @@ def search(query: str, guide_ids: list[str] | None = None, version: str | None =
     return out
 
 
-def quote(guide_id: str, page: int, query: str, index: GuideIndex | None = None, embedder=None) -> dict | None:
+def quote(guide_id: str, page: int, query: str, index: GuideIndex | None = None, embedder=None,
+          fallback: bool = True) -> dict | None:
     """The guide's own text behind a citation. 1) chunks on that exact guide+page, ranked by the requirement
     words (deterministic, no model); 2) only if the page has no text in the index: hybrid search in that guide."""
     idx = index or get_index()
@@ -94,6 +95,8 @@ def quote(guide_id: str, page: int, query: str, index: GuideIndex | None = None,
         scores = [len(q & set(tokens(d))) for d in docs]
         best = max(range(len(ids)), key=lambda i: (scores[i], -metas[i].get("n", 0)))
         return {"text": docs[best], **metas[best], "method": "page"}
+    if not fallback:  # page lookup only: no embedding model is loaded
+        return None
     hits = search(query, [guide_id], k=1, index=idx, embedder=embedder)
     return {**hits[0], "method": "search"} if hits else None
 
