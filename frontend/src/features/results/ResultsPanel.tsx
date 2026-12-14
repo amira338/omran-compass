@@ -1,6 +1,7 @@
 import type { CheckRequest, CheckResult, CheckSource, CheckStatus } from '../../api/check'
 import { keyOf, type ComplianceState } from './useCompliance'
 import { STATUS, StatusChip } from './status'
+import SourceQuote from '../sources/SourceQuote'
 
 const ORDER: CheckStatus[] = ['conflict', 'uncertain', 'compliant']
 const DISCLAIMER = 'تقرير استرشادي وليس قرارًا رسميًا. لا يحسم التعارض بين الأدلة بل يحيله للجهة المختصة، ولا تُحفظ أي بيانات.'
@@ -93,6 +94,12 @@ function CheckCard({ r }: { r: CheckResult }) {
         <summary>لماذا؟</summary>
         <p>{r.audit}</p>
       </details>
+      {uniquePages(r.sources).map((src) => (
+        <div key={`${src.guide_id}:${src.page}`} className="quote-wrap">
+          {r.sources.length > 1 && <span className="muted quote-of">{src.guide_name}</span>}
+          <SourceQuote guide={src.guide_id} page={src.page} query={[src.note, r.label, src.article].filter(Boolean).join(' ')} />
+        </div>
+      ))}
     </article>
   )
 }
@@ -119,4 +126,10 @@ function SourceChip({ src, unit }: { src: CheckSource; unit: string }) {
   return src.url
     ? <a className="src-chip" href={src.url} target="_blank" rel="noreferrer" title={title}>{body}</a>
     : <span className="src-chip" title={title}>{body}</span>
+}
+
+/** one quote per guide page (two records of one guide often sit on the same page) */
+function uniquePages(sources: CheckSource[]): CheckSource[] {
+  const seen = new Set<string>()
+  return sources.filter((s) => { const k = `${s.guide_id}:${s.page}`; return seen.has(k) ? false : (seen.add(k), true) })
 }

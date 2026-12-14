@@ -7,10 +7,13 @@ langgraph>=0.2
 geopandas>=1.0
 shapely>=2.0
 pyproj>=3.6
-chromadb>=0.5
+chromadb>=1.0
 rank-bm25>=0.2.2
-sentence-transformers>=3.0
-FlagEmbedding>=1.2
+# embeddings on the CPU without PyTorch (app/retrieval/embedder.py)
+onnxruntime>=1.18
+sentencepiece>=0.2
+huggingface_hub>=0.23
+tokenizers>=0.19
 pymupdf>=1.24
 pdfplumber>=0.11
 pyyaml>=6.0

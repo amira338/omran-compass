@@ -347,3 +347,19 @@ a.src-chip:hover { border-color: var(--primary); color: var(--primary); }
 .change.ok { color: var(--ok); } .change.bad { color: var(--bad); } .change.plain { color: var(--ink-3); }
 .scenario-legend { bottom: 40px; inset-inline-end: 12px; display: flex; align-items: center; gap: .4rem; font-weight: 600; }
 .scenario-swatch { background: #a8643a; border: 2px dashed #ffffff; }
+
+/* guide text: quotes and search (features/sources) */
+.quote-wrap { display: grid; gap: .1rem; }
+.quote-of { font-size: .72rem; }
+.quote-body { display: grid; gap: .4rem; margin-top: .35rem; }
+.quote-where { font-size: .75rem; font-weight: 600; color: var(--ink-3); }
+.quote-body blockquote, .search-hits p { margin: 0; padding: .5rem .7rem; border-inline-start: 3px solid var(--primary); background: var(--surface-2);
+  border-radius: 4px; font-size: .82rem; line-height: 1.9; white-space: pre-line; color: var(--ink); }
+.quote-body blockquote.garbled, .search-hits p.garbled { border-inline-start-color: var(--warn); color: var(--ink-3); }
+.quote-body .alert.warn-box { margin-bottom: 0; }
+.quote .link, .search-hits .link { font-size: .78rem; }
+.guide-search { margin-bottom: 1rem; }
+.search-hits { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.search-hits li { display: grid; gap: .3rem; }
+.hit-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .85rem; }
+.search-hits p { white-space: normal; }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { addGuide, listGuides } from '../api/client'
 import { Field, PROJECT_TYPES, typeLabel } from '../components/ui'
+import GuideSearch from '../features/sources/GuideSearch'
 
 const EMPTY = { guide_id: '', name: '', version: '', effective_date: '', supersedes: '',
   issuing_authority: '', scope: 'general', applies_to: ['residential'] }
@@ -93,6 +94,8 @@ export default function GuidesPage() {
         </div>
         <button type="button" className="btn" onClick={() => setShowForm(!showForm)}>{showForm ? 'إغلاق النموذج' : '+ إضافة دليل'}</button>
       </div>
+
+      <GuideSearch />
 
       {showForm && (
         <form className="card stack add-form" onSubmit={submit}>

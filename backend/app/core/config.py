@@ -13,8 +13,20 @@ class Settings(BaseSettings):
     requirements_dir: Path = ROOT / "data/guides/requirements"
     gis_dir: Path = ROOT / "data/gis"
     rules_file: Path = Path(__file__).resolve().parents[1] / "rules/rules.yaml"
-    embedding_model: str = "BAAI/bge-m3"
+    # Retrieval (app/retrieval). Default: a small multilingual model as int8 ONNX on the CPU (~120 MB of RAM).
+    # On a stronger machine set EMBEDDING_MODEL=BAAI/bge-m3 with its ONNX file, empty prefixes and cls pooling.
+    embedding_model: str = "intfloat/multilingual-e5-small"
+    embedding_onnx_file: str = "onnx/model_qint8_avx512_vnni.onnx"
+    embedding_tokenizer_file: str = "onnx/sentencepiece.bpe.model"  # or a tokenizer.json
+    embedding_query_prefix: str = "query: "
+    embedding_passage_prefix: str = "passage: "
+    embedding_pooling: str = "mean"  # "mean" (e5) or "cls" (bge)
+    embedding_batch_size: int = 16
+    embedding_max_tokens: int = 512
+    reranker_enabled: bool = False  # cross-encoder reranking is not wired in this build
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
+    guides_raw_dir: Path = ROOT / "data/guides/raw"
+    guides_text_dir: Path = ROOT / "data/guides/text"
 
     # LLM layer (app/llm): "claude" or "ollama"
     llm_provider: str = "claude"
