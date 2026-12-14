@@ -9,10 +9,12 @@ export interface ProjectInput {
   setbacks_m: { front: number; side: number; rear: number }
   built_footprint_m2: number
   total_floor_area_m2: number
+  units_count: number
+  parking_spaces: number
 }
 
 export type NumField = 'building_height_m' | 'floors' | 'setback_front' | 'setback_side' | 'setback_rear'
-  | 'built_footprint_m2' | 'total_floor_area_m2'
+  | 'built_footprint_m2' | 'total_floor_area_m2' | 'units_count' | 'parking_spaces'
 
 /** What the inputs hold: text as typed, so a half-typed number is not lost. */
 export type Draft = Record<NumField, string> & { land_use: LandUse }
@@ -26,14 +28,19 @@ const RULES: Record<NumField, { label: string; max: number; zero?: boolean; int?
   setback_rear: { label: 'الارتداد الخلفي', max: 50, zero: true },
   built_footprint_m2: { label: 'مساحة الدور الأرضي', max: 1_000_000 },
   total_floor_area_m2: { label: 'إجمالي مسطحات البناء', max: 1_000_000, optional: true },
+  units_count: { label: 'عدد الوحدات', max: 2000, int: true },
+  parking_spaces: { label: 'عدد المواقف', max: 10_000, zero: true, int: true },
 }
 
 const EMPTY: Draft = { land_use: 'residential', building_height_m: '', floors: '', setback_front: '',
-  setback_side: '', setback_rear: '', built_footprint_m2: '', total_floor_area_m2: '' }
+  setback_side: '', setback_rear: '', built_footprint_m2: '', total_floor_area_m2: '',
+  units_count: '', parking_spaces: '' }
 
-/** Example values for the demo parcel P-002 (3,362 m²): editable, not a recommendation. */
+/** Example values for the demo parcel P-002 (3,362 m²): a small residential block of 12 flats,
+ *  editable, not a recommendation. */
 export const EXAMPLE_P002: Partial<Draft> = { building_height_m: '12', floors: '3', setback_front: '6',
-  setback_side: '3', setback_rear: '3', built_footprint_m2: '1500', total_floor_area_m2: '' }
+  setback_side: '3', setback_rear: '3', built_footprint_m2: '1500', total_floor_area_m2: '',
+  units_count: '12', parking_spaces: '18' }
 
 // accept Arabic-Indic digits and the Arabic decimal separator as typed on a phone
 const toNumber = (s: string): number | null => {
@@ -84,6 +91,7 @@ export function useProjectInput(initial: Partial<Draft> = {}) {
       setbacks_m: { front: n('setback_front'), side: n('setback_side'), rear: n('setback_rear') },
       built_footprint_m2: footprint,
       total_floor_area_m2: toNumber(draft.total_floor_area_m2) ?? footprint * floors,
+      units_count: n('units_count'), parking_spaces: n('parking_spaces'),
     }
   }, [draft, errors])
 
@@ -101,10 +109,13 @@ export function derive(draft: Draft, parcelArea: number | null | undefined,
   const total = errors.total_floor_area_m2 ? null
     : toNumber(draft.total_floor_area_m2) ?? (fp != null && floors != null ? fp * floors : null)
   const ok = (x: number | null): x is number => x != null && Number.isFinite(x) && x > 0
-  if (!parcelArea || parcelArea <= 0) return { coverage: null, far: null, total: ok(total) ? total : null }
+  const units = num('units_count'), parking = num('parking_spaces')
+  const parkingPerUnit = ok(units) && parking != null && Number.isFinite(parking) ? parking / units : null
+  if (!parcelArea || parcelArea <= 0) return { coverage: null, far: null, total: ok(total) ? total : null, parkingPerUnit }
   return {
     coverage: ok(fp) ? (fp / parcelArea) * 100 : null,
     far: ok(total) ? total / parcelArea : null,
     total: ok(total) ? total : null,
+    parkingPerUnit,
   }
 }

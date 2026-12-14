@@ -99,7 +99,8 @@ class AnalyzeRequest(BaseModel):
 # Kept in memory for one request only. The limits only catch typing mistakes; whether a value is
 # allowed on a parcel is for the rule engine and the guides, never for this model.
 
-LIMITS = {"building_height_m": 300, "floors": 80, "setback_m": 50, "area_m2": 1_000_000}
+LIMITS = {"building_height_m": 300, "floors": 80, "setback_m": 50, "area_m2": 1_000_000,
+          "units_count": 2000, "parking_spaces": 10_000}
 
 
 def _check(value: float | None, label: str, *, high: float, allow_zero: bool = False) -> float | None:
@@ -131,6 +132,8 @@ class ProjectInput(BaseModel):
     setbacks_m: Setbacks
     built_footprint_m2: float = Field(description="مساحة الدور الأرضي المبنية (م²)")
     total_floor_area_m2: float | None = Field(None, description="إجمالي مسطحات البناء (م²)؛ افتراضياً الأرضي × الأدوار")
+    units_count: int = Field(description="عدد الوحدات")
+    parking_spaces: int = Field(description="عدد المواقف")
 
     @field_validator("building_height_m")
     @classmethod
@@ -151,6 +154,20 @@ class ProjectInput(BaseModel):
     @classmethod
     def _total(cls, v: float | None) -> float | None:
         return _check(v, "إجمالي مسطحات البناء", high=LIMITS["area_m2"])
+
+    @field_validator("units_count")
+    @classmethod
+    def _units(cls, v: int) -> int:
+        return _check(v, "عدد الوحدات", high=LIMITS["units_count"])
+
+    @field_validator("parking_spaces")
+    @classmethod
+    def _parking(cls, v: int) -> int:
+        return _check(v, "عدد المواقف", high=LIMITS["parking_spaces"], allow_zero=True)
+
+    @property
+    def parking_per_unit(self) -> float:
+        return self.parking_spaces / self.units_count
 
     @model_validator(mode="after")
     def _derive_total(self):

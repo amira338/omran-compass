@@ -78,12 +78,18 @@ export default function ProjectForm({ state, parcelArea, exampleNote }: ProjectF
           placeholder={d.total ? fmt(d.total, 0) : 'اختياري'} hint="اختياري: الأرضي × الأدوار إن تُرك فارغاً" />
       </div>
 
+      <div className="grid-2">
+        <NumberInput {...common} field="units_count" label="عدد الوحدات" unit="وحدة" placeholder="4" integer />
+        <NumberInput {...common} field="parking_spaces" label="عدد المواقف" unit="موقف" placeholder="6" integer />
+      </div>
+
       <div className="derived" aria-live="polite">
         <div className="derived-head">محسوب تلقائيًا <span className="muted">من مساحة القطعة {fmt(parcelArea ?? null)} م²</span></div>
         <dl className="kv">
           <dt>نسبة البناء (التغطية)</dt><dd className="num">{d.coverage == null ? '—' : `${fmt(d.coverage)}%`}</dd>
           <dt>معامل البناء (FAR)</dt><dd className="num">{fmt(d.far, 2)}</dd>
           <dt>إجمالي المسطحات</dt><dd className="num">{d.total == null ? '—' : `${fmt(d.total, 0)} م²`}</dd>
+          <dt>مواقف لكل وحدة</dt><dd className="num">{fmt(d.parkingPerUnit, 2)}</dd>
         </dl>
         <div className="muted">هذه أرقام حسابية فقط، ولم تُقارن بعد باشتراطات الأدلة.</div>
       </div>

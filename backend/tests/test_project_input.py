@@ -4,7 +4,8 @@ from pydantic import ValidationError
 from app.core.schemas import ProjectInput, ProjectType
 
 OK = {"land_use": "residential", "building_height_m": 12, "floors": 3,
-      "setbacks_m": {"front": 6, "side": 2, "rear": 2}, "built_footprint_m2": 250}
+      "setbacks_m": {"front": 6, "side": 2, "rear": 2}, "built_footprint_m2": 250,
+      "units_count": 4, "parking_spaces": 6}
 
 
 def make(**kw):
@@ -43,6 +44,10 @@ def test_unknown_land_use_rejected():
     ("floors", 0, "عدد الأدوار يجب أن يكون أكبر من صفر"),
     ("floors", 81, "عدد الأدوار لا يمكن أن يزيد على 80"),
     ("built_footprint_m2", -5, "مساحة الدور الأرضي يجب أن يكون أكبر من صفر"),
+    ("units_count", 0, "عدد الوحدات يجب أن يكون أكبر من صفر"),
+    ("units_count", 2001, "عدد الوحدات لا يمكن أن يزيد على 2000"),
+    ("parking_spaces", -1, "عدد المواقف يجب أن يكون صفراً أو أكثر"),
+    ("parking_spaces", 10001, "عدد المواقف لا يمكن أن يزيد على 10000"),
 ])
 def test_out_of_range_values_get_arabic_messages(field, value, text):
     assert text in errors(**{field: value})
@@ -61,3 +66,14 @@ def test_total_area_below_footprint_rejected():
 def test_fractional_floors_rejected():
     with pytest.raises(ValidationError):
         make(floors=2.5)
+
+
+def test_parking_per_unit_and_zero_parking_allowed():
+    assert make().parking_per_unit == 1.5
+    assert make(parking_spaces=0).parking_per_unit == 0
+
+
+def test_units_and_parking_are_required_whole_numbers():
+    assert "units_count" in str(pytest.raises(ValidationError, ProjectInput, **{k: v for k, v in OK.items() if k != "units_count"}).value)
+    with pytest.raises(ValidationError):
+        make(units_count=1.5)
