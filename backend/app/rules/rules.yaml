@@ -12,6 +12,7 @@ metrics:
   setback_rear_m:    {kind: min, label: "الارتداد الخلفي",   unit: "م"}
   parking_per_unit:  {kind: min, label: "المواقف لكل وحدة",  unit: "موقف"}
   ground_floor_level_m: {kind: max, label: "منسوب الدور الأرضي عن الرصيف", unit: "م"}
+  far:               {kind: max, label: "معامل البناء",      unit: ""}
 
 # Classification policy (applied in order, per metric, across the guides in force):
 # 1. any value missing or flagged ambiguous            -> يحتاج تفسير من الجهة المختصة

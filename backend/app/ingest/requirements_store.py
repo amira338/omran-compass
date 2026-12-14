@@ -52,8 +52,10 @@ def requirements_for(guide: Guide, project_type: ProjectType, inputs: dict) -> t
         if project_type.value not in rec.get("applies_to", [pt.value for pt in ProjectType]):
             continue
         cit = Citation(guide_id=guide.guide_id, guide_name=guide.name, short_name=guide.short_name, **rec["citation"])
+        cond = " و ".join(c for c in (rec.get("when"), rec.get("value_expr")) if c) or None
         base = dict(metric=rec["metric"], operator=rec.get("operator"), scope=guide.scope,
-                    issuing_authority=guide.issuing_authority, note=rec.get("note"), citation=cit)
+                    issuing_authority=guide.issuing_authority, note=rec.get("note"), citation=cit,
+                    version=guide.version, applies_to=rec.get("applies_to"), condition=cond)
         try:
             if rec.get("when") and not evaluate(rec["when"], inputs):
                 continue

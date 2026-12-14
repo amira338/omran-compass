@@ -29,3 +29,17 @@ def active_guides(zone_ids: list[str], project_type: ProjectType, on: date | Non
         and project_type in g.applies_to
         and (not g.zone_ids or set(g.zone_ids) & set(zone_ids))
     ]
+
+
+def newer_unverified(active: list[Guide]) -> list[dict]:
+    """Official newer versions of guides in use that are collected but not yet extracted.
+    The verified version stays in use; the newer one is named so the reader knows."""
+    by_id = {g.guide_id: g for g in active}
+    out = []
+    for g in load_registry():
+        old = by_id.get(g.supersedes or "")
+        if old and g.status != GuideStatus.verified:
+            out.append({"guide_id": old.guide_id, "newer_id": g.guide_id, "newer_version": g.version,
+                        "message": f"يوجد إصدار أحدث من «{old.short_name or old.name}» هو {g.version} ({g.guide_id})، "
+                                   f"مجموع من مصدره الرسمي ولم تُستخرج اشتراطاته بعد. النتائج مبنية على الإصدار {old.version}."})
+    return out

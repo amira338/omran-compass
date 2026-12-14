@@ -67,6 +67,9 @@ class Requirement(BaseModel):
     ambiguous: bool = False  # set by extraction when the wording is conditional or unclear
     note: str | None = None
     citation: Citation
+    version: str | None = None  # version of the guide the record comes from
+    applies_to: list[ProjectType] | None = None  # land uses the record covers (None = all)
+    condition: str | None = None  # the record's condition as written in the table (`when` / `value_expr`)
 
 
 class Finding(BaseModel):
@@ -181,3 +184,18 @@ class ProjectInput(BaseModel):
         elif self.total_floor_area_m2 < self.built_footprint_m2:
             raise ValueError("إجمالي مسطحات البناء لا يمكن أن يكون أقل من مساحة الدور الأرضي")
         return self
+
+
+class SiteConditions(BaseModel):
+    """Facts some requirements depend on. Optional: a requirement whose condition is missing is reported
+    as «غير مؤكد», never guessed."""
+    street_width_m: float | None = Field(None, gt=0, le=200, description="عرض الشارع الأمامي (م)")
+    unit_area_m2: float | None = Field(None, gt=0, le=10_000, description="مساحة الوحدة السكنية (م²)")
+    has_courtyard: bool | None = Field(None, description="وجود فناء داخلي")
+
+
+class CheckRequest(BaseModel):
+    # GeoJSON Polygon in WGS84. Used for this request only, never stored.
+    parcel_geometry: dict
+    project: ProjectInput
+    conditions: SiteConditions = Field(default_factory=SiteConditions)
