@@ -22,13 +22,13 @@ function BrandMark() {
   )
 }
 
-function systemTheme() {
+function systemTheme(): 'light' | 'dark' {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
 // theme choice lives in memory only (nothing about the user is stored)
 function ThemeToggle() {
-  const [theme, setTheme] = useState(systemTheme)
+  const [theme, setTheme] = useState<'light' | 'dark'>(systemTheme)
   useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
   const dark = theme === 'dark'
   return (
