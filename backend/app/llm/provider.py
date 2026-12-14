@@ -1,0 +1,142 @@
+"""One switchable LLM layer. Pick the provider with LLM_PROVIDER in .env ("claude" or "ollama").
+
+The LLM only reads text and writes explanations or extraction candidates. It never decides
+compliance: rules/engine.py does that deterministically. When no provider is available
+(no key, Ollama not running) callers keep their deterministic results and skip the LLM part.
+
+To add another provider later: write one more class with `name`, `is_available`, `generate`
+and `generate_structured`, then add it to PROVIDERS.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+from typing import Protocol, TypeVar
+
+import httpx
+from pydantic import BaseModel, ValidationError
+
+from app.core.config import settings
+
+T = TypeVar("T", bound=BaseModel)
+
+
+class LLMUnavailable(RuntimeError):
+    """The selected provider cannot be reached or has no credentials."""
+
+
+class LLMProvider(Protocol):
+    name: str
+
+    def is_available(self) -> bool: ...
+
+    def generate(self, system: str, prompt: str, *, max_tokens: int = 1024,
+                 temperature: float = 0.0) -> str: ...
+
+    def generate_structured(self, system: str, prompt: str, schema: type[T], *,
+                            images: list[bytes] | None = None, max_tokens: int = 1024) -> T | None:
+        """Answer as an instance of `schema` (None if the model refused or the output did not fit)."""
+        ...
+
+
+class ClaudeProvider:
+    name = "claude"
+
+    def __init__(self, model: str | None = None, client=None):
+        self.model = model or settings.claude_model
+        self._client = client
+
+    @property
+    def client(self):
+        if self._client is None:
+            import anthropic
+            # an explicit key from .env wins; otherwise the SDK resolves env vars or `ant auth login`
+            self._client = anthropic.Anthropic(api_key=settings.anthropic_api_key or None)
+        return self._client
+
+    def is_available(self) -> bool:
+        try:
+            c = self.client
+        except Exception:
+            return False
+        return bool(getattr(c, "api_key", None) or getattr(c, "auth_token", None)
+                    or getattr(c, "credentials", None))
+
+    def generate(self, system, prompt, *, max_tokens=1024, temperature=0.0):
+        r = self.client.messages.create(model=self.model, max_tokens=max_tokens, temperature=temperature,
+                                        system=system, messages=[{"role": "user", "content": prompt}])
+        return "".join(b.text for b in r.content if getattr(b, "type", None) == "text")
+
+    def generate_structured(self, system, prompt, schema, *, images=None, max_tokens=1024):
+        content = [{"type": "image", "source": {"type": "base64", "media_type": "image/png",
+                                                "data": base64.standard_b64encode(img).decode()}}
+                   for img in images or []]
+        content.append({"type": "text", "text": prompt})
+        r = self.client.messages.parse(model=self.model, max_tokens=max_tokens, system=system,
+                                       messages=[{"role": "user", "content": content}], output_format=schema)
+        if r.stop_reason == "refusal" or r.parsed_output is None:
+            return None
+        return r.parsed_output
+
+
+class OllamaProvider:
+    """Local models through Ollama's /api/chat. Plain httpx, no extra dependency."""
+    name = "ollama"
+
+    def __init__(self, base_url: str | None = None, model: str | None = None, client: httpx.Client | None = None):
+        self.base_url = (base_url or settings.ollama_base_url).rstrip("/")
+        self.model = model or settings.ollama_model
+        self.http = client or httpx.Client(timeout=120)
+
+    def is_available(self) -> bool:
+        try:
+            return self.http.get(f"{self.base_url}/api/tags", timeout=3).status_code == 200
+        except httpx.HTTPError:
+            return False
+
+    def _chat(self, system, prompt, *, max_tokens, temperature, images=None, fmt=None) -> str:
+        user = {"role": "user", "content": prompt}
+        if images:  # needs a vision model in OLLAMA_MODEL (e.g. qwen2.5vl)
+            user["images"] = [base64.standard_b64encode(i).decode() for i in images]
+        body = {"model": self.model, "stream": False,
+                "messages": [{"role": "system", "content": system}, user],
+                "options": {"temperature": temperature, "num_predict": max_tokens}}
+        if fmt is not None:
+            body["format"] = fmt
+        try:
+            r = self.http.post(f"{self.base_url}/api/chat", json=body)
+            r.raise_for_status()
+        except httpx.HTTPError as e:
+            raise LLMUnavailable(f"Ollama at {self.base_url} did not answer: {e}") from e
+        return r.json()["message"]["content"]
+
+    def generate(self, system, prompt, *, max_tokens=1024, temperature=0.0):
+        return self._chat(system, prompt, max_tokens=max_tokens, temperature=temperature)
+
+    def generate_structured(self, system, prompt, schema, *, images=None, max_tokens=1024):
+        text = self._chat(system, prompt, max_tokens=max_tokens, temperature=0.0,
+                          images=images, fmt=schema.model_json_schema())
+        try:
+            return schema.model_validate(json.loads(text))
+        except (json.JSONDecodeError, ValidationError):
+            return None
+
+
+PROVIDERS = {"claude": ClaudeProvider, "anthropic": ClaudeProvider, "ollama": OllamaProvider}
+
+
+def get_provider(name: str | None = None) -> LLMProvider:
+    key = (name or os.environ.get("LLM_PROVIDER") or settings.llm_provider or "claude").strip().lower()
+    if key not in PROVIDERS:
+        raise ValueError(f"Unknown LLM_PROVIDER '{key}'. Use one of: claude, ollama.")
+    return PROVIDERS[key]()
+
+
+def try_generate(system: str, prompt: str, **kw) -> str | None:
+    """Explanation text if a provider is up, else None. Use this where the LLM part is optional."""
+    try:
+        p = get_provider()
+        return p.generate(system, prompt, **kw) if p.is_available() else None
+    except Exception:
+        return None

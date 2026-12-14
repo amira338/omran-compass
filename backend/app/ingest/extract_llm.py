@@ -2,16 +2,16 @@
 requirements on that page, with the clause and printed page number, as structured output.
 
 Reading the image is what makes the MoMAH guide usable: its PDF text layer is garbled.
-Credentials: `ant auth login` or ANTHROPIC_API_KEY (the SDK resolves either).
+The call goes through app.llm (LLM_PROVIDER in .env). With Claude, credentials come from
+ANTHROPIC_API_KEY or `ant auth login`; with Ollama, OLLAMA_MODEL must be a vision model.
 """
-import base64
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from app.ingest.normalize import normalize
+from app.llm import LLMUnavailable, get_provider
 
-MODEL = "claude-opus-5-5"
 Metric = Literal["floors", "height_m", "coverage_ratio", "setback_front_m", "setback_side_m",
                  "setback_rear_m", "parking_per_unit", "ground_floor_level_m"]
 
@@ -39,31 +39,29 @@ SYSTEM = """أنت تستخرج الاشتراطات العمرانية الرق
 - إذا لا توجد اشتراطات رقمية في الصفحة، أعد قائمة فارغة."""
 
 
-def extract_page(client, png_bytes: bytes, text: str, page: int) -> list[dict]:
-    response = client.messages.parse(
-        model=MODEL,
+def extract_page(provider, png_bytes: bytes, text: str, page: int) -> list[dict]:
+    parsed = provider.generate_structured(
+        SYSTEM,
+        f"رقم الصفحة في ملف PDF: {page}\n\nالنص المستخرج:\n{normalize(text)[:6000]}",
+        PageExtraction,
+        images=[png_bytes],
         max_tokens=16000,
-        system=SYSTEM,
-        messages=[{"role": "user", "content": [
-            {"type": "image", "source": {"type": "base64", "media_type": "image/png",
-                                         "data": base64.standard_b64encode(png_bytes).decode()}},
-            {"type": "text", "text": f"رقم الصفحة في ملف PDF: {page}\n\nالنص المستخرج:\n{normalize(text)[:6000]}"},
-        ]}],
-        output_format=PageExtraction,
     )
-    if response.stop_reason == "refusal" or response.parsed_output is None:
+    if parsed is None:
         return []
-    return [{**r.model_dump(), "page": page, "method": "llm"} for r in response.parsed_output.requirements]
+    return [{**r.model_dump(), "page": page, "method": "llm"} for r in parsed.requirements]
 
 
 def extract_pdf(pdf_path, pages: list[int] | None = None, dpi: int = 110) -> list[dict]:
-    import anthropic
     import pymupdf
 
-    client = anthropic.Anthropic()
+    provider = get_provider()
+    if not provider.is_available():
+        raise LLMUnavailable(f"LLM provider '{provider.name}' is not available (missing key or not running). "
+                             "Use --method rules for the deterministic extractor.")
     out = []
     with pymupdf.open(pdf_path) as doc:
         for i in pages or range(1, len(doc) + 1):
             pg = doc[i - 1]
-            out += extract_page(client, pg.get_pixmap(dpi=dpi).tobytes("png"), pg.get_text(), i)
+            out += extract_page(provider, pg.get_pixmap(dpi=dpi).tobytes("png"), pg.get_text(), i)
     return out
