@@ -1,73 +1,73 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { Link, NavLink, Route, Routes } from 'react-router-dom'
-import AnalyzePage from './pages/AnalyzePage'
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import LandingPage from './pages/LandingPage'
 import GuidesPage from './pages/GuidesPage'
 import ReportPage from './pages/ReportPage'
+import AboutPage from './pages/AboutPage'
+import { BrandMark, ThemeToggle, systemTheme, type Theme } from './components/brand'
 
-// the map (MapLibre) is the heaviest part, so it loads only when its page is opened
-const EnvelopePage = lazy(() => import('./pages/EnvelopePage'))
+// the analysis page carries the map (MapLibre), the heaviest part: it loads only once it is opened
+const AnalyzePage = lazy(() => import('./pages/AnalyzePage'))
 
-function BrandMark() {
-  // compass needle pointing at a land parcel; colors follow the theme tokens
-  return (
-    <span className="brand-mark" aria-hidden="true">
-      <svg width="40" height="40" viewBox="0 0 64 64">
-        <circle className="lg-ring" cx="32" cy="32" r="27" strokeWidth="1.8" />
-        <path className="lg-ring" d="M32 3V9M32 55V61M3 32H9M55 32H61" strokeWidth="1.8" strokeLinecap="round" />
-        <path className="lg-parcel" d="M15 42L30 37.5L34.5 49L19.5 53.5Z" strokeWidth="1.6" strokeLinejoin="round" />
-        <path className="lg-ring-a" d="M17.5 47.5L32 43.2" strokeWidth=".9" strokeDasharray="1.6 1.6" />
-        <path className="lg-p" d="M27 42L36.7 31.7L31.3 28.3Z" />
-        <path className="lg-t" d="M41 19L36.7 31.7L31.3 28.3Z" />
-        <circle className="lg-hub" cx="34" cy="30" r="2.4" strokeWidth="1.4" />
-      </svg>
-    </span>
-  )
+const ICONS = {
+  analyze: <><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" /><path d="M9 3v15M15 6v15" /></>,
+  report: <><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></>,
+  lib: <><path d="M4 4h5v16H4zM10 4h5v16h-5z" /><path d="M16 5l4 1-3 15-4-1" /></>,
+  about: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>,
 }
+const NAV: [string, keyof typeof ICONS, string][] = [
+  ['/analyze', 'analyze', 'حلّل أرضك'], ['/report', 'report', 'التقرير'],
+  ['/guides', 'lib', 'مكتبة الأدلة'], ['/about', 'about', 'عن المنصة'],
+]
 
-function systemTheme(): 'light' | 'dark' {
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
-// theme choice lives in memory only (nothing about the user is stored)
-function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark'>(systemTheme)
-  useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
-  const dark = theme === 'dark'
+function Sidebar({ theme, setTheme }: { theme: Theme; setTheme: (t: Theme) => void }) {
   return (
-    <button type="button" className="theme-toggle" onClick={() => setTheme(dark ? 'light' : 'dark')}
-      aria-label={dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن'}>
-      {dark ? 'الوضع الفاتح' : 'الوضع الداكن'}
-    </button>
+    <aside className="o-side">
+      <Link to="/" className="o-brand">
+        <BrandMark size={38} />
+        <span><b>بوصلة العمران</b><small>وكيل قراءة الأدلة العمرانية</small></span>
+      </Link>
+      <nav className="o-nav" aria-label="القائمة الرئيسية">
+        {NAV.map(([to, icon, label]) => (
+          <NavLink key={to} to={to}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[icon]}</svg>{label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="o-side-foot"><span>المظهر</span><ThemeToggle theme={theme} onChange={setTheme} /></div>
+    </aside>
   )
 }
 
 export default function App() {
+  const [theme, setTheme] = useState<Theme>(systemTheme)
+  useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
+  const { pathname } = useLocation()
+  const onAnalyze = pathname === '/analyze'
+  // the analysis page stays mounted once opened, so going to the report or the library and back keeps
+  // the parcel, the project and the results (in this tab's memory only)
+  const [analyzeOpened, setAnalyzeOpened] = useState(onAnalyze)
+  useEffect(() => { if (onAnalyze) setAnalyzeOpened(true) }, [onAnalyze])
+
+  if (pathname === '/') return <LandingPage theme={theme} setTheme={setTheme} />
   return (
-    <div className="shell">
-      <header className="topbar">
-        <Link to="/" className="brand">
-          <BrandMark />
-          <span>
-            <div className="brand-name">بوصلة العمران</div>
-            <div className="brand-sub">قراءة موحدة للأدلة والاشتراطات العمرانية</div>
-          </span>
-        </Link>
-        <nav className="tabs">
-          <NavLink to="/analyze">تحليل القطعة</NavLink>
-          <NavLink to="/envelope">الغلاف ثلاثي الأبعاد</NavLink>
-          <NavLink to="/guides">الأدلة والنسخ</NavLink>
-        </nav>
-        <ThemeToggle />
-      </header>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/analyze" element={<AnalyzePage />} />
-        <Route path="/envelope" element={<Suspense fallback={null}><EnvelopePage /></Suspense>} />
-        <Route path="/guides" element={<GuidesPage />} />
-        <Route path="/report" element={<ReportPage />} />
-      </Routes>
-      <footer className="footnote">النتائج استرشادية ولا تغني عن قرار الجهة المختصة. الوكيل لا يحسم التعارض بل يحيله. لا تُحفظ أي بيانات للمستخدم.</footer>
+    <div className="o-app">
+      <Sidebar theme={theme} setTheme={setTheme} />
+      <div className="o-main">
+        {analyzeOpened && (
+          <div className="o-keep" hidden={!onAnalyze}>
+            <Suspense fallback={<div className="o-loading">جاري التحميل…</div>}><AnalyzePage active={onAnalyze} /></Suspense>
+          </div>
+        )}
+        <Routes>
+          <Route path="/analyze" element={null} />
+          <Route path="/envelope" element={<Navigate to="/analyze" replace />} />
+          <Route path="/guides" element={<GuidesPage />} />
+          <Route path="/report" element={<ReportPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
     </div>
   )
 }
