@@ -50,7 +50,7 @@ export function QuoteBody({ q, askedPage }: { q: Quote; askedPage: number }) {
           </details>
         </>
       ) : <blockquote>{q.text}</blockquote>}
-      {q.pdf_url && <a className="link" href={q.pdf_url} target="_blank" rel="noreferrer">افتح الصفحة {q.page} في الملف الرسمي ↗</a>}
+      {q.pdf_url && <a className="link" href={q.pdf_url} target="_blank" rel="noreferrer">افتح ص{q.printed_page ?? q.page} في الملف الرسمي ↗</a>}
     </div>
   )
 }

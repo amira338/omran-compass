@@ -12,7 +12,8 @@ import { getParcelInfo, getZones, type ParcelInfo } from '../api/parcel'
 import { EXAMPLE_P002, toDraft, toNumber, useProjectInput, type Draft, type LandUse } from '../features/project-form/useProjectInput'
 import { getEnvelope, searchDistricts } from '../api/client'
 import { Field, ProjectTypeSelect, VerdictTiles, typeLabel } from '../components/ui'
-import { setReport } from '../features/report/reportStore'
+import { setReport, type ReportData } from '../features/report/reportStore'
+import { ReportView } from './ReportPage'
 
 // --- API shapes (backend/app/api/envelope_route.py, routes.py) --------------------------------
 type RGB = [number, number, number]
@@ -206,10 +207,13 @@ export default function EnvelopePage() {
     if (!compliance.result || !project.value) return
     const label = mode === 'sample' ? `القطعة التجريبية ${form.parcel_id.trim()}`
       : `قطعة مرسومة${info?.district ? ` في حي ${info.district.name}` : ''}`
-    setReport({ check: compliance.result, project: project.value, info, parcelLabel: label,
-      mapImage: map.current?.snapshot() ?? null, createdAt: new Date().toISOString() })
-    navigate('/report')
+    const r: ReportData = { check: compliance.result, project: project.value, info, parcelLabel: label,
+      mapImage: map.current?.snapshot() ?? null, createdAt: new Date().toISOString() }
+    setReport(r) // also reachable at /report while this tab stays open
+    setReportView(r)
   }
+  // shown in place: the analysis page stays mounted underneath, so «رجوع» keeps parcel, inputs and results
+  const [reportView, setReportView] = useState<ReportData | null>(null)
 
   const envelopes = useMemo(() => (data ? data.features.filter((f): f is GuideFeature => !isParcel(f)) : []), [data])
   const guideList = envelopes.filter((f) => f.properties.kind === 'guide')
@@ -236,7 +240,8 @@ export default function EnvelopePage() {
   const approxZones = s?.parcel?.approximate_zones ?? []
   return (
     <main className="page full">
-      <div className="workspace">
+      {reportView && <ReportView data={reportView} onBack={() => setReportView(null)} />}
+      <div className="workspace" style={reportView ? { display: 'none' } : undefined}>
         <aside className="panel">
           <button type="button" className="btn demo-btn block" onClick={loadDemo} disabled={loading || demo !== 'idle'}>
             {demo !== 'idle' ? 'جاري تحميل المثال...' : 'جرّب مثالًا جاهزًا'}</button>

@@ -37,7 +37,7 @@ export default function GuideSearch() {
                 {h.text_quality === 'garbled' && <span className="chip-flag">نص الصفحة مشوّه في الملف</span>}
               </div>
               <p className={h.text_quality === 'garbled' ? 'garbled' : ''}>{h.snippet}</p>
-              {h.pdf_url && <a className="link" href={h.pdf_url} target="_blank" rel="noreferrer">افتح الصفحة {h.page} في الملف الرسمي ↗</a>}
+              {h.pdf_url && <a className="link" href={h.pdf_url} target="_blank" rel="noreferrer">افتح ص{h.printed_page ?? h.page} في الملف الرسمي ↗</a>}
             </li>
           ))}
         </ol>

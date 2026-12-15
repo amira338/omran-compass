@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type { CheckResult, CheckStatus } from '../api/check'
 import type { DataQuality } from '../api/parcel'
 import { STATUS } from '../features/results/status'
-import { getReport } from '../features/report/reportStore'
+import { getReport, type ReportData } from '../features/report/reportStore'
 
 const ORDER: CheckStatus[] = ['conflict', 'uncertain', 'compliant']
 const NODE_AR: Record<string, string> = {
@@ -24,16 +24,9 @@ const dateAr = (iso: string) => new Date(iso).toLocaleString('ar-SA-u-nu-latn-ca
   { dateStyle: 'long', timeStyle: 'short' })
 const timeAr = (iso: string) => new Date(iso).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
 
-/** Printable report of the last check (A4, RTL). Built from this tab's memory; nothing is stored. */
+/** /report opened directly: the last report of this tab, if any. */
 export default function ReportPage() {
   const data = getReport()
-  useEffect(() => {
-    const t = document.title
-    document.title = 'تقرير بوصلة العمران'
-    window.scrollTo(0, 0)
-    return () => { document.title = t }
-  }, [])
-
   if (!data) {
     return (
       <main className="page">
@@ -45,15 +38,28 @@ export default function ReportPage() {
       </main>
     )
   }
+  return <ReportView data={data} />
+}
+
+/** Printable report of the last check (A4, RTL). Built from this tab's memory; nothing is stored.
+ * Shown in place over the analysis page (onBack returns to it with everything kept), or at /report. */
+export function ReportView({ data, onBack }: { data: ReportData; onBack?: () => void }) {
+  useEffect(() => {
+    const t = document.title
+    document.title = 'تقرير بوصلة العمران'
+    window.scrollTo(0, 0)
+    return () => { document.title = t }
+  }, [])
 
   const { check, project: p, info } = data
   const results = [...check.results].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
   const usedLlm = results.some((r) => r.explanation?.source === 'llm')
 
   return (
-    <main className="page report">
+    <div className="page report">
       <div className="report-actions no-print">
-        <Link className="btn ghost" to="/envelope">رجوع</Link>
+        {onBack ? <button type="button" className="btn ghost" onClick={onBack}>رجوع إلى الفحص</button>
+          : <Link className="btn ghost" to="/envelope">رجوع</Link>}
         <button type="button" className="btn" onClick={() => window.print()}>تصدير PDF</button>
         <span className="muted">اختر «حفظ بصيغة PDF» في نافذة الطباعة.</span>
       </div>
@@ -157,13 +163,16 @@ export default function ReportPage() {
 
         <footer className="report-foot">بوصلة العمران · تقرير استرشادي وليس قرارًا رسميًا</footer>
       </article>
-    </main>
+    </div>
   )
 }
 
 function ReportRow({ r }: { r: CheckResult }) {
   const s = STATUS[r.status]
   const src = r.sources.find((x) => x.value === r.limit) ?? r.sources[0]
+  // two records of one guide often cite the same clause and page: list each citation once
+  const cites = r.sources.filter((x, i, all) =>
+    all.findIndex((y) => y.guide_id === x.guide_id && y.article === x.article && y.page === x.page) === i)
   return (
     <div className={`report-row ${s.cls}`}>
       <div className="report-row-head">
@@ -176,14 +185,14 @@ function ReportRow({ r }: { r: CheckResult }) {
         {r.margin != null && <span>{r.margin < 0 ? 'تجاوز' : 'الهامش'}: <b>{unitOf(Math.abs(r.margin), r.unit)}</b></span>}
       </div>
       <ul className="report-sources">
-        {r.sources.map((x, i) => (
+        {cites.map((x, i) => (
           <li key={i}>{x.guide_name}{x.version && !x.guide_name.includes(x.version) ? ` · النسخة ${x.version}` : ''} · {x.article} · ص{x.printed_page ?? x.page}
             {x.url && <> · <a href={`${x.url}#page=${x.page}`}>{x.url}</a></>}</li>
         ))}
       </ul>
       {r.quote && src && (
         r.quote.text_quality === 'garbled'
-          ? <p className="muted">نص الصفحة في ملف PDF مشوّه (خط تالف)؛ راجع الصفحة {r.quote.page} في الملف الرسمي.</p>
+          ? <p className="muted">نص الصفحة في ملف PDF مشوّه (خط تالف)؛ راجع ص{src.printed_page ?? r.quote.page} في الملف الرسمي.</p>
           : <blockquote className="report-quote">{r.quote.text}</blockquote>
       )}
       {r.explanation && <p className="report-explain">{r.explanation.text} <span className="muted">({r.explanation.source_ar})</span></p>}

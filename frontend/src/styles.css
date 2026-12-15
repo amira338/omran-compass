@@ -415,7 +415,8 @@ a.src-chip:hover { border-color: var(--primary); color: var(--primary); }
     --ink-2: #3f5147; --ink-3: #56665c; --line: #cfd9d2; --primary: #2f6b4f; --primary-soft: #e7f0ea;
     --ok: #1e7a46; --ok-soft: #dff1e5; --warn: #9a5b00; --warn-soft: #fbebcb; --bad: #b3261e; --bad-soft: #f8dedb; }
   html, body, #root, .shell { background: #fff !important; }
-  .topbar, .footnote, .no-print { display: none !important; }
+  .topbar, .footnote, .no-print, .workspace { display: none !important; }
+  .page.full:has(.report) { padding: 0; }
   .page.report { max-width: none; padding: 0; margin: 0; }
   .report-sheet { border: 0; padding: 0 1mm; background: #fff; }
   .report-quote { max-height: 7.5em; }
