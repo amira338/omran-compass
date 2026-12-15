@@ -165,7 +165,8 @@ def test_health_reports_provider_without_calling_it(monkeypatch):
     monkeypatch.setattr(main, "get_provider", lambda: NoKey())
     client = TestClient(main.app)
     for path in ("/api/health", "/health"):
-        assert client.get(path).json() == {"status": "ok", "llm_provider": "claude", "llm_available": False}
+        assert client.get(path).json() == {"status": "ok", "llm_provider": "claude", "llm_available": False,
+                                           "offline": False}
 
 
 def test_health_pings_ollama_with_short_timeout(monkeypatch):
