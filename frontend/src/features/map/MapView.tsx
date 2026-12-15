@@ -44,6 +44,8 @@ export interface MapHandle {
   /** zoom in place, keeping the current centre; resets tilt so a parcel can be drawn */
   zoomTo: (zoom: number, duration?: number) => void
   getZoom: () => number
+  /** the current view as a JPEG data URL (for the printable report); null if the canvas cannot be read */
+  snapshot: () => string | null
 }
 
 export const START = { center: [46.64, 24.72] as LngLat, zoom: 11.5 }
@@ -138,6 +140,7 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
     const map = new MapLibreMap({
       container: box.current!, style: STYLES[latest.current.basemap], transformStyle: arabicLabels,
       center: START.center, zoom: START.zoom, maxPitch: 70, attributionControl: false,
+      canvasContextAttributes: { preserveDrawingBuffer: true }, // lets the report take a picture of the view
     })
     mapRef.current = map
     // overlays live outside the basemap style, so they are re-added whenever the style changes
@@ -179,6 +182,9 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
       mapRef.current?.flyTo({ center, zoom, pitch, bearing, duration }),
     zoomTo: (zoom, duration = 600) => mapRef.current?.easeTo({ zoom, pitch: 0, bearing: 0, duration }),
     getZoom: () => mapRef.current?.getZoom() ?? START.zoom,
+    snapshot: () => {
+      try { return mapRef.current?.getCanvas().toDataURL('image/jpeg', 0.85) ?? null } catch { return null }
+    },
   }), [])
 
   return <div ref={box} className="map-canvas" />

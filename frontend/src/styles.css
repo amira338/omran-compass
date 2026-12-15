@@ -370,3 +370,56 @@ a.src-chip:hover { border-color: var(--primary); color: var(--primary); }
 .explain-src { justify-self: start; font-size: .68rem; padding: .05rem .45rem; border-radius: 999px;
   border: 1px solid var(--line); color: var(--ink-3); }
 .explain-src.llm { border-color: var(--primary); color: var(--primary); }
+
+/* printable report (pages/ReportPage.tsx) */
+.report { max-width: 210mm; }
+.report-actions { display: flex; gap: .6rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+.report-sheet { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem 1.6rem; }
+.report-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  border-bottom: 2px solid var(--primary); padding-bottom: .6rem; }
+.report-brand { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+.report-meta { text-align: left; font-size: .85rem; }
+.report-warning { margin: .7rem 0; padding: .45rem .7rem; border: 1px solid var(--warn); border-radius: 6px; font-size: .82rem; }
+.report-section { margin-top: 1rem; break-inside: auto; }
+.report-section h2 { font-size: 1.05rem; margin: 0 0 .5rem; border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
+.report-section h3 { font-size: .9rem; margin: .6rem 0 .3rem; }
+.report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.report-map img { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; }
+.report-map figcaption { font-size: .7rem; margin-top: .2rem; }
+.report-map { margin: 0; }
+.report-zones { margin: 0; padding-inline-start: 1.1rem; font-size: .85rem; display: grid; gap: .2rem; }
+.report-zones .badge { margin-inline-start: .4rem; }
+.report-inputs { grid-template-columns: max-content 1fr max-content 1fr; }
+.report-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: .4rem; }
+.report-row { border: 1px solid var(--line); border-inline-start: 4px solid var(--line); border-radius: 6px; padding: .55rem .75rem;
+  margin-bottom: .55rem; break-inside: avoid; display: grid; gap: .3rem; font-size: .84rem; }
+.report-row.ok { border-inline-start-color: var(--ok, #2f8f5b); }
+.report-row.bad { border-inline-start-color: var(--bad, #c0392b); }
+.report-row.warn { border-inline-start-color: var(--warn); }
+.report-row-head { display: flex; justify-content: space-between; align-items: center; }
+.report-row-values { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+.report-sources { margin: 0; padding-inline-start: 1.1rem; font-size: .76rem; color: var(--ink-3); }
+.report-sources a { color: inherit; word-break: break-all; }
+.report-quote { margin: 0; padding: .35rem .6rem; border-inline-start: 3px solid var(--primary); background: var(--surface-2);
+  font-size: .78rem; line-height: 1.8; white-space: normal; max-height: 9.5em; overflow: hidden; }
+.report-explain { margin: 0; line-height: 1.8; }
+.report-trail { margin: 0; padding-inline-start: 1.2rem; font-size: .8rem; display: grid; gap: .35rem; }
+.report-limits ul { margin: 0; padding-inline-start: 1.2rem; font-size: .82rem; display: grid; gap: .2rem; }
+.report-foot { display: none; }
+
+@media print {
+  @page { size: A4; margin: 14mm 12mm 16mm;
+    @bottom-center { content: "صفحة " counter(page) " من " counter(pages) " · تقرير استرشادي وليس قرارًا رسميًا"; font-size: 9pt; color: #555; } }
+  /* paper is always light, whatever theme is on screen */
+  :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --surface-2: #f2f6f3; --ink: #14241b;
+    --ink-2: #3f5147; --ink-3: #56665c; --line: #cfd9d2; --primary: #2f6b4f; --primary-soft: #e7f0ea;
+    --ok: #1e7a46; --ok-soft: #dff1e5; --warn: #9a5b00; --warn-soft: #fbebcb; --bad: #b3261e; --bad-soft: #f8dedb; }
+  html, body, #root, .shell { background: #fff !important; }
+  .topbar, .footnote, .no-print { display: none !important; }
+  .page.report { max-width: none; padding: 0; margin: 0; }
+  .report-sheet { border: 0; padding: 0 1mm; background: #fff; }
+  .report-quote { max-height: 7.5em; }
+  .report-sheet * { color-adjust: exact; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page-break { break-before: page; }
+  .report-section h2, .report-section h3 { break-after: avoid; }
+}

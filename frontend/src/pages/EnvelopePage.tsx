@@ -12,6 +12,7 @@ import { getParcelInfo, getZones, type ParcelInfo } from '../api/parcel'
 import { EXAMPLE_P002, toDraft, toNumber, useProjectInput, type Draft, type LandUse } from '../features/project-form/useProjectInput'
 import { getEnvelope, searchDistricts } from '../api/client'
 import { Field, ProjectTypeSelect, VerdictTiles, typeLabel } from '../components/ui'
+import { setReport } from '../features/report/reportStore'
 
 // --- API shapes (backend/app/api/envelope_route.py, routes.py) --------------------------------
 type RGB = [number, number, number]
@@ -53,6 +54,7 @@ const BASEMAPS: Record<Basemap, { label: string; credit: string }> = {
 const NO_POINTS: LngLat[] = []
 const SIDES: [Side, string][] = [['N', 'شمال'], ['E', 'شرق'], ['S', 'جنوب'], ['W', 'غرب']]
 const GEOPORTAL = 'https://mapservice.alriyadh.gov.sa/geoportal/geomap'
+
 
 function centroidOf(ring: number[][]): LngLat {
   const pts = ring.slice(0, -1)
@@ -156,8 +158,8 @@ export default function EnvelopePage() {
 
   const projectIsEmpty = (['building_height_m', 'floors', 'built_footprint_m2'] as const).every((k) => !project.draft[k])
 
-  const run = async (e: FormEvent) => {
-    e.preventDefault()
+  const run = async (e?: FormEvent) => {
+    e?.preventDefault()
     if (mode === 'draw' && !polygon) { setError('ارسم حدود القطعة أولاً ثم اضغط «إنهاء الرسم».'); return }
     setError(null); setLoading(true)
     try {
@@ -175,6 +177,16 @@ export default function EnvelopePage() {
         if (mode === 'sample') { loadInfo(parcelFeature.geometry); setSampleGeom(parcelFeature.geometry) }
       }
     } catch (err) { setError(errorText(err)) } finally { setLoading(false) }
+  }
+
+  // the printable report: last check + inputs + a picture of the 3D view, kept in this tab's memory only
+  const openReport = () => {
+    if (!compliance.result || !project.value) return
+    const label = mode === 'sample' ? `القطعة التجريبية ${form.parcel_id.trim()}`
+      : `قطعة مرسومة${info?.district ? ` في حي ${info.district.name}` : ''}`
+    setReport({ check: compliance.result, project: project.value, info, parcelLabel: label,
+      mapImage: map.current?.snapshot() ?? null, createdAt: new Date().toISOString() })
+    navigate('/report')
   }
 
   const envelopes = useMemo(() => (data ? data.features.filter((f): f is GuideFeature => !isParcel(f)) : []), [data])
@@ -276,6 +288,9 @@ export default function EnvelopePage() {
           <ProjectForm state={project} parcelArea={info?.area_m2} exampleNote={isExample} />
 
           <ResultsPanel state={compliance} request={checkRequest} blockedReason={checkBlocked} />
+          {compliance.result && project.value && (
+            <button type="button" className="btn ghost block" onClick={openReport}>التقرير القابل للطباعة (PDF)</button>
+          )}
 
           <WhatIfPanel base={project.value} geometry={checkGeom} frontSide={frontSide} conditions={conditions}
             parcelArea={info?.area_m2} onBuilding={setScenario}

@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import AnalyzePage from './pages/AnalyzePage'
 import LandingPage from './pages/LandingPage'
 import GuidesPage from './pages/GuidesPage'
+import ReportPage from './pages/ReportPage'
 
 // the map (MapLibre) is the heaviest part, so it loads only when its page is opened
 const EnvelopePage = lazy(() => import('./pages/EnvelopePage'))
@@ -64,6 +65,7 @@ export default function App() {
         <Route path="/analyze" element={<AnalyzePage />} />
         <Route path="/envelope" element={<Suspense fallback={null}><EnvelopePage /></Suspense>} />
         <Route path="/guides" element={<GuidesPage />} />
+        <Route path="/report" element={<ReportPage />} />
       </Routes>
       <footer className="footnote">النتائج استرشادية ولا تغني عن قرار الجهة المختصة. الوكيل لا يحسم التعارض بل يحيله. لا تُحفظ أي بيانات للمستخدم.</footer>
     </div>

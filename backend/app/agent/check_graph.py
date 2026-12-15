@@ -8,11 +8,14 @@ whose status changed after compliance_check. Nothing is stored.
 """
 from __future__ import annotations
 
+import hashlib
 from dataclasses import asdict
+from datetime import datetime, timezone
 from typing import TypedDict
 
 from langgraph.graph import END, StateGraph
 
+from app.core.config import settings
 from app.ingest.requirements_store import requirements_for
 from app.ingest.versioning import active_guides, newer_unverified
 from app.rules.compliance import DISCLAIMER, check, not_covered, summary
@@ -34,8 +37,29 @@ class CheckState(TypedDict, total=False):
     response: dict
 
 
+QUOTE_CHARS = 500
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
 def _step(s: CheckState, node: str, detail: str) -> list[dict]:
-    return s.get("trail", []) + [{"node": node, "detail": detail}]
+    return s.get("trail", []) + [{"node": node, "detail": detail, "at": _now()}]
+
+
+def data_versions() -> list[dict]:
+    """Fingerprints of the rule data the verdicts came from, so a report says exactly which tables it used."""
+    files = sorted(settings.requirements_dir.glob("*.yaml")) + [settings.rules_file]
+    return [{"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()[:12]} for f in files]
+
+
+def _short_quote(q: dict | None) -> dict | None:
+    if not q:
+        return None
+    text = q["text"] if len(q["text"]) <= QUOTE_CHARS else q["text"][:QUOTE_CHARS].rsplit(" ", 1)[0] + " …"
+    return {"text": text, "guide_id": q["guide_id"], "page": q["page"], "clause": q.get("clause"),
+            "text_quality": q.get("text_quality", "ok")}
 
 
 def locate_parcel(s: CheckState) -> CheckState:
@@ -104,7 +128,9 @@ def assemble(s: CheckState) -> CheckState:
     changed = [r["metric"] for r in s["results"] if r["status"] != s["statuses"][r["metric"]]]
     if changed:  # a node after compliance_check altered a verdict: never return that
         raise RuntimeError(f"verdict changed after compliance_check: {changed}")
-    results = [{**r, "explanation": s["explanations"].get(r["metric"])} for r in s["results"]]
+    quotes = s.get("quotes", {})
+    results = [{**r, "explanation": s["explanations"].get(r["metric"]), "quote": _short_quote(quotes.get(r["metric"]))}
+               for r in s["results"]]
     g = s["guides"]
     trail = _step(s, "assemble", "تجميع التقرير")
     return {"trail": trail, "response": {
@@ -116,6 +142,8 @@ def assemble(s: CheckState) -> CheckState:
         "not_covered": not_covered_of(s["results"]),
         "notes": s["notes"],
         "trail": trail,
+        "generated_at": _now(),
+        "data_versions": data_versions(),
         "disclaimer": DISCLAIMER,
     }}
 

@@ -40,6 +40,8 @@ export interface CheckResult {
   sources: CheckSource[]
   /** only with ?explain=true: 2-3 plain sentences. "llm" text passed checks that it keeps the verdict and numbers */
   explanation?: { text: string; source: 'template' | 'llm'; source_ar: string } | null
+  /** only with ?explain=true: a short excerpt of the binding source's page, as written in the guide */
+  quote?: { text: string; guide_id: string; page: number; clause: string | null; text_quality: 'ok' | 'garbled' } | null
 }
 
 /** Facts some requirements depend on. Missing ones make those checks «غير مؤكد», never guessed. */
@@ -65,7 +67,10 @@ export interface CheckResponse {
   notes: string[]
   disclaimer: string
   /** only with ?explain=true: the analysis graph nodes that ran, in order */
-  trail?: { node: string; detail: string }[]
+  trail?: { node: string; detail: string; at: string }[]
+  generated_at?: string
+  /** fingerprints of the rule tables the verdicts came from */
+  data_versions?: { file: string; sha256: string }[]
 }
 
 export async function checkProject(body: CheckRequest): Promise<CheckResponse> {
