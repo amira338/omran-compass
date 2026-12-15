@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 
 from app.ingest.normalize import normalize
 from app.llm import LLMUnavailable, get_provider
+from app.llm.usage import metered_structured
 
 Metric = Literal["floors", "height_m", "coverage_ratio", "setback_front_m", "setback_side_m",
                  "setback_rear_m", "parking_per_unit", "ground_floor_level_m"]
@@ -40,8 +41,8 @@ SYSTEM = """أنت تستخرج الاشتراطات العمرانية الرق
 
 
 def extract_page(provider, png_bytes: bytes, text: str, page: int) -> list[dict]:
-    parsed = provider.generate_structured(
-        SYSTEM,
+    parsed = metered_structured(
+        provider, "extraction", SYSTEM,
         f"رقم الصفحة في ملف PDF: {page}\n\nالنص المستخرج:\n{normalize(text)[:6000]}",
         PageExtraction,
         images=[png_bytes],

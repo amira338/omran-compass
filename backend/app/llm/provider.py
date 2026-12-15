@@ -22,6 +22,14 @@ from app.core.config import settings
 T = TypeVar("T", bound=BaseModel)
 
 
+def _usage(obj, inp: str, out: str) -> dict | None:
+    """Token counts from an SDK usage object (None when the SDK gives none). Counts only, no content."""
+    if obj is None:
+        return None
+    i, o = getattr(obj, inp, None), getattr(obj, out, None)
+    return {"input_tokens": i if isinstance(i, int) else None, "output_tokens": o if isinstance(o, int) else None}
+
+
 class LLMUnavailable(RuntimeError):
     """The selected provider cannot be reached or has no credentials."""
 
@@ -42,6 +50,7 @@ class LLMProvider(Protocol):
 
 class ClaudeProvider:
     name = "claude"
+    last_usage: dict | None = None  # token counts of the last call (app/llm/usage.py)
 
     def __init__(self, model: str | None = None, client=None):
         self.model = model or settings.claude_model
@@ -66,6 +75,7 @@ class ClaudeProvider:
     def generate(self, system, prompt, *, max_tokens=1024, temperature=0.0):
         r = self.client.messages.create(model=self.model, max_tokens=max_tokens, temperature=temperature,
                                         system=system, messages=[{"role": "user", "content": prompt}])
+        self.last_usage = _usage(getattr(r, "usage", None), "input_tokens", "output_tokens")
         return "".join(b.text for b in r.content if getattr(b, "type", None) == "text")
 
     def generate_structured(self, system, prompt, schema, *, images=None, max_tokens=1024):
@@ -75,6 +85,7 @@ class ClaudeProvider:
         content.append({"type": "text", "text": prompt})
         r = self.client.messages.parse(model=self.model, max_tokens=max_tokens, system=system,
                                        messages=[{"role": "user", "content": content}], output_format=schema)
+        self.last_usage = _usage(getattr(r, "usage", None), "input_tokens", "output_tokens")
         if r.stop_reason == "refusal" or r.parsed_output is None:
             return None
         return r.parsed_output
@@ -83,6 +94,7 @@ class ClaudeProvider:
 class OllamaProvider:
     """Local models through Ollama's /api/chat. Plain httpx, no extra dependency."""
     name = "ollama"
+    last_usage: dict | None = None
 
     def __init__(self, base_url: str | None = None, model: str | None = None, client: httpx.Client | None = None):
         self.base_url = (base_url or settings.ollama_base_url).rstrip("/")
@@ -109,7 +121,9 @@ class OllamaProvider:
             r.raise_for_status()
         except httpx.HTTPError as e:
             raise LLMUnavailable(f"Ollama at {self.base_url} did not answer: {e}") from e
-        return r.json()["message"]["content"]
+        data = r.json()
+        self.last_usage = {"input_tokens": data.get("prompt_eval_count"), "output_tokens": data.get("eval_count")}
+        return data["message"]["content"]
 
     def generate(self, system, prompt, *, max_tokens=1024, temperature=0.0):
         return self._chat(system, prompt, max_tokens=max_tokens, temperature=temperature)
@@ -128,6 +142,7 @@ class GeminiProvider:
     Free tier: Google may use the inputs to improve its products, so callers send only public guide text
     and rule results, never parcel geometry or anything that identifies the user."""
     name = "gemini"
+    last_usage: dict | None = None
 
     def __init__(self, model: str | None = None, api_key: str | None = None, client=None, timeout_s: float = 20):
         self.model = model or settings.gemini_model
@@ -161,6 +176,7 @@ class GeminiProvider:
             raise
         except Exception as e:
             raise LLMUnavailable(f"Gemini did not answer: {type(e).__name__}") from e
+        self.last_usage = _usage(getattr(r, "usage_metadata", None), "prompt_token_count", "candidates_token_count")
         return r.text or ""
 
     def generate_structured(self, system, prompt, schema, *, images=None, max_tokens=1024):
@@ -175,6 +191,7 @@ class GeminiProvider:
             raise
         except Exception as e:
             raise LLMUnavailable(f"Gemini did not answer: {type(e).__name__}") from e
+        self.last_usage = _usage(getattr(r, "usage_metadata", None), "prompt_token_count", "candidates_token_count")
         try:
             return schema.model_validate(json.loads(r.text or ""))
         except (json.JSONDecodeError, ValidationError):

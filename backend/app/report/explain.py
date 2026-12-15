@@ -18,6 +18,8 @@ from concurrent.futures import TimeoutError as FutureTimeout
 
 from pydantic import BaseModel
 
+from app.llm.usage import cache_key, explanation_cache, metered_structured, meter
+
 SOURCE_TEMPLATE, SOURCE_LLM = "template", "llm"
 SOURCE_AR = {SOURCE_TEMPLATE: "شرح من قالب", SOURCE_LLM: "شرح آلي"}
 MAX_CHARS = 420
@@ -146,10 +148,21 @@ def check_llm_text(text: str, r: dict, facts: dict) -> str | None:
     return None
 
 
+def _prompt(facts: list[dict]) -> str:
+    return "بيانات البنود:\n" + json.dumps(facts, ensure_ascii=False, indent=1)
+
+
+def _key(provider, prompt: str) -> str:
+    return cache_key(getattr(provider, "name", "llm"), str(getattr(provider, "model", "")), SYSTEM, prompt)
+
+
 def _ask(provider, facts: list[dict]) -> dict[str, str]:
-    prompt = "بيانات البنود:\n" + json.dumps(facts, ensure_ascii=False, indent=1)
-    ans = provider.generate_structured(SYSTEM, prompt, _Answer, max_tokens=1500)
-    return {i.metric: i.text for i in ans.items} if ans else {}
+    prompt = _prompt(facts)
+    ans = metered_structured(provider, "explain", SYSTEM, prompt, _Answer, max_tokens=1500)
+    got = {i.metric: i.text for i in ans.items} if ans else {}
+    if got:  # same facts -> same answer: the next identical check costs no tokens
+        explanation_cache.put(_key(provider, prompt), got)
+    return got
 
 
 def explain(results: list[dict], quotes: dict[str, dict | None], provider=None,
@@ -161,15 +174,21 @@ def explain(results: list[dict], quotes: dict[str, dict | None], provider=None,
     if provider is None:
         return out, ["الشرح: قوالب ثابتة (لا يوجد مزوّد ذكاء اصطناعي متاح)."]
     facts = {r["metric"]: llm_facts(r, quotes.get(r["metric"])) for r in results}
-    pool = ThreadPoolExecutor(max_workers=1)
-    try:
-        got = pool.submit(_ask, provider, list(facts.values())).result(timeout=timeout_s)
-    except FutureTimeout:
-        return out, [f"الشرح الآلي تجاوز {timeout_s:g} ثانية، فاستُخدمت القوالب."]
-    except Exception as e:  # provider down, quota, bad key...
-        return out, [f"تعذّر الشرح الآلي ({type(e).__name__})، فاستُخدمت القوالب."]
-    finally:
-        pool.shutdown(wait=False)
+    cached = explanation_cache.get(_key(provider, _prompt(list(facts.values()))))
+    if cached is not None:
+        got = cached
+        meter.record(provider=getattr(provider, "name", "llm"), model=getattr(provider, "model", None),
+                     purpose="explain", input_tokens=0, output_tokens=0, cached=True)
+    else:
+        pool = ThreadPoolExecutor(max_workers=1)
+        try:
+            got = pool.submit(_ask, provider, list(facts.values())).result(timeout=timeout_s)
+        except FutureTimeout:
+            return out, [f"الشرح الآلي تجاوز {timeout_s:g} ثانية، فاستُخدمت القوالب."]
+        except Exception as e:  # provider down, quota, bad key...
+            return out, [f"تعذّر الشرح الآلي ({type(e).__name__})، فاستُخدمت القوالب."]
+        finally:
+            pool.shutdown(wait=False)
 
     audit, used = [], 0
     for r in results:
@@ -184,5 +203,6 @@ def explain(results: list[dict], quotes: dict[str, dict | None], provider=None,
             continue
         out[m] = {"text": text.strip(), "source": SOURCE_LLM, "source_ar": SOURCE_AR[SOURCE_LLM]}
         used += 1
-    audit.insert(0, f"الشرح: {getattr(provider, 'name', 'llm')} لـ{used} من {len(results)} بند، والباقي من القوالب.")
+    audit.insert(0, f"الشرح: {getattr(provider, 'name', 'llm')} لـ{used} من {len(results)} بند، والباقي من القوالب."
+                    + (" (من الذاكرة المؤقتة، بلا استدعاء جديد للنموذج)" if cached is not None else ""))
     return out, audit

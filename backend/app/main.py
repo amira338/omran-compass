@@ -8,6 +8,7 @@ from app.api.routes import router
 from app.core import privacy
 from app.core.config import settings
 from app.llm import get_provider
+from app.llm.usage import explanation_cache, meter
 
 privacy.install(settings.log_queries)  # no search text in the server log
 
@@ -30,3 +31,10 @@ def health():
     except ValueError:
         name, available = settings.llm_provider, False
     return {"status": "ok", "llm_provider": name, "llm_available": bool(available)}
+
+
+@app.get("/api/usage")
+def usage(last: int = 50):
+    """LLM usage since the server started (AI FinOps): calls, tokens, latency, cache hits.
+    In memory only; counts and timings, never prompts or answers."""
+    return {**meter.summary(last=max(0, min(last, 500))), "explanation_cache_entries": len(explanation_cache)}
