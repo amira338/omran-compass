@@ -7,6 +7,8 @@ conflict_cases.jsonl: the known conflicts between the Wadi Hanifa code and the m
 
 Retrieval (needs the index: python -m scripts.build_index, from backend/):
     hit@5         the right guide AND page among the top 5 chunks, searching every indexed guide
+    hit@5 current the same, searching the default set of /api/search: superseded versions left out,
+                  except those the rule engine still uses (app/retrieval/versions.py)
     hit@5 guide   the same, with the search limited to the expected guide
     MRR@5         mean reciprocal rank of the first right chunk (0 when absent)
 
@@ -39,19 +41,25 @@ def first_hit(hits: list[dict], exp: dict) -> int | None:
 def retrieval(golden: list[dict], k: int) -> dict:
     from app.retrieval.hybrid import search
     from app.retrieval.store import get_index
+    from app.retrieval.versions import searchable_guides
 
     idx = get_index()
-    rows, hit, hit_g, rr = [], 0, 0, 0.0
+    current = searchable_guides()
+    rows, hit, hit_c, hit_g, rr, rr_c = [], 0, 0, 0, 0.0, 0.0
     for q in golden:
         exp = q["expected"]
         r_all = first_hit(search(q["question"], k=k, index=idx), exp)
+        r_cur = first_hit(search(q["question"], current, k=k, index=idx), exp)
         r_g = first_hit(search(q["question"], [exp["guide_id"]], k=k, index=idx), exp)
         hit += r_all is not None
+        hit_c += r_cur is not None
         hit_g += r_g is not None
         rr += 1 / r_all if r_all else 0
-        rows.append((q["id"], exp["guide_id"], exp["page"], r_all, r_g))
+        rr_c += 1 / r_cur if r_cur else 0
+        rows.append((q["id"], exp["guide_id"], exp["page"], r_all, r_cur, r_g))
     n = len(golden)
-    return {"n": n, "k": k, "hit_at_k": hit / n, "hit_at_k_guide_filter": hit_g / n, "mrr": rr / n,
+    return {"n": n, "k": k, "hit_at_k": hit / n, "hit_at_k_current": hit_c / n, "hit_at_k_guide_filter": hit_g / n,
+            "mrr": rr / n, "mrr_current": rr_c / n, "current_guides": len(current),
             "rows": rows, "indexed_chunks": idx.count(), "indexed_guides": idx.guides()}
 
 
@@ -63,7 +71,8 @@ if __name__ == "__main__":
     print(f"golden questions: {len(golden)} | conflict cases: {len(conflicts)}")
     r = retrieval(golden, args.k)
     print(f"index: {r['indexed_chunks']} chunks in {len(r['indexed_guides'])} guides")
-    for qid, gid, page, ra, rg in r["rows"]:
-        print(f"  {qid} {gid} p{page}: rank {ra or '-'} (all guides) | {rg or '-'} (this guide)")
-    print(f"hit@{r['k']}: {r['hit_at_k']:.0%} | hit@{r['k']} with guide filter: {r['hit_at_k_guide_filter']:.0%} | "
-          f"MRR@{r['k']}: {r['mrr']:.2f}")
+    for qid, gid, page, ra, rc, rg in r["rows"]:
+        print(f"  {qid} {gid} p{page}: rank {ra or '-'} (all versions) | {rc or '-'} (current) | {rg or '-'} (this guide)")
+    print(f"hit@{r['k']}: all versions {r['hit_at_k']:.0%} | current versions ({r['current_guides']} guides, "
+          f"the /api/search default) {r['hit_at_k_current']:.0%} | guide filter {r['hit_at_k_guide_filter']:.0%}")
+    print(f"MRR@{r['k']}: all versions {r['mrr']:.2f} | current versions {r['mrr_current']:.2f}")

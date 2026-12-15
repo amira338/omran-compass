@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { getQuote, type Quote } from '../../api/sources'
+import { VersionBadge } from './GuideSearch'
 
 interface Props {
   guide: string
@@ -37,7 +38,7 @@ export function QuoteBody({ q, askedPage }: { q: Quote; askedPage: number }) {
     q.clause, `ص${q.printed_page ?? q.page}`].filter(Boolean).join(' · ')
   return (
     <div className="quote-body">
-      <div className="quote-where">{where}</div>
+      <div className="quote-where">{where} <VersionBadge p={q} /></div>
       {q.method === 'search' && (
         <div className="alert warn-box">لا يوجد نص مفهرس في الصفحة {askedPage} نفسها (قد تكون صورة)، وهذا أقرب مقطع من الدليل نفسه في الصفحة {q.page}.</div>
       )}

@@ -316,6 +316,8 @@ a.src-chip:hover { border-color: var(--primary); color: var(--primary); }
 .chip-meta { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .chip-val { color: var(--ink-3); }
 .chip-flag { color: var(--warn); background: var(--warn-soft); border-radius: 4px; padding: 0 .3rem; font-weight: 600; }
+.chip-flag.bad { color: var(--bad); background: var(--bad-soft); }
+.check-inline { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; }
 .why summary { cursor: pointer; color: var(--primary); font-size: .82rem; font-weight: 600; }
 .why p, .why ul { margin: .35rem 0 0; font-size: .82rem; color: var(--ink-2); line-height: 1.8; }
 .why ul { padding-inline-start: 1.1rem; }

@@ -130,6 +130,8 @@ def main(argv=None) -> int:
         print(f"+ {g.guide_id}: {len(pages)} pages, {len(chunks)} chunks, {len(empty)} without text, "
               f"{len(garbled)} garbled, {secs}s, peak RAM {peak_ram_mb()} MB")
 
+    from app.retrieval.versions import version_info
+    print(f"version fields updated on {index.set_version_fields(version_info())} chunks")
     total = round(time.time() - t0, 1)
     print(f"done in {total}s | chunks in index: {index.count()} | peak RAM {peak_ram_mb()} MB")
     manifest["_last_run"] = {"seconds": total, "peak_ram_mb": peak_ram_mb(), "chunks_total": index.count(),

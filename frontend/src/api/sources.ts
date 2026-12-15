@@ -12,6 +12,12 @@ export interface GuidePassage {
   text_quality: 'ok' | 'garbled'
   url: string | null
   pdf_url: string | null
+  /** registry status of this guide version: verified / collected / unavailable */
+  status?: string | null
+  /** a newer version of the guide is registered */
+  superseded?: boolean
+  /** the rule engine uses this version (verified, newer version not verified yet) */
+  in_use?: boolean
 }
 export interface Quote extends GuidePassage { text: string; method: 'page' | 'search' }
 export interface SearchHit extends GuidePassage { snippet: string; score: number }
@@ -32,5 +38,6 @@ async function get<T>(path: string, params: Record<string, string | number | und
 export const getQuote = (guide: string, page: number, q: string) =>
   get<Quote>('/api/sources/quote', { guide, page, q })
 
-export const searchGuides = (q: string, guide?: string, k = 8) =>
-  get<{ query: string; results: SearchHit[]; indexed_chunks: number }>('/api/search', { q, guide, k })
+/** versions 'current' (default): superseded versions left out, except those the rule engine still uses */
+export const searchGuides = (q: string, guide?: string, k = 8, versions: 'current' | 'all' = 'current') =>
+  get<{ query: string; results: SearchHit[]; indexed_chunks: number }>('/api/search', { q, guide, k, versions })

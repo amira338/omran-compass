@@ -38,6 +38,22 @@ class GuideIndex:
                         metadatas=[c.metadata() for c in chunks], embeddings=[list(map(float, e)) for e in embeddings])
         self._all = None
 
+    def set_version_fields(self, info: dict[str, dict]) -> int:
+        """Write status / superseded / in_use (app/retrieval/versions.py) into every chunk's metadata.
+        Metadata only: the embeddings are not recomputed. Returns the number of chunks changed."""
+        ids, _, metas = self.all()
+        fields = ("status", "superseded", "in_use")
+        upd_ids, upd_metas = [], []
+        for i, m in zip(ids, metas):
+            v = info.get(m["guide_id"])
+            if v and any(m.get(f) != v[f] for f in fields):
+                upd_ids.append(i)
+                upd_metas.append({**m, **{f: v[f] for f in fields}})
+        for n in range(0, len(upd_ids), 500):
+            self.col.update(ids=upd_ids[n:n + 500], metadatas=upd_metas[n:n + 500])
+        self._all = None
+        return len(upd_ids)
+
     def delete_guide(self, guide_id: str) -> None:
         self.col.delete(where={"guide_id": guide_id})
         self._all = None
