@@ -86,14 +86,13 @@ export default function GuidesPage() {
   }
 
   return (
+    <div className="o-page">
+    <header className="o-top">
+      <h1 className="o-crumb">مكتبة الأدلة</h1>
+      <span className="o-muted">مرتبة حسب الجهة المصدرة، مع رابط كل دليل في مصدره الرسمي</span>
+      <button type="button" className="o-btn ghost o-push" onClick={() => setShowForm(!showForm)}>{showForm ? 'إغلاق النموذج' : '+ إضافة دليل'}</button>
+    </header>
     <main className="page">
-      <div className="page-head guides-head">
-        <div>
-          <h2>الأدلة والنسخ</h2>
-          <p>الأدلة والاشتراطات العمرانية في الرياض مرتبة حسب الجهة المصدرة، مع رابط كل دليل في مصدره الرسمي.</p>
-        </div>
-        <button type="button" className="btn" onClick={() => setShowForm(!showForm)}>{showForm ? 'إغلاق النموذج' : '+ إضافة دليل'}</button>
-      </div>
 
       <GuideSearch />
 
@@ -178,5 +177,6 @@ export default function GuidesPage() {
         </section>
       ))}
     </main>
+    </div>
   )
 }

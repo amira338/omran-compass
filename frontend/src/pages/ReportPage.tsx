@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { CheckResult, CheckStatus } from '../api/check'
 import type { DataQuality } from '../api/parcel'
 import { STATUS } from '../features/results/status'
+import { opWords, shortArticle, withUnit } from '../features/agent/model'
 import { getReport, type ReportData } from '../features/report/reportStore'
 
 const ORDER: CheckStatus[] = ['conflict', 'uncertain', 'compliant']
@@ -29,13 +30,16 @@ export default function ReportPage() {
   const data = getReport()
   if (!data) {
     return (
-      <main className="page">
-        <div className="card stack">
-          <div className="card-title">لا يوجد تقرير بعد</div>
-          <p className="muted">التقرير يُبنى من آخر فحص في هذه الصفحة ولا يُحفظ. افحص مشروعك أولاً ثم اضغط «التقرير القابل للطباعة».</p>
-          <Link className="btn" to="/envelope">اذهب إلى الفحص</Link>
+      <div className="o-page">
+        <header className="o-top"><h1 className="o-crumb">التقرير</h1></header>
+        <div className="o-page-body o-narrow">
+          <div className="o-card o-pad o-empty-report">
+            <h2 className="o-h2">لا يوجد تقرير بعد</h2>
+            <p className="o-muted">التقرير يُبنى من آخر تحليل في هذه الصفحة ولا يُحفظ. حلّل أرضك مع بيانات مشروعك، ثم افتح التقرير.</p>
+            <Link className="o-btn" to="/analyze">حلّل أرضك ←</Link>
+          </div>
         </div>
-      </main>
+      </div>
     )
   }
   return <ReportView data={data} />
@@ -52,17 +56,23 @@ export function ReportView({ data, onBack }: { data: ReportData; onBack?: () => 
   }, [])
 
   const { check, project: p, info } = data
+  const conflicts = data.conflicts ?? []
+  const referred = new Set(conflicts.map((c) => c.finding.metric))
   const results = [...check.results].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
   const usedLlm = results.some((r) => r.explanation?.source === 'llm')
 
   return (
+    <div className="o-page">
+      <header className="o-top no-print">
+        <h1 className="o-crumb">التقرير</h1>
+        <span className="o-muted">{data.parcelLabel}</span>
+        <span className="o-push" />
+        {onBack ? <button type="button" className="o-btn ghost" onClick={onBack}>رجوع إلى التحليل</button>
+          : <Link className="o-btn ghost" to="/analyze">رجوع إلى التحليل</Link>}
+        <button type="button" className="o-btn" onClick={() => window.print()}>تصدير PDF</button>
+      </header>
     <div className="page report">
-      <div className="report-actions no-print">
-        {onBack ? <button type="button" className="btn ghost" onClick={onBack}>رجوع إلى الفحص</button>
-          : <Link className="btn ghost" to="/envelope">رجوع</Link>}
-        <button type="button" className="btn" onClick={() => window.print()}>تصدير PDF</button>
-        <span className="muted">اختر «حفظ بصيغة PDF» في نافذة الطباعة.</span>
-      </div>
+      <p className="o-muted no-print o-mb">اختر «حفظ بصيغة PDF» في نافذة الطباعة.</p>
 
       <article className="report-sheet">
         <header className="report-head">
@@ -120,17 +130,37 @@ export function ReportView({ data, onBack }: { data: ReportData; onBack?: () => 
         <section className="report-section">
           <h2>الملخص</h2>
           <div className="report-tiles">
-            {(['compliant', 'conflict', 'uncertain'] as const).map((k) => (
-              <div key={k} className={`tile ${STATUS[k].cls}`}><b>{check.summary[k]}</b>
-                <span>{STATUS[k].icon} {STATUS[k].label}</span></div>
-            ))}
+            {(['compliant', 'conflict', 'uncertain'] as const).map((k) => {
+              const n = check.results.filter((r) => r.status === k && !(k === 'uncertain' && referred.has(r.metric))).length
+              return <div key={k} className={`tile ${STATUS[k].cls}`}><b>{n}</b><span>{STATUS[k].icon} {STATUS[k].label}</span></div>
+            })}
+            <div className="tile ref"><b>{check.results.filter((r) => r.status === 'uncertain' && referred.has(r.metric)).length}</b><span>≠ تعارض محال</span></div>
           </div>
           <p className="muted">الأدلة السارية: {check.guides.map((g) => `${g.name} (${g.version})`).join('، ')}</p>
         </section>
 
+        {conflicts.length > 0 && (
+          <section className="report-section">
+            <h2>تعارضات بين الأدلة أُحيلت للجهة المختصة</h2>
+            {conflicts.map((c) => (
+              <div key={c.finding.metric} className="report-row ref">
+                <div className="report-row-head"><b>{c.finding.label}</b><span className="status ref"><span aria-hidden="true">≠</span> تعارض محال</span></div>
+                <ul className="report-sources report-conf">
+                  {[c.a, c.b].map((r, i) => (
+                    <li key={i}><b>{r.citation.short_name ?? r.citation.guide_name}</b>: {opWords(r.operator)} {withUnit(r.value, c.unit)}
+                      {' · '}{shortArticle(r.citation.article)} · ص{r.citation.printed_page ?? r.citation.page}</li>
+                  ))}
+                </ul>
+                <p className="report-explain">{c.finding.reason}</p>
+                <p className="report-explain"><b>الجهة المختصة:</b> {c.authority}. الوكيل لم يحسم هذا التعارض.</p>
+              </div>
+            ))}
+          </section>
+        )}
+
         <section className="report-section">
           <h2>نتائج الفحص</h2>
-          {results.map((r) => <ReportRow key={r.metric} r={r} />)}
+          {results.map((r) => <ReportRow key={r.metric} r={r} referred={referred.has(r.metric) && r.status === 'uncertain'} />)}
           {check.not_covered.length > 0 && (
             <p className="muted">لم تُفحص لعدم وجود اشتراط موثق: {check.not_covered.map((m) => m.label).join('، ')}.</p>
           )}
@@ -138,6 +168,11 @@ export function ReportView({ data, onBack }: { data: ReportData; onBack?: () => 
 
         <section className="report-section page-break">
           <h2>سجل التدقيق</h2>
+          {(data.auditTrail ?? []).length > 0 && <>
+            <h3>خطوات الوكيل: الأدلة السارية والتعارضات</h3>
+            <ol className="report-trail">{data.auditTrail!.map((a, i) => <li key={i}>{a}</li>)}</ol>
+            <h3>فحص المشروع بالقواعد الثابتة</h3>
+          </>}
           <ol className="report-trail">
             {(check.trail ?? []).map((t, i) => (
               <li key={i}><b>{NODE_AR[t.node] ?? t.node}</b> <span className="muted">{timeAr(t.at)}</span><div>{t.detail}</div></li>
@@ -164,11 +199,12 @@ export function ReportView({ data, onBack }: { data: ReportData; onBack?: () => 
         <footer className="report-foot">بوصلة العمران · تقرير استرشادي وليس قرارًا رسميًا</footer>
       </article>
     </div>
+    </div>
   )
 }
 
-function ReportRow({ r }: { r: CheckResult }) {
-  const s = STATUS[r.status]
+function ReportRow({ r, referred }: { r: CheckResult; referred?: boolean }) {
+  const s = referred ? { cls: 'ref', icon: '≠', label: 'تعارض محال' } : STATUS[r.status]
   const src = r.sources.find((x) => x.value === r.limit) ?? r.sources[0]
   // two records of one guide often cite the same clause and page: list each citation once
   const cites = r.sources.filter((x, i, all) =>
