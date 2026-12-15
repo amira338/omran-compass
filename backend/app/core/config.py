@@ -37,5 +37,8 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:1.5b"
 
+    # Privacy (app/core/privacy.py): query strings are redacted from the access log unless this is true.
+    log_queries: bool = False
+
 
 settings = Settings()

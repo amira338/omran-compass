@@ -5,8 +5,11 @@ from app.api.check_route import router as check_router
 from app.api.envelope_route import router as envelope_router
 from app.api.retrieval_route import router as retrieval_router
 from app.api.routes import router
+from app.core import privacy
 from app.core.config import settings
 from app.llm import get_provider
+
+privacy.install(settings.log_queries)  # no search text in the server log
 
 app = FastAPI(title="بوصلة العمران API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
