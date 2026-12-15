@@ -155,7 +155,7 @@ export function stepsOf(d: AgentData): Step[] {
       title: `وجدت ${plural(guides.length, 'دليلًا واحدًا ساريًا', 'دليلين ساريين', 'أدلة سارية')} على أرضك`,
       subs: [guides.map((g) => g.short_name ?? `${g.name} (${g.version})`).join(' · '),
         ...(excluded.length ? [`استبعدت ${plural(excluded.length, 'نسخة ملغاة', 'نسختين ملغاتين', 'نسخ ملغاة')}`] : []),
-        ...(report?.newer_versions ?? []).map((n) => `توجد نسخة أحدث (${n.newer_version}) لم تُستخرج اشتراطاتها بعد`)],
+        ...(report?.newer_versions ?? []).map((n) => `توجد نسخة أحدث، الإصدار ${n.newer_version}، لم تُستخرج اشتراطاتها بعد`)],
     },
     {
       key: 'extract', ready: !!report, state: 'done',
