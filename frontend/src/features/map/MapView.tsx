@@ -47,6 +47,13 @@ export interface MapHandle {
   getZoom: () => number
   /** the current view as a JPEG data URL (for the printable report); null if the canvas cannot be read */
   snapshot: () => string | null
+  /** zoom one step in (+1) or out (-1) around the current centre */
+  zoomBy: (delta: number) => void
+  /** tilt the view (0 = from above) */
+  setPitch: (pitch: number) => void
+  getPitch: () => number
+  /** the map's box changed size (e.g. shown again after being hidden) */
+  resize: () => void
 }
 
 export const START = { center: [46.64, 24.72] as LngLat, zoom: 11.5 }
@@ -210,6 +217,10 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
     snapshot: () => {
       try { return mapRef.current?.getCanvas().toDataURL('image/jpeg', 0.85) ?? null } catch { return null }
     },
+    zoomBy: (delta) => { const m = mapRef.current; if (m) m.easeTo({ zoom: m.getZoom() + delta, duration: 300 }) },
+    setPitch: (pitch) => mapRef.current?.easeTo({ pitch, duration: 600 }),
+    getPitch: () => mapRef.current?.getPitch() ?? 0,
+    resize: () => mapRef.current?.resize(),
   }), [])
 
   return (

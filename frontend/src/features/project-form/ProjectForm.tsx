@@ -51,11 +51,11 @@ export default function ProjectForm({ state, parcelArea, exampleNote }: ProjectF
   return (
     <section className="card stack" aria-labelledby="pf-title">
       <div className="card-title" id="pf-title">
-        ٣. بيانات مشروعك
+        أبعاد المبنى
         <span className="badge plain">{LAND_USE_LABEL[state.draft.land_use]}</span>
       </div>
       {disabled
-        ? <div className="alert info">ارسم القطعة وأنهِ الرسم (أو احسب غلاف قطعة تجريبية) أولاً، ثم أدخل بيانات مشروعك.</div>
+        ? <div className="alert info">حدّد قطعتك أولًا (ارسمها أو اختر مثالًا جاهزًا)، ثم أدخل بيانات مشروعك.</div>
         : exampleNote && <div className="muted">القيم الحالية مثال للتجربة، عدّلها لتطابق مشروعك.</div>}
 
       <div className="grid-2">

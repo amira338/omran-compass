@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { getQuote, type Quote } from '../../api/sources'
 import { VersionBadge } from './GuideSearch'
 
@@ -7,10 +7,12 @@ interface Props {
   page: number
   /** words of the requirement, to pick the right passage on the page */
   query: string
+  /** show the text right away (the reader already asked for it) */
+  defaultOpen?: boolean
 }
 
 /** «نص المادة»: the guide's own text for a cited page, fetched when opened (the check stays fast). */
-export default function SourceQuote({ guide, page, query }: Props) {
+export default function SourceQuote({ guide, page, query, defaultOpen }: Props) {
   const [quote, setQuote] = useState<Quote | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -23,6 +25,18 @@ export default function SourceQuote({ guide, page, query }: Props) {
       .finally(() => setLoading(false))
   }
 
+  useEffect(() => { if (defaultOpen) load() }, [defaultOpen]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (defaultOpen) {
+    return (
+      <div className="quote">
+        <div className="o-quote-title">نص المادة</div>
+        {loading && <p className="muted">جاري جلب النص...</p>}
+        {error && <p className="field-error">{error}</p>}
+        {quote && <QuoteBody q={quote} askedPage={page} />}
+      </div>
+    )
+  }
   return (
     <details className="why quote" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) load() }}>
       <summary>نص المادة</summary>

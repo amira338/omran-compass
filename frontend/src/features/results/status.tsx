@@ -3,8 +3,8 @@ import type { CheckStatus } from '../../api/check'
 /** Each state has its own icon and words, not colour alone. */
 export const STATUS: Record<CheckStatus, { label: string; icon: string; cls: string }> = {
   compliant: { label: 'متوافق', icon: '✓', cls: 'ok' },
-  conflict: { label: 'متعارض', icon: '✕', cls: 'bad' },
-  uncertain: { label: 'غير مؤكد', icon: '؟', cls: 'warn' },
+  conflict: { label: 'مخالف', icon: '✕', cls: 'bad' },
+  uncertain: { label: 'يحتاج تفسير', icon: '؟', cls: 'warn' },
 }
 
 export function StatusChip({ status, compact }: { status: CheckStatus | null; compact?: boolean }) {
