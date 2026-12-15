@@ -6,6 +6,7 @@ from shapely.geometry import Point, shape
 
 
 from app.core.config import settings
+from app.core.native import to_native
 
 
 def load_layer(name: str) -> gpd.GeoDataFrame:
@@ -58,7 +59,7 @@ def parcel_geometry(parcel_id: str | None, lon: float | None, lat: float | None,
 
 def parcel_attributes(parcel: gpd.GeoDataFrame) -> dict:
     row = parcel.iloc[0]
-    attrs = {k: row[k] for k in parcel.columns if k != "geometry"}
+    attrs = {k: to_native(row[k]) for k in parcel.columns if k != "geometry"}  # no np.int32 in audit text
     attrs["area_m2"] = float(parcel.geometry.iloc[0].area)
     return attrs
 
@@ -136,11 +137,11 @@ def parcel_info(geojson: dict) -> dict:
         })
     out_zones.sort(key=lambda z: -z["overlap_pct"])
     centroid = gpd.GeoSeries([geom.centroid], crs=settings.crs_metric).to_crs("EPSG:4326").iloc[0]
-    return {
+    return to_native({
         "area_m2": round(area, 1),
         "perimeter_m": round(geom.length, 1),
         "centroid": [round(centroid.x, 6), round(centroid.y, 6)],
         "district": district_for_parcel(parcel),
         "zones": out_zones,
         "on_boundary": any(z["overlap_pct"] < 100 - BOUNDARY_TOLERANCE_PCT for z in out_zones),
-    }
+    })
