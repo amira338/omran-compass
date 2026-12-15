@@ -55,6 +55,13 @@ const NO_POINTS: LngLat[] = []
 const SIDES: [Side, string][] = [['N', 'شمال'], ['E', 'شرق'], ['S', 'جنوب'], ['W', 'غرب']]
 const GEOPORTAL = 'https://mapservice.alriyadh.gov.sa/geoportal/geomap'
 
+// the ready-made demo (docs/demo.md): demo parcel P-002 inside Wadi Hanifa T5.2, values chosen so the check shows
+// all three states: a side setback of 1 m breaks the ministry guide (conflict), the ground-floor level 0.5 m breaks
+// a Wadi Hanifa limit whose zone boundary is approximate (uncertain), the rest complies. What-if: side 2.5 m fixes it.
+const DEMO_PARCEL = 'P-002'
+const DEMO_PROJECT: Partial<Draft> = { land_use: 'residential', building_height_m: '8', floors: '2', setback_front: '8',
+  setback_side: '1', setback_rear: '3', built_footprint_m2: '1500', total_floor_area_m2: '3000', units_count: '12',
+  parking_spaces: '24', street_width_m: '', avg_unit_area_m2: '150', ground_floor_level_m: '0.5', has_courtyard: 'no' }
 
 function centroidOf(ring: number[][]): LngLat {
   const pts = ring.slice(0, -1)
@@ -179,6 +186,21 @@ export default function EnvelopePage() {
     } catch (err) { setError(errorText(err)) } finally { setLoading(false) }
   }
 
+  // «جرّب مثالًا جاهزًا»: fill parcel and project, then (once the state has settled) envelope, then check
+  const [demo, setDemo] = useState<'idle' | 'envelope' | 'check'>('idle')
+  const loadDemo = () => {
+    setMode('sample'); setDrawing(false); setData(null); clearInfo(); setScenario(null)
+    setForm((f) => ({ ...f, parcel_id: DEMO_PARCEL }))
+    project.fill(DEMO_PROJECT)
+    setDemo('envelope')
+  }
+  useEffect(() => {
+    if (demo === 'envelope' && mode === 'sample' && form.parcel_id === DEMO_PARCEL) { setDemo('check'); run() }
+  }, [demo, mode, form.parcel_id]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (demo === 'check' && checkRequest) { setDemo('idle'); compliance.run(checkRequest) }
+  }, [demo, checkRequest]) // eslint-disable-line react-hooks/exhaustive-deps
+
   // the printable report: last check + inputs + a picture of the 3D view, kept in this tab's memory only
   const openReport = () => {
     if (!compliance.result || !project.value) return
@@ -216,6 +238,8 @@ export default function EnvelopePage() {
     <main className="page full">
       <div className="workspace">
         <aside className="panel">
+          <button type="button" className="btn demo-btn block" onClick={loadDemo} disabled={loading || demo !== 'idle'}>
+            {demo !== 'idle' ? 'جاري تحميل المثال...' : 'جرّب مثالًا جاهزًا'}</button>
           <div className="seg" role="tablist">
             <button type="button" className={mode === 'draw' ? 'on' : ''} onClick={() => { setMode('draw'); setData(null); clearInfo() }}>ارسم قطعتك</button>
             <button type="button" className={mode === 'sample' ? 'on' : ''} onClick={() => { setMode('sample'); setData(null); setDrawing(false); clearInfo() }}>قطع تجريبية</button>

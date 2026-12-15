@@ -423,3 +423,5 @@ a.src-chip:hover { border-color: var(--primary); color: var(--primary); }
   .page-break { break-before: page; }
   .report-section h2, .report-section h3 { break-after: avoid; }
 }
+
+.demo-btn { background: var(--accent); color: #fff; }
