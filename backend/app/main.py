@@ -30,7 +30,7 @@ def health():
         name, available = p.name, p.is_available(timeout=1) if p.name == "ollama" else p.is_available()
     except ValueError:
         name, available = settings.llm_provider, False
-    return {"status": "ok", "llm_provider": name, "llm_available": bool(available)}
+    return {"status": "ok", "llm_provider": name, "llm_available": bool(available), "offline": settings.offline}
 
 
 @app.get("/api/usage")

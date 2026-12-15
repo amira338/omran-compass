@@ -1,9 +1,10 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Map as MapLibreMap, Popup, type ExpressionSpecification, type GeoJSONSource,
   setWorkerUrl, type MapLayerMouseEvent, type MapMouseEvent, type StyleSpecification } from 'maplibre-gl'
 import type * as GeoJSON from 'geojson'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+import { healthOnce } from '../../api/health'
 
 // MapLibre 6 finds its worker next to its own file, which breaks once Vite bundles it:
 // hand it the worker file explicitly (Vite serves it in dev and copies it into dist on build)
@@ -70,6 +71,12 @@ const STYLES: Record<Basemap, string | StyleSpecification> = {
   },
 }
 
+// OFFLINE=true on the server: a plain local background, no tiles, glyphs or sprites from any host
+const OFFLINE_STYLE: StyleSpecification = {
+  version: 8, sources: {},
+  layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#dcd6ca' } }],
+}
+
 // Arabic names first; MapLibre 6 shapes Arabic itself, no RTL plugin needed
 const ARABIC_LABEL: ExpressionSpecification = ['coalesce', ['get', 'name:ar'], ['get', 'name'], ['get', 'name_en']]
 function arabicLabels(_prev: StyleSpecification | undefined, next: StyleSpecification): StyleSpecification {
@@ -91,7 +98,8 @@ function addOverlays(map: MapLibreMap) {
   map.addLayer({ id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': ZONE_COLOR, 'fill-opacity': 0.18 } })
   map.addLayer({ id: 'zones-line', type: 'line', source: 'zones',
     paint: { 'line-color': ZONE_COLOR, 'line-width': 3, 'line-dasharray': [3, 2] } })
-  map.addLayer({ id: 'zones-label', type: 'symbol', source: 'zones',
+  // labels need glyphs from a font server: left out of the offline style
+  if (map.getStyle().glyphs) map.addLayer({ id: 'zones-label', type: 'symbol', source: 'zones',
     layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13, 'symbol-placement': 'point' },
     paint: { 'text-color': '#ffffff', 'text-halo-color': '#6b4a17', 'text-halo-width': 1.6 } })
   const height: ExpressionSpecification = ['coalesce', ['get', 'height_m'], 0.3]
@@ -119,6 +127,9 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
   const mapRef = useRef<MapLibreMap | null>(null)
   const latest = useRef(props)
   latest.current = props
+  const offline = useRef(false)
+  const [offlineShown, setOfflineShown] = useState(false)
+  const styleFor = (b: Basemap) => (offline.current ? OFFLINE_STYLE : STYLES[b])
 
   const sync = () => {
     const map = mapRef.current
@@ -133,12 +144,25 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
     set('scenario', fc(p.scenario ? [p.scenario] : []))
     for (const id of ENVELOPE_LAYERS)
       map.setPaintProperty(id, 'fill-extrusion-opacity', p.scenario ? 0.18 : ENVELOPE_OPACITY[id])
-    for (const id of ZONE_LAYERS) map.setLayoutProperty(id, 'visibility', p.showZones ? 'visible' : 'none')
+    for (const id of ZONE_LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', p.showZones ? 'visible' : 'none')
   }
 
   useEffect(() => {
+    let cancelled = false
+    let cleanup = () => {}
+    // ask the server first, so that in offline mode not a single tile request is made
+    healthOnce().then((h) => {
+      if (cancelled) return
+      offline.current = Boolean(h?.offline)
+      setOfflineShown(offline.current)
+      cleanup = createMap()
+    })
+    return () => { cancelled = true; cleanup() }
+  }, [])
+
+  const createMap = () => {
     const map = new MapLibreMap({
-      container: box.current!, style: STYLES[latest.current.basemap], transformStyle: arabicLabels,
+      container: box.current!, style: styleFor(latest.current.basemap), transformStyle: arabicLabels,
       center: START.center, zoom: START.zoom, maxPitch: 70, attributionControl: false,
       canvasContextAttributes: { preserveDrawingBuffer: true }, // lets the report take a picture of the view
     })
@@ -158,12 +182,13 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
       map.on('mouseleave', id, () => popup.remove())
     }
     return () => { popup.remove(); map.remove(); mapRef.current = null }
-  }, [])
+  }
 
   const shownBase = useRef(props.basemap)
   useEffect(() => {
     if (!mapRef.current || shownBase.current === props.basemap) return
     shownBase.current = props.basemap
+    if (offline.current) return // one local background in offline mode
     // full reload (no diff) so 'style.load' fires and the overlays come back on the new basemap
     mapRef.current.setStyle(STYLES[props.basemap], { diff: false, transformStyle: arabicLabels })
   }, [props.basemap])
@@ -187,7 +212,12 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
     },
   }), [])
 
-  return <div ref={box} className="map-canvas" />
+  return (
+    <>
+      <div ref={box} className="map-canvas" />
+      {offlineShown && <div className="offline-note" role="status">وضع بدون إنترنت: بدون خريطة أساس</div>}
+    </>
+  )
 })
 
 export default MapView

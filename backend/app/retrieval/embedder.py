@@ -59,8 +59,10 @@ class OnnxEmbedder:
         from huggingface_hub import hf_hub_download
 
         self.name = model_id
-        model_path = hf_hub_download(model_id, onnx_file)  # cached after the first run
-        tok_path = hf_hub_download(model_id, tokenizer_file)
+        from app.core.config import settings
+        local = settings.offline  # air-gapped: the local cache only, never a request to Hugging Face
+        model_path = hf_hub_download(model_id, onnx_file, local_files_only=local)  # cached after the first run
+        tok_path = hf_hub_download(model_id, tokenizer_file, local_files_only=local)
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 2  # leave the laptop usable while indexing
         opts.enable_cpu_mem_arena = False  # return activation memory after each batch (low-RAM laptops)

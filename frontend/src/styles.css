@@ -428,3 +428,8 @@ a.src-chip:hover { border-color: var(--primary); color: var(--primary); }
 }
 
 .demo-btn { background: var(--accent); color: #fff; }
+
+/* OFFLINE=true: the map has no basemap, only the parcel, zones and envelopes */
+.offline-note { position: absolute; top: .6rem; inset-inline-start: 50%; transform: translateX(50%); z-index: 3;
+  background: var(--warn-soft); color: var(--warn); border-radius: 6px; padding: .25rem .7rem; font-weight: 600;
+  font-size: .85rem; pointer-events: none; }

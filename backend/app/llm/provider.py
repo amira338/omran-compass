@@ -198,6 +198,26 @@ class GeminiProvider:
             return None
 
 
+class OfflineBlocked:
+    """A cloud provider while OFFLINE=true: never available, never called. Explanations use the templates."""
+
+    def __init__(self, name: str, reason: str):
+        self.name, self.reason, self.model = name, reason, None
+        self.last_usage = None
+
+    def is_available(self, timeout: float | None = None) -> bool:
+        return False
+
+    def generate(self, *a, **k):
+        raise LLMUnavailable(self.reason)
+
+    def generate_structured(self, *a, **k):
+        raise LLMUnavailable(self.reason)
+
+
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]"}
+
+
 PROVIDERS = {"claude": ClaudeProvider, "anthropic": ClaudeProvider, "gemini": GeminiProvider,
              "google": GeminiProvider, "ollama": OllamaProvider}
 
@@ -206,6 +226,12 @@ def get_provider(name: str | None = None) -> LLMProvider:
     key = (name or os.environ.get("LLM_PROVIDER") or settings.llm_provider or "claude").strip().lower()
     if key not in PROVIDERS:
         raise ValueError(f"Unknown LLM_PROVIDER '{key}'. Use one of: claude, gemini, ollama.")
+    if settings.offline:
+        if PROVIDERS[key] is not OllamaProvider:
+            return OfflineBlocked(key, f"OFFLINE=true: the cloud provider '{key}' is not used")
+        host = httpx.URL(settings.ollama_base_url).host
+        if host not in LOCAL_HOSTS:
+            return OfflineBlocked(key, f"OFFLINE=true: Ollama must run on this machine, not {host}")
     return PROVIDERS[key]()
 
 
