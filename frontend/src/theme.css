@@ -331,3 +331,8 @@ body { font-size: 14px; }
   .o-side, .o-top.no-print, .o-keep { display: none !important; }
   .o-app, .o-main { display: block; min-height: 0; }
 }
+
+/* placeholders are examples, never values: lighter and italic so they are not read as entered numbers */
+.field input::placeholder, .o-search input::placeholder { color: var(--ink-3); opacity: .55; font-style: italic; font-weight: 400; }
+.field input:not(:placeholder-shown) { font-weight: 600; color: var(--ink); }
+.unit-input input:placeholder-shown { direction: rtl; }
