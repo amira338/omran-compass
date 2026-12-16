@@ -10,7 +10,7 @@
 
 > **التقرير استرشادي وليس قرارًا رسميًا.** الأداة لا تحسم التعارض بين الأدلة بل تحيله للجهة المختصة، ولا تحفظ أي بيانات للمستخدم.
 
-![الفحص على قطعة تجريبية](docs/screenshots/v2-demo-2-results.jpg)
+![الفحص على قطعة تجريبية](docs/images/results.png)
 
 ## الميزات الرئيسية
 
@@ -25,20 +25,20 @@
 | الشرح | شرح قصير لكل نتيجة، من قالب ثابت أو من نموذج لغوي بعد فحص يمنعه من تغيير الحكم |
 | ماذا لو؟ | تغيير القيم بمنزلقات ورؤية أثرها على النتائج والمبنى فورًا |
 | التقرير القابل للطباعة | تقرير A4 بالعربية مع المصادر وسجل التدقيق ولقطة الخريطة، يُصدَّر PDF |
-| مثال جاهز | زر «جرّب مثالًا جاهزًا» يعرض الحالات الثلاث في ثوانٍ ([docs/demo.md](docs/demo.md)) |
+| مثال جاهز | زر «جرّب مثالًا جاهزًا» يعرض الحالات الثلاث في ثوانٍ ([docs/README.md](docs/README.md)) |
 
 <table>
 <tr>
-<td><img src="docs/screenshots/v2-maplibre-envelope-3d.jpg" alt="الغلاف ثلاثي الأبعاد" /></td>
-<td><img src="docs/screenshots/v2-parcel-info-card.jpg" alt="معلومات القطعة" /></td>
+<td><img src="docs/images/envelope-3d.png" alt="الغلاف ثلاثي الأبعاد" /></td>
+<td><img src="docs/images/agent-running.png" alt="الوكيل أثناء التحليل" /></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/v2-demo-3-whatif.jpg" alt="ماذا لو" /></td>
-<td><img src="docs/screenshots/v2-rag-clause-text.jpg" alt="نص المادة" /></td>
+<td><img src="docs/images/whatif.png" alt="ماذا لو" /></td>
+<td><img src="docs/images/report.png" alt="التقرير" /></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/v2-report-print-p1.jpg" alt="التقرير المطبوع" /></td>
-<td><img src="docs/screenshots/v2-rag-search.jpg" alt="البحث في نصوص الأدلة" /></td>
+<td><img src="docs/images/landing.png" alt="الصفحة الرئيسية" /></td>
+<td><img src="docs/images/results-dark.png" alt="النتائج في الوضع الداكن" /></td>
 </tr>
 </table>
 
@@ -72,7 +72,7 @@ flowchart LR
 5. **الشرح**.
 6. **تجميع التقرير**: يرفض أي نتيجة تغيّر حكمها بعد الخطوة 3.
 
-تفاصيل أكثر في [docs/architecture.md](docs/architecture.md).
+تفاصيل أكثر في [docs/README.md](docs/README.md).
 
 ## مبادئ الحوكمة
 
@@ -86,7 +86,7 @@ flowchart LR
   - القطعة والمشروع والتقرير تبقى في ذاكرة المتصفح فقط.
   - لا يُرسل للنموذج اللغوي موقع القطعة ولا شكلها ولا الحي. يُرسل فقط أسماء البنود والأرقام والحكم ونص المادة العام.
 
-التفاصيل في [docs/governance.md](docs/governance.md).
+التفاصيل في [docs/README.md](docs/README.md).
 
 ## البيانات: الحقيقي والتقريبي والتوضيحي
 
@@ -193,16 +193,15 @@ cd backend; .venv\Scripts\python ..\eval\run_eval.py   # دقة الاسترجا
 - PostGIS بدل الملفات.
 - إعادة الترتيب (reranker) على جهاز أقوى.
 
-التفاصيل في [docs/limitations.md](docs/limitations.md).
+التفاصيل في [docs/README.md](docs/README.md).
 
 ## هيكل المستودع
 
 ```
-backend/    FastAPI: agent (LangGraph) · gis · ingest · retrieval · rules · report · llm
+backend/    FastAPI (ومعه eval/ للتقييم): agent (LangGraph) · gis · ingest · rag · rules · report · llm
 frontend/   React + TypeScript (Vite) + MapLibre
 data/       سجل الأدلة، جداول الاشتراطات، طبقات GIS، الفهرس (لا يُرفع)
-eval/       الأسئلة الذهبية وحالات التعارض وسكربتات التقييم
-docs/       المعمارية والحوكمة والقيود وسيناريو العرض والصور
+docs/       ملف شرح واحد (README.md) وصور النسخة الحالية
 ```
 
 ## أدوات إضافية للمطورين
@@ -212,7 +211,7 @@ cd backend
 python -m scripts.register_collected            # يسجل الأدلة المجموعة بحالة «مجموع، بانتظار الاستخراج»
 python -m app.ingest.extract --method rules     # مستخرج أساسي بالقواعد، بلا نموذج لغوي
 python -m app.ingest.extract --method llm       # النموذج يقرأ صورة كل صفحة ونصها
-python ../eval/eval_extraction.py rules         # الاستدعاء والدقة مقابل الجداول المتحقق منها
+python eval/eval_extraction.py rules         # الاستدعاء والدقة مقابل الجداول المتحقق منها
 ```
 
 الدليل المجموع لا يدخل في الفحص حتى تُستخرج اشتراطاته ويُتحقق منها يدويًا. وإذا وُجد إصدار أحدث من الإصدار المستعمل، يذكر التقرير ذلك صراحة.
