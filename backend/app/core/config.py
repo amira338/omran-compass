@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     requirements_dir: Path = ROOT / "data/guides/requirements"
     gis_dir: Path = ROOT / "data/gis"
     rules_file: Path = Path(__file__).resolve().parents[1] / "rules/rules.yaml"
-    # Retrieval (app/retrieval). Default: a small multilingual model as int8 ONNX on the CPU (~120 MB of RAM).
+    # Retrieval (app/rag). Default: a small multilingual model as int8 ONNX on the CPU (~120 MB of RAM).
     # On a stronger machine set EMBEDDING_MODEL=BAAI/bge-m3 with its ONNX file, empty prefixes and cls pooling.
     embedding_model: str = "intfloat/multilingual-e5-small"
     embedding_onnx_file: str = "onnx/model_qint8_avx512_vnni.onnx"

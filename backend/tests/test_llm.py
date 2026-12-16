@@ -584,7 +584,7 @@ def test_embedder_reads_the_local_cache_only(offline, monkeypatch):
         raise FileNotFoundError("stop here")
     import huggingface_hub
     monkeypatch.setattr(huggingface_hub, "hf_hub_download", fake_download)
-    from app.retrieval.embedder import OnnxEmbedder
+    from app.rag.embedder import OnnxEmbedder
     with pytest.raises(FileNotFoundError):
         OnnxEmbedder("m", "onnx/model.onnx", "tok.model")
     assert calls and calls[0].get("local_files_only") is True

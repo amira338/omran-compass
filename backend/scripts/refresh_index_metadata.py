@@ -6,8 +6,8 @@ Run from backend/:  python -m scripts.refresh_index_metadata
 import sys
 
 from app.core.config import settings
-from app.retrieval.store import GuideIndex
-from app.retrieval.versions import version_info
+from app.rag.store import GuideIndex
+from app.rag.versions import version_info
 
 
 def main() -> int:

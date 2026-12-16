@@ -94,8 +94,8 @@ def compliance_check(s: CheckState) -> CheckState:
 
 def source_quotes(s: CheckState) -> CheckState:
     """The clause text behind each result's binding source: page lookup in the index, no model loaded."""
-    from app.retrieval.hybrid import quote
-    from app.retrieval.store import IndexNotBuilt, get_index
+    from app.rag.hybrid import quote
+    from app.rag.store import IndexNotBuilt, get_index
     try:
         idx = get_index()
     except IndexNotBuilt:

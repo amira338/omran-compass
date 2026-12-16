@@ -8,8 +8,8 @@ from collections import defaultdict
 
 from rank_bm25 import BM25Okapi
 
-from app.retrieval.chunking import tokens
-from app.retrieval.store import GuideIndex, get_index
+from app.rag.chunking import tokens
+from app.rag.store import GuideIndex, get_index
 
 RRF_K = 60
 CANDIDATES = 40  # per ranker, before fusion
@@ -70,7 +70,7 @@ def search(query: str, guide_ids: list[str] | None = None, version: str | None =
     ids, docs, metas = idx.all()
     lexical = bm25_ranking(query, ids, docs, metas, guide_ids, version)
     if embedder is None:
-        from app.retrieval.embedder import get_embedder
+        from app.rag.embedder import get_embedder
         embedder = get_embedder()
     dense = idx.dense(embedder.embed_queries([query])[0], CANDIDATES, _where(guide_ids, version))
     pos = {i: n for n, i in enumerate(ids)}

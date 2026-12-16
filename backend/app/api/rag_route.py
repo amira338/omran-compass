@@ -1,12 +1,12 @@
-"""Guide text search and clause quotes (app/retrieval). Every text returned is the guide's own text."""
+"""Guide text search and clause quotes (app/rag). Every text returned is the guide's own text."""
 from functools import lru_cache
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query
 
 from app.ingest.versioning import load_registry
-from app.retrieval.store import IndexNotBuilt, get_index
-from app.retrieval.versions import searchable_guides, version_info
+from app.rag.store import IndexNotBuilt, get_index
+from app.rag.versions import searchable_guides, version_info
 
 router = APIRouter()
 SNIPPET = 420
@@ -49,7 +49,7 @@ def search_guides(q: str = Query(..., description="نص البحث"), guide: lis
     versions=all searches every indexed version. A guide named in `guide` is always searched."""
     if not q.strip():
         raise HTTPException(422, "اكتب نصاً للبحث")
-    from app.retrieval.hybrid import search
+    from app.rag.hybrid import search
     idx = _index()
     info = version_info()
     guides = guide or (searchable_guides(info) if versions == "current" else None)
@@ -61,7 +61,7 @@ def search_guides(q: str = Query(..., description="نص البحث"), guide: lis
 @router.get("/sources/quote")
 def source_quote(guide: str, page: int = Query(..., ge=1), q: str = ""):
     """The guide's own text for a cited page: chunks on that exact page first, search only as a fallback."""
-    from app.retrieval.hybrid import quote
+    from app.rag.hybrid import quote
     hit = quote(guide, page, q, index=_index())
     if not hit:
         raise HTTPException(404, "لا يوجد نص مفهرس لهذا الدليل")

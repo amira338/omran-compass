@@ -20,7 +20,7 @@ from pathlib import Path
 
 from app.core.config import settings
 from app.ingest.versioning import load_registry
-from app.retrieval.chunking import chunk_page, page_status
+from app.rag.chunking import chunk_page, page_status
 
 MANIFEST = settings.chroma_dir.parent / "build_manifest.json"
 
@@ -84,8 +84,8 @@ def main(argv=None) -> int:
     ap.add_argument("--rebuild", action="store_true")
     args = ap.parse_args(argv)
 
-    from app.retrieval.embedder import get_embedder
-    from app.retrieval.store import GuideIndex
+    from app.rag.embedder import get_embedder
+    from app.rag.store import GuideIndex
 
     t0 = time.time()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() and not args.rebuild else {}
@@ -130,7 +130,7 @@ def main(argv=None) -> int:
         print(f"+ {g.guide_id}: {len(pages)} pages, {len(chunks)} chunks, {len(empty)} without text, "
               f"{len(garbled)} garbled, {secs}s, peak RAM {peak_ram_mb()} MB")
 
-    from app.retrieval.versions import version_info
+    from app.rag.versions import version_info
     print(f"version fields updated on {index.set_version_fields(version_info())} chunks")
     total = round(time.time() - t0, 1)
     print(f"done in {total}s | chunks in index: {index.count()} | peak RAM {peak_ram_mb()} MB")

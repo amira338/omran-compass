@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.check_route import router as check_router
 from app.api.envelope_route import router as envelope_router
-from app.api.retrieval_route import router as retrieval_router
+from app.api.rag_route import router as rag_router
 from app.api.routes import router
 from app.core import privacy
 from app.core.config import settings
@@ -17,7 +17,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allo
 app.include_router(router, prefix="/api")
 app.include_router(envelope_router, prefix="/api")
 app.include_router(check_router, prefix="/api")
-app.include_router(retrieval_router, prefix="/api")
+app.include_router(rag_router, prefix="/api")
 
 
 @app.get("/health")

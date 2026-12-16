@@ -4,12 +4,12 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
-from app.retrieval import hybrid, store
-from app.retrieval.chunking import chunk_page, clause_of, page_status, printed_page, tokens
-from app.retrieval.store import GuideIndex, IndexNotBuilt
-from app.retrieval.chunking import chunk_page
-from app.retrieval.store import GuideIndex
-from app.retrieval.versions import searchable_guides, version_info
+from app.rag import hybrid, store
+from app.rag.chunking import chunk_page, clause_of, page_status, printed_page, tokens
+from app.rag.store import GuideIndex, IndexNotBuilt
+from app.rag.chunking import chunk_page
+from app.rag.store import GuideIndex
+from app.rag.versions import searchable_guides, version_info
 from app.core.schemas import GuideStatus, ProjectType
 from app.ingest.versioning import active_guides, load_registry
 from types import SimpleNamespace
@@ -144,8 +144,8 @@ def test_search_filters_by_guide_and_ranks_with_both_rankers(index):
 
 @pytest.fixture
 def api_index(index, monkeypatch):
-    import app.api.retrieval_route as route
-    import app.retrieval.embedder as embedder
+    import app.api.rag_route as route
+    import app.rag.embedder as embedder
     monkeypatch.setattr(route, "get_index", lambda: index)
     monkeypatch.setattr(embedder, "get_embedder", lambda: FakeEmbedder())
     return index
@@ -169,7 +169,7 @@ def test_quote_endpoint(api_index):
 
 
 def test_index_not_built_is_503(monkeypatch):
-    import app.api.retrieval_route as route
+    import app.api.rag_route as route
 
     def missing():
         raise IndexNotBuilt("فهرس نصوص الأدلة غير مبني بعد")
@@ -209,8 +209,8 @@ def two_versions(tmp_path, monkeypatch):
     chunks = (chunk_page(WADI_PAGE, guide_id="RCRC-T5.2-v2.0", version="2.0", page=9, url="https://r/v2.pdf")
               + chunk_page(WADI_PAGE, guide_id="RCRC-T5.2-v1.0", version="1.0", page=9, url="https://r/v1.pdf"))
     idx.add(chunks, emb.embed_passages([c.text for c in chunks]))
-    import app.api.retrieval_route as route
-    import app.retrieval.embedder as embedder
+    import app.api.rag_route as route
+    import app.rag.embedder as embedder
     monkeypatch.setattr(route, "get_index", lambda: idx)
     monkeypatch.setattr(embedder, "get_embedder", lambda: FakeEmbedder())
     return idx

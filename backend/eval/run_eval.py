@@ -8,7 +8,7 @@ conflict_cases.jsonl: the known conflicts between the Wadi Hanifa code and the m
 Retrieval (needs the index: python -m scripts.build_index, from backend/):
     hit@5         the right guide AND page among the top 5 chunks, searching every indexed guide
     hit@5 current the same, searching the default set of /api/search: superseded versions left out,
-                  except those the rule engine still uses (app/retrieval/versions.py)
+                  except those the rule engine still uses (app/rag/versions.py)
     hit@5 guide   the same, with the search limited to the expected guide
     MRR@5         mean reciprocal rank of the first right chunk (0 when absent)
 
@@ -39,9 +39,9 @@ def first_hit(hits: list[dict], exp: dict) -> int | None:
 
 
 def retrieval(golden: list[dict], k: int) -> dict:
-    from app.retrieval.hybrid import search
-    from app.retrieval.store import get_index
-    from app.retrieval.versions import searchable_guides
+    from app.rag.hybrid import search
+    from app.rag.store import get_index
+    from app.rag.versions import searchable_guides
 
     idx = get_index()
     current = searchable_guides()

@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.core.config import settings
-from app.retrieval.chunking import Chunk
+from app.rag.chunking import Chunk
 
 
 class IndexNotBuilt(RuntimeError):
@@ -39,7 +39,7 @@ class GuideIndex:
         self._all = None
 
     def set_version_fields(self, info: dict[str, dict]) -> int:
-        """Write status / superseded / in_use (app/retrieval/versions.py) into every chunk's metadata.
+        """Write status / superseded / in_use (app/rag/versions.py) into every chunk's metadata.
         Metadata only: the embeddings are not recomputed. Returns the number of chunks changed."""
         ids, _, metas = self.all()
         fields = ("status", "superseded", "in_use")
