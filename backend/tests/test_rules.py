@@ -213,9 +213,9 @@ def test_invalid_project_rejected():
     assert r.status_code == 422
 
 
-# --- the known conflict cases (eval/conflict_cases.jsonl) -------------------------------------
+# --- the known conflict cases (backend/eval/conflict_cases.jsonl) -------------------------------------
 
-CASES = [json.loads(line) for line in (ROOT / "eval/conflict_cases.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+CASES = [json.loads(line) for line in (ROOT / "backend/eval/conflict_cases.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 # a project value that meets the more permissive guide but not the stricter one
@@ -313,7 +313,7 @@ def test_pure_is_deterministic():
 # ----------------------------------------------------------------------
 
 CASES = [json.loads(l) for l in
-         (Path(__file__).resolve().parents[2] / "eval/conflict_cases.jsonl").read_text(encoding="utf-8").splitlines()
+         (Path(__file__).resolve().parents[1] / "eval/conflict_cases.jsonl").read_text(encoding="utf-8").splitlines()
          if l.strip()]
 graph = build_graph()
 

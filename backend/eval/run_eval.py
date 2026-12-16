@@ -12,7 +12,7 @@ Retrieval (needs the index: python -m scripts.build_index, from backend/):
     hit@5 guide   the same, with the search limited to the expected guide
     MRR@5         mean reciprocal rank of the first right chunk (0 when absent)
 
-Run from backend/:  python ../eval/run_eval.py [--k 5]
+Run from backend/:  python eval/run_eval.py [--k 5]
 """
 import argparse
 import json
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parent / "backend"))
+sys.path.insert(0, str(HERE.parent))  # backend/
 
 
 def load(name):

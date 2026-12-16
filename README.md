@@ -156,7 +156,7 @@ npm run dev                   # http://localhost:5173
 ```powershell
 cd backend; .venv\Scripts\python -m pytest          # 179 اختبارًا
 cd frontend; npm run typecheck; npm run build
-cd backend; .venv\Scripts\python ..\eval\run_eval.py   # دقة الاسترجاع hit@5
+cd backend; .venv\Scripts\python eval\run_eval.py   # دقة الاسترجاع hit@5
 ```
 
 **الاختبارات (179 اختبارًا) تغطي:**
@@ -171,7 +171,7 @@ cd backend; .venv\Scripts\python ..\eval\run_eval.py   # دقة الاسترجا
 
 **التقييم:**
 
-- 10 أسئلة ذهبية مبنية من الجداول المتحقق منها (`eval/golden_set.jsonl`).
+- 10 أسئلة ذهبية مبنية من الجداول المتحقق منها (`backend/eval/golden_set.jsonl`).
 - الصفحة الصحيحة تظهر ضمن أول 5 نتائج بنسبة **80%** عند البحث داخل الدليل المعني، وهي الطريقة التي يستعملها «نص المادة».
 - النسبة **20%** عند البحث في كل الأدلة معًا، لأن أدلة وادي حنيفة ونسخها شديدة التشابه.
 

@@ -4,7 +4,7 @@ A verified record is found when a candidate has the same metric, the same page a
 value (for formula records, any constant in the formula). Reports per guide:
   recall    = verified records found / verified records
   precision = candidates that match a verified record / candidates
-Usage: python eval/eval_extraction.py [rules|llm]
+Usage (from backend/): python eval/eval_extraction.py [rules|llm]
 """
 import json
 import re
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 REQ_DIR, EXT_DIR = ROOT / "data/guides/requirements", ROOT / "data/guides/extracted"
 
 

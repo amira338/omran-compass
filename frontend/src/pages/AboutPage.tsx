@@ -58,7 +58,7 @@ export default function AboutPage() {
           <details className="o-details">
             <summary>التقييم</summary>
             <p>يُقاس الوكيل بمجموعة أسئلة مرجعية (Golden dataset) ودقة الاستشهاد بالدليل والصفحة، وبحالات تعارض معروفة بين الأدلة.
-              ملفات التقييم وتشغيلها في مجلد <bdi dir="ltr">eval/</bdi> في المستودع.</p>
+              ملفات التقييم وتشغيلها في مجلد <bdi dir="ltr">backend/eval/</bdi> في المستودع.</p>
           </details>
           <details className="o-details">
             <summary>حالة الخادم واستهلاك النموذج</summary>
