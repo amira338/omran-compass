@@ -1,4 +1,4 @@
-import type { CheckStatus } from '../../api/check'
+import type { CheckStatus } from '../../api'
 
 /** Each state has its own icon and words, not colour alone. */
 export const STATUS: Record<CheckStatus, { label: string; icon: string; cls: string }> = {

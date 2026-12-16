@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { searchGuides, type GuidePassage, type SearchHit } from '../../api/sources'
+import { searchGuides, type GuidePassage, type SearchHit } from '../../api'
 
 /** Version badge: a superseded version shown in the results */
 export function VersionBadge({ p }: { p: GuidePassage }) {

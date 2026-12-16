@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import type { CheckResult, CheckStatus } from '../api/check'
-import type { DataQuality } from '../api/parcel'
+import type { CheckResult, CheckStatus, DataQuality } from '../api'
 import { STATUS } from '../features/results/status'
 import { opWords, shortArticle, withUnit } from '../features/agent/model'
 import { getReport, type ReportData } from '../features/report/reportStore'

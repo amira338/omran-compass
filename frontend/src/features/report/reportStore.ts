@@ -1,5 +1,4 @@
-import type { CheckResponse } from '../../api/check'
-import type { ParcelInfo } from '../../api/parcel'
+import type { CheckResponse, ParcelInfo } from '../../api'
 import type { ProjectInput } from '../project-form/useProjectInput'
 import type { Conflict } from '../agent/model'
 

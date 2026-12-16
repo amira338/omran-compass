@@ -1,6 +1,4 @@
-import type { AnalyzeReport, Finding, Requirement } from '../../api/analyze'
-import type { CheckResponse, CheckResult, CheckSource } from '../../api/check'
-import type { ParcelInfo } from '../../api/parcel'
+import type { AnalyzeReport, Finding, Requirement, CheckResponse, CheckResult, CheckSource, ParcelInfo } from '../../api'
 
 /* Everything shown by the agent panel and the results comes from the real API answers
    (/api/parcel/info, /api/analyze, /api/check). Nothing here invents a number. */

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { runWhatIf, type WhatIfRequest, type WhatIfResponse } from '../../api/whatif'
+import { runWhatIf, type WhatIfRequest, type WhatIfResponse } from '../../api'
 
 export const DEBOUNCE_MS = 300
 

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { addGuide, listGuides } from '../api/client'
+import { addGuide, listGuides } from '../api'
 import { Field, PROJECT_TYPES, typeLabel } from '../components/ui'
 import GuideSearch from '../features/sources/GuideSearch'
 

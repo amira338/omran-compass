@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type * as GeoJSON from 'geojson'
-import type { CheckResult, CheckStatus, SiteConditions } from '../../api/check'
-import type { Side, WhatIfRequest } from '../../api/whatif'
+import type { CheckResult, CheckStatus, SiteConditions, Side, WhatIfRequest } from '../../api'
 import type { ProjectInput } from '../project-form/useProjectInput'
 import { useWhatIf } from '../whatif/useWhatIf'
 import { Chip } from './ResultsTab'

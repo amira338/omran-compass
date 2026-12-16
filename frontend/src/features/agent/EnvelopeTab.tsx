@@ -1,4 +1,4 @@
-import type { GuideFeature } from '../../api/envelope'
+import type { GuideFeature } from '../../api'
 import { fmt } from './model'
 
 interface Props {

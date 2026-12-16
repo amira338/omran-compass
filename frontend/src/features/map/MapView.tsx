@@ -4,7 +4,7 @@ import { Map as MapLibreMap, Popup, type ExpressionSpecification, type GeoJSONSo
 import type * as GeoJSON from 'geojson'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-import { healthOnce } from '../../api/health'
+import { healthOnce } from '../../api'
 
 // MapLibre 6 finds its worker next to its own file, which breaks once Vite bundles it:
 // hand it the worker file explicitly (Vite serves it in dev and copies it into dist on build)

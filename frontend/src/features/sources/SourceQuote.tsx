@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getQuote, type Quote } from '../../api/sources'
+import { getQuote, type Quote } from '../../api'
 import { VersionBadge } from './GuideSearch'
 
 interface Props {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { healthOnce, type Health } from '../api/health'
+import { healthOnce, type Health } from '../api'
 
 interface Usage { calls: number; cached: number; cache_hit_rate: number | null; input_tokens: number; output_tokens: number;
   explanation_cache_entries?: number }

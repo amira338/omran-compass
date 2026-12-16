@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import type { AnalyzeReport, Requirement } from '../../api/analyze'
-import type { CheckResponse } from '../../api/check'
+import type { AnalyzeReport, Requirement, CheckResponse } from '../../api'
 import SourceQuote from '../sources/SourceQuote'
 import {
   UI_STATUS, clarificationText, countsOf, opWords, requiredText, shortArticle, withUnit,
