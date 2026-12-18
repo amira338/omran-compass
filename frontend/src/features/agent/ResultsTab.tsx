@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { AnalyzeReport, Requirement, CheckResponse } from '../../api'
 import SourceQuote from '../sources/SourceQuote'
 import {
-  UI_STATUS, clarificationText, countsOf, opWords, requiredText, shortArticle, withUnit,
+  UI_STATUS, countsOf, opWords, requiredText, shortArticle, withUnit,
   type Conflict, type Row, type UiStatus,
 } from './model'
 
@@ -23,11 +23,16 @@ interface Props {
   report: AnalyzeReport | null
   rows: Row[]
   conflicts: Conflict[]
-  parcelLabel: string
   onEditProject: () => void
+  /** «أهم الأرقام لقطعتك», built by the page (it holds the envelope) */
+  keyNumbers?: React.ReactNode
+  /** opens the prepared message for the competent authority */
+  onContact: (about: Contact) => void
 }
 
-export default function ResultsTab({ check, report, rows, conflicts, parcelLabel, onEditProject }: Props) {
+export type Contact = { conflict: Conflict } | { row: Row } | 'general'
+
+export default function ResultsTab({ check, report, rows, conflicts, onEditProject, keyNumbers, onContact }: Props) {
   const c = countsOf(rows)
   const approx = report?.parcel?.approximate_zones ?? []
   return (
@@ -43,7 +48,9 @@ export default function ResultsTab({ check, report, rows, conflicts, parcelLabel
           {' '}<button type="button" className="o-linkbtn" onClick={onEditProject}>أدخل بيانات مشروعك</button> لأقارنه بالاشتراطات.</div>
       )}
 
-      {conflicts.map((x) => <ConflictCard key={x.finding.metric} c={x} parcelLabel={parcelLabel} />)}
+      {keyNumbers}
+
+      {conflicts.map((x) => <ConflictCard key={x.finding.metric} c={x} onContact={() => onContact({ conflict: x })} />)}
 
       {approx.length > 0 && (
         <div className="o-note warn">حدود {approx.join('، ')} في هذا العرض تقريبية وليست طبقة رسمية؛ تأكد من انطباق الدليل الخاص على القطعة من الجهة المختصة.</div>
@@ -55,13 +62,18 @@ export default function ResultsTab({ check, report, rows, conflicts, parcelLabel
             <div role="columnheader">الاشتراط</div><div role="columnheader">مشروعك</div><div role="columnheader">المطلوب</div>
             <div role="columnheader">النتيجة</div><div role="columnheader">المصدر</div>
           </div>
-          {rows.map((x) => <RequirementRow key={x.r.metric} x={x} />)}
+          {rows.map((x) => <RequirementRow key={x.r.metric} x={x} onContact={x.status === 'warn' ? () => onContact({ row: x }) : undefined} />)}
         </div>
       )}
       {check && rows.length === 0 && <div className="o-muted">لا توجد اشتراطات موثقة تنطبق على هذا النوع من المشاريع في هذا الموقع بعد.</div>}
       {check && check.not_covered.length > 0 && (
         <p className="o-muted o-mt">لم تُفحص لعدم وجود اشتراط موثق في الأدلة السارية: {check.not_covered.map((m) => m.label).join('، ')}.</p>
       )}
+      <div className="o-help-card-row">
+        <div><b>المعلومات غير كافية؟</b>
+          <p className="o-muted o-small">نجهز لك رسالة للجهة المختصة من نتائج هذا التحليل، وكل حكم فيها بمصدره. لا نحفظ شيئًا ولا نرسل شيئًا نيابة عنك.</p></div>
+        <button type="button" className="o-btn ghost sm" onClick={() => onContact('general')}>تواصل مع مختص</button>
+      </div>
       {check && check.notes.length > 0 && (
         <details className="why o-mt"><summary>ملاحظات الفحص ({check.notes.length})</summary>
           <ul>{check.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></details>
@@ -70,7 +82,7 @@ export default function ResultsTab({ check, report, rows, conflicts, parcelLabel
   )
 }
 
-function RequirementRow({ x }: { x: Row }) {
+function RequirementRow({ x, onContact }: { x: Row; onContact?: () => void }) {
   const { r, binding } = x
   const [open, setOpen] = useState(false)
   return (
@@ -79,7 +91,8 @@ function RequirementRow({ x }: { x: Row }) {
         <div className="c1" role="cell"><b>{r.label}</b><div className="o-muted o-small">{x.why}</div></div>
         <div className="c2" role="cell">{r.project_value == null ? <span className="o-muted">غير مدخلة</span> : withUnit(r.project_value, r.unit)}</div>
         <div className="c3" role="cell">{requiredText(r.operator, r.limit, r.unit)}</div>
-        <div className="c4" role="cell"><Chip status={x.status} /></div>
+        <div className="c4" role="cell"><Chip status={x.status} />
+          {onContact && <button type="button" className="o-linkbtn o-small o-contact" onClick={onContact}>تواصل مع مختص</button>}</div>
         <div className="c5" role="cell">
           {x.cite && (
             <button type="button" className="o-cite as-btn" aria-expanded={open} onClick={() => setOpen(!open)}
@@ -110,12 +123,7 @@ function Side({ r, unit }: { r: Requirement; unit: string }) {
   )
 }
 
-function ConflictCard({ c, parcelLabel }: { c: Conflict; parcelLabel: string }) {
-  const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle')
-  const copy = () => {
-    navigator.clipboard?.writeText(clarificationText(c, parcelLabel))
-      .then(() => setCopied('ok'), () => setCopied('fail'))
-  }
+function ConflictCard({ c, onContact }: { c: Conflict; onContact: () => void }) {
   return (
     <article className="o-conf" aria-label={`تعارض: ${c.finding.label}`}>
       <div className="o-conf-hd">
@@ -133,8 +141,7 @@ function ConflictCard({ c, parcelLabel }: { c: Conflict; parcelLabel: string }) 
           {c.infeasible ? 'لا يمكن الالتزام بالاثنين معًا. ' : `${c.finding.reason} `}
           الجهة المختصة: <b className="o-ink">{c.authority}</b>
         </span>
-        <button type="button" className="o-btn ghost sm o-push" onClick={copy}>
-          {copied === 'ok' ? 'نُسخ ✓' : copied === 'fail' ? 'تعذر النسخ' : 'انسخ طلب الاستيضاح'}</button>
+        <button type="button" className="o-btn sm o-btn-ref o-push" onClick={onContact}>تواصل مع مختص</button>
       </div>
     </article>
   )

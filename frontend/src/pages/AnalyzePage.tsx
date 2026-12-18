@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import type * as GeoJSON from 'geojson'
 import MapView, { type Basemap, type EnvelopeProps, type LngLat, type MapHandle } from '../features/map/MapView'
 import ProjectForm from '../features/project-form/ProjectForm'
@@ -8,10 +8,15 @@ import { getParcelInfo, getZones, type ParcelInfo, checkProject, type CheckRespo
 import { setReport, type ReportData } from '../features/report/reportStore'
 import { EXAMPLES, exampleById } from '../features/examples'
 import AgentPanel, { type Phase } from '../features/agent/AgentPanel'
-import ResultsTab from '../features/agent/ResultsTab'
+import ResultsTab, { type Contact } from '../features/agent/ResultsTab'
+import KeyNumbers from '../features/agent/KeyNumbers'
+import SpecialistDrawer from '../features/specialist/SpecialistDrawer'
+import { fromConflict, fromRow, general, type ParcelFacts, type SpecialistDraft } from '../features/specialist/message'
+import { analyses, type SavedAnalysis } from '../features/local/store'
+import { dimensionsText, edgeText, edgesOf } from '../features/map/geom'
 import WhatIfTab from '../features/agent/WhatIfTab'
 import EnvelopeTab from '../features/agent/EnvelopeTab'
-import { conflictsOf, fmt, rowsOf, stepsOf, summaryOf, type AgentData } from '../features/agent/model'
+import { conflictsOf, countsOf, fmt, rowsOf, specialZones, stepsOf, summaryOf, type AgentData } from '../features/agent/model'
 
 type RGB = [number, number, number]
 type Tab = 'results' | 'whatif' | 'envelope'
@@ -84,6 +89,8 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
   const [audit, setAudit] = useState(false)
   const [scenario, setScenario] = useState<GeoJSON.Feature | null>(null)
   const [hidden, setHidden] = useState<Record<string, boolean>>({})
+  const [contact, setContact] = useState<SpecialistDraft | null>(null)
+  const [savedId, setSavedId] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [hits, setHits] = useState<District[] | null>(null)
 
@@ -101,6 +108,7 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
     runId.current++
     setPhase('idle'); setEnv(null); setInfo(null); setAnalyzeReport(null); setCheck(null); setCheckSkipped(false)
     setGeom(null); setError(null); setRevealed(0); setT1(null); setScenario(null); setHidden({}); setCheckedProject(null)
+    setSavedId(null)
   }
   const newParcel = () => {
     clearRun(); setMode('none'); setSampleId(null); setPoints([]); setDrawing(false); setDrawnArea(null); setTab('results')
@@ -114,7 +122,7 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
     const landUse = project.draft.land_use
     setPhase('running'); setError(null); setEnv(null); setInfo(null); setAnalyzeReport(null); setCheck(null)
     setCheckSkipped(!p); setCheckedProject(p); setRevealed(0); setT0(performance.now()); setNow(performance.now()); setT1(null)
-    setScenario(null); setHidden({}); setDrawer(false)
+    setScenario(null); setHidden({}); setDrawer(false); setSavedId(null)
     const street = p?.street_width_m ?? (mode === 'draw' ? toNumber(project.draft.street_width_m) : null)
     const common = { project_type: landUse, floors: p?.floors ?? null, has_courtyard: p?.has_courtyard ?? null }
     try {
@@ -164,6 +172,32 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
     if (pending && mode === 'sample' && sampleId && project.value) { setPending(false); run() }
   }, [pending, mode, sampleId, project.value]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // a parcel drawn on «استكشف الخريطة», or a saved analysis from «تحليلاتي» (router state, memory only)
+  const location = useLocation()
+  useEffect(() => {
+    const st = location.state as { points?: LngLat[]; saved?: SavedAnalysis } | null
+    if (!st || (!st.points && !st.saved)) return
+    navigate('/analyze', { replace: true, state: null })
+    loadedExample.current = null
+    clearRun(); setTab('results')
+    const s = st.saved
+    if (s?.project) project.fill(s.project)
+    if (s?.sampleId) { setMode('sample'); setSampleId(s.sampleId); setPoints([]); setDrawing(false); setPending(true); return }
+    const pts = st.points ?? s?.points ?? null
+    if (!pts || pts.length < 3) return
+    setMode('draw'); setSampleId(null); setPoints(pts); setDrawing(false)
+    if (s?.frontSide) setFrontSide(s.frontSide as Side)
+    const poly: GeoJSON.Polygon = { type: 'Polygon', coordinates: [[...pts, pts[0]]] }
+    getParcelInfo(poly).then((i) => setDrawnArea(i.area_m2)).catch(() => setDrawnArea(null))
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1])
+    setTimeout(() => map.current?.fitBounds([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], 19), 300)
+    if (s?.project) setPendingDraw(true); else setDrawer(true)
+  }, [location.state]) // eslint-disable-line react-hooks/exhaustive-deps
+  const [pendingDraw, setPendingDraw] = useState(false)
+  useEffect(() => {
+    if (pendingDraw && mode === 'draw' && polygon) { setPendingDraw(false); run() }
+  }, [pendingDraw, mode, polygon]) // eslint-disable-line react-hooks/exhaustive-deps
+
   // live seconds while the agent works
   useEffect(() => {
     if (phase !== 'running' || t1 != null) return
@@ -207,6 +241,18 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
     const t = setTimeout(() => { const r = buildReport(true); if (r) setReport(r) }, 1200)
     return () => clearTimeout(t)
   }, [phase, buildReport])
+  const facts: ParcelFacts = { label: parcelLabel, area_m2: area ?? null,
+    zones: specialZones(info).map((z) => z.name), landUse: LAND_USE[project.draft.land_use] }
+  const contactAbout = (about: Contact) => setContact(about === 'general'
+    ? general(rows, conflicts, (report?.guides ?? []).map((g) => g.short_name ?? `${g.name} (${g.version})`), facts)
+    : 'conflict' in about ? fromConflict(about.conflict, facts) : fromRow(about.row, facts))
+  const save = () => {
+    const a = analyses.add({ parcelLabel, district, area_m2: area ?? null, landUse: project.draft.land_use,
+      sampleId: mode === 'sample' ? sampleId : null, points: mode === 'draw' ? points : null,
+      frontSide: mode === 'draw' ? frontSide : null, project: project.draft,
+      counts: check ? countsOf(rows) : null, guides: (report?.guides ?? []).map((g) => g.short_name ?? `${g.name} (${g.version})`) })
+    setSavedId(a.id)
+  }
   const openReport = () => { const r = buildReport(true); if (r) { setReport(r); navigate('/report') } }
 
   // map data
@@ -246,6 +292,15 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
     try { setHits(await searchDistricts(query.trim())) } catch (err) { setError(errorText(err)) }
   }
 
+  // the parcel's corners: the server's parcel once analysed, else the drawn corners
+  const ring = useMemo<LngLat[]>(() => {
+    const pf = parcelFeatures[0]
+    if (pf) return pf.geometry.coordinates[0] as LngLat[]
+    return mode === 'draw' ? points : []
+  }, [parcelFeatures, mode, points])
+  const edgeLabels = useMemo(() => edgesOf(ring).filter((e) => e.length >= 0.5).map((e) => ({ at: e.at, text: edgeText(e.length) })), [ring])
+  const dims = ring.length >= 3 && !drawing ? dimensionsText(ring, area ?? null) : null
+
   const parcelReady = mode === 'sample' ? !!sampleId : !!polygon
   const v = project.value
   const showResults = phase !== 'idle' && (phase === 'done' || revealed > 0)
@@ -275,8 +330,12 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
           </>
         ) : (
           <>
-            <span className="o-muted">{[district && `حي ${district}`, area != null && `${fmt(area, 0)} م²`, LAND_USE[project.draft.land_use]].filter(Boolean).join(' · ')}</span>
-            <button type="button" className="o-btn ghost o-push" onClick={newParcel}>قطعة جديدة</button>
+            <span className="o-muted">{[district && `حي ${district}`, dims ?? (area != null && `${fmt(area, 0)} م²`), LAND_USE[project.draft.land_use]].filter(Boolean).join(' · ')}</span>
+            {phase === 'done' && (
+              <button type="button" className="o-btn ghost o-push" onClick={save} disabled={!!savedId}>
+                {savedId ? '★ حُفظ في تحليلاتي' : '☆ احفظ في تحليلاتي'}</button>
+            )}
+            <button type="button" className={`o-btn ghost ${phase === 'done' ? '' : 'o-push'}`} onClick={newParcel}>قطعة جديدة</button>
           </>
         )}
       </header>
@@ -316,7 +375,7 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
               parcel={parcelFeatures} envelopes={shownEnvelopes} drawing={drawing}
               onMapClick={(c) => { if (drawing) setPoints((p) => [...p, c]) }}
               tooltip={(p) => `${p.guide_name}\nالارتفاع: ${p.height_m == null ? 'غير محدد' : `${fmt(p.height_m, 1)} م`}`}
-              zones={zones} showZones={showZones} scenario={scenario} />
+              zones={zones} showZones={showZones} scenario={scenario} labels={edgeLabels} />
             <div className="o-maptools">
               <button type="button" aria-label="تكبير" onClick={() => map.current?.zoomBy(1)}>＋</button>
               <button type="button" aria-label="تصغير" onClick={() => map.current?.zoomBy(-1)}>－</button>
@@ -360,8 +419,9 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
               </div>
               <div className="o-panel">
                 {tab === 'results' && (phase === 'done' || phase === 'error'
-                  ? <ResultsTab check={check} report={report} rows={rows} conflicts={conflicts} parcelLabel={parcelLabel}
-                      onEditProject={() => setDrawer(true)} />
+                  ? <ResultsTab check={check} report={report} rows={rows} conflicts={conflicts}
+                      onEditProject={() => setDrawer(true)} onContact={contactAbout}
+                      keyNumbers={<KeyNumbers check={check} report={report} envelopes={envelopes} project={checkedProject} conflicts={conflicts} />} />
                   : <div className="o-muted">النتائج تظهر هنا حين ينتهي الوكيل…</div>)}
                 {tab === 'whatif' && (checkedProject && geom && check
                   ? <WhatIfTab base={checkedProject} geometry={geom} frontSide={mode === 'draw' ? frontSide : (parcelFeatures[0]?.properties.front_side ?? null)}
@@ -419,6 +479,8 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
           </aside>
         </div>
       )}
+
+      {contact && <SpecialistDrawer draft={contact} onClose={() => setContact(null)} />}
 
       {audit && (
         <div className="o-drawer-bg" onClick={(e) => { if (e.target === e.currentTarget) setAudit(false) }}>
