@@ -1,43 +1,21 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import LandingPage from './pages/LandingPage'
 import GuidesPage from './pages/GuidesPage'
 import ReportPage from './pages/ReportPage'
-import AboutPage from './pages/AboutPage'
-import { BrandMark, ThemeToggle, systemTheme, type Theme } from './components/brand'
+import { systemTheme, type Theme } from './components/brand'
+import Sidebar from './components/Sidebar'
+import AskPlaceholder from './pages/AskPlaceholder'
+import MyAnalysesPage from './pages/MyAnalysesPage'
+import SpecialistPage from './pages/SpecialistPage'
+import ConflictsPage from './pages/ConflictsPage'
+import TrustPage from './pages/TrustPage'
+import HelpPage from './pages/HelpPage'
+import SettingsPage from './pages/SettingsPage'
 
 // the analysis page carries the map (MapLibre), the heaviest part: it loads only once it is opened
 const AnalyzePage = lazy(() => import('./pages/AnalyzePage'))
-
-const ICONS = {
-  analyze: <><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" /><path d="M9 3v15M15 6v15" /></>,
-  report: <><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></>,
-  lib: <><path d="M4 4h5v16H4zM10 4h5v16h-5z" /><path d="M16 5l4 1-3 15-4-1" /></>,
-  about: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>,
-}
-const NAV: [string, keyof typeof ICONS, string][] = [
-  ['/analyze', 'analyze', 'حلّل أرضك'], ['/report', 'report', 'التقرير'],
-  ['/guides', 'lib', 'مكتبة الأدلة'], ['/about', 'about', 'عن المنصة'],
-]
-
-function Sidebar({ theme, setTheme }: { theme: Theme; setTheme: (t: Theme) => void }) {
-  return (
-    <aside className="o-side">
-      <Link to="/" className="o-brand">
-        <BrandMark size={38} />
-        <span><b>بوصلة العمران</b><small>وكيل قراءة الأدلة العمرانية</small></span>
-      </Link>
-      <nav className="o-nav" aria-label="القائمة الرئيسية">
-        {NAV.map(([to, icon, label]) => (
-          <NavLink key={to} to={to}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[icon]}</svg>{label}
-          </NavLink>
-        ))}
-      </nav>
-      <div className="o-side-foot"><span>المظهر</span><ThemeToggle theme={theme} onChange={setTheme} /></div>
-    </aside>
-  )
-}
+const MapPage = lazy(() => import('./pages/MapPage'))
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>(systemTheme)
@@ -64,7 +42,15 @@ export default function App() {
           <Route path="/envelope" element={<Navigate to="/analyze" replace />} />
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/report" element={<ReportPage />} />
-          <Route path="/about" element={<AboutPage />} />
+          <Route path="/about" element={<Navigate to="/trust" replace />} />
+          <Route path="/map" element={<Suspense fallback={<div className="o-loading">جاري التحميل…</div>}><MapPage /></Suspense>} />
+          <Route path="/ask" element={<AskPlaceholder />} />
+          <Route path="/my" element={<MyAnalysesPage />} />
+          <Route path="/specialist" element={<SpecialistPage />} />
+          <Route path="/conflicts" element={<ConflictsPage />} />
+          <Route path="/trust" element={<TrustPage />} />
+          <Route path="/help" element={<HelpPage />} />
+          <Route path="/settings" element={<SettingsPage theme={theme} setTheme={setTheme} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
