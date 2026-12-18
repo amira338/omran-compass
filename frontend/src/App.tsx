@@ -6,6 +6,7 @@ import ReportPage from './pages/ReportPage'
 import { systemTheme, type Theme } from './components/brand'
 import Sidebar from './components/Sidebar'
 import AskPlaceholder from './pages/AskPlaceholder'
+import AskPanel from './features/ask/AskPanel'
 import MyAnalysesPage from './pages/MyAnalysesPage'
 import SpecialistPage from './pages/SpecialistPage'
 import ConflictsPage from './pages/ConflictsPage'
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/settings" element={<SettingsPage theme={theme} setTheme={setTheme} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        {pathname !== '/ask' && <AskPanel />}
       </div>
     </div>
   )

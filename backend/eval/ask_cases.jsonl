@@ -1,0 +1,10 @@
+{"id": "A01", "question": "ما الحد الأقصى لنسبة البناء في الدور الأرضي للعمائر السكنية؟", "expected": {"status": "answered", "guide_id": "MOMAH-RES-2024", "page": 22, "value": 65, "conflict": "coverage_ratio"}}
+{"id": "A02", "question": "كم موقف سيارة مطلوب لكل شقة في العمائر السكنية؟", "expected": {"status": "answered", "guide_id": "MOMAH-RES-2024", "page": 22, "value": 1.5, "conflict": "parking_per_unit"}}
+{"id": "A03", "question": "كم الارتداد من المجاورين للمباني التي تزيد على خمسة أدوار؟", "expected": {"status": "answered", "guide_id": "MOMAH-RES-2024", "page": 22, "value": 3, "conflict": "setback_side_m"}}
+{"id": "A04", "question": "ما الحد الأقصى لارتفاع أرضية الدور الأرضي عن منتصف الرصيف أمام المدخل؟", "expected": {"status": "answered", "guide_id": "MOMAH-RES-2024", "page": 26, "value": 1.2, "conflict": "ground_floor_level_m"}}
+{"id": "A05", "question": "كم الارتداد الأمامي في الكود العمراني لوادي حنيفة؟", "scope_guide_ids": ["RCRC-T5.2-v2.0"], "expected": {"status": "answered", "guide_id": "RCRC-T5.2-v2.0", "page": 9, "value": 6, "conflict": null}}
+{"id": "A06", "question": "كم عدد الأدوار المسموح بها في كود وادي حنيفة؟", "scope_guide_ids": ["RCRC-T5.2-v2.0"], "expected": {"status": "answered", "guide_id": "RCRC-T5.2-v2.0", "page": 9, "value": 2, "conflict": null}}
+{"id": "A07", "question": "كم باركن لازم للشقة في العمارة؟", "expected": {"status": "answered", "guide_id": "MOMAH-RES-2024", "page": 22, "value": 1.5, "conflict": "parking_per_unit"}}
+{"id": "A08", "question": "ما أفضل فريق كرة قدم في السعودية؟", "expected": {"status": "out_of_scope"}}
+{"id": "A09", "question": "ما اشتراطات منصات إطلاق الصواريخ الفضائية فوق أسطح العمائر؟", "expected": {"status": "not_found"}}
+{"id": "A10", "question": "هل تحفظ المنصة محادثتي؟", "expected": {"status": "answered", "source": "faq"}}
