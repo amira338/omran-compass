@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Map as MapLibreMap, Popup, type ExpressionSpecification, type GeoJSONSource,
+import { Map as MapLibreMap, Marker, Popup, type ExpressionSpecification, type GeoJSONSource,
   setWorkerUrl, type MapLayerMouseEvent, type MapMouseEvent, type StyleSpecification } from 'maplibre-gl'
 import type * as GeoJSON from 'geojson'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -37,6 +37,8 @@ export interface MapViewProps {
   showZones?: boolean
   /** the what-if scenario drawn as a block (properties.height_m); envelopes fade while it shows */
   scenario?: GeoJSON.Feature | null
+  /** small text tags pinned on the map (the parcel's edge lengths); HTML, so they work offline too */
+  labels?: { at: LngLat; text: string }[]
 }
 
 export interface MapHandle {
@@ -114,6 +116,9 @@ function addOverlays(map: MapLibreMap) {
   map.addLayer({ id: 'parcel-line', type: 'line', source: 'parcel', paint: { 'line-color': '#ffffff', 'line-width': 2 } })
   map.addLayer({ id: 'envelopes-base', type: 'line', source: 'envelopes',
     paint: { 'line-color': ['get', 'color'], 'line-width': 1.5 } })
+  // the buildable outline left after the setbacks (the combined envelope's footprint), dashed on the ground
+  map.addLayer({ id: 'envelopes-outline', type: 'line', source: 'envelopes', filter: ['==', ['get', 'kind'], 'combined'],
+    paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-dasharray': [2, 1.5] } })
   map.addLayer({ id: 'envelopes-guide', type: 'fill-extrusion', source: 'envelopes', filter: ['==', ['get', 'kind'], 'guide'],
     paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': height, 'fill-extrusion-opacity': 0.47 } })
   map.addLayer({ id: 'envelopes-combined', type: 'fill-extrusion', source: 'envelopes', filter: ['==', ['get', 'kind'], 'combined'],
@@ -136,6 +141,7 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
   latest.current = props
   const offline = useRef(false)
   const [offlineShown, setOfflineShown] = useState(false)
+  const [ready, setReady] = useState(false)
   const styleFor = (b: Basemap) => (offline.current ? OFFLINE_STYLE : STYLES[b])
 
   const sync = () => {
@@ -174,6 +180,7 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
       canvasContextAttributes: { preserveDrawingBuffer: true }, // lets the report take a picture of the view
     })
     mapRef.current = map
+    setReady(true)
     // overlays live outside the basemap style, so they are re-added whenever the style changes
     map.on('style.load', () => { addOverlays(map); sync() })
     map.on('click', (e: MapMouseEvent) => latest.current.onMapClick?.([e.lngLat.lng, e.lngLat.lat]))
@@ -199,6 +206,19 @@ const MapView = forwardRef<MapHandle, MapViewProps>(function MapView(props, ref)
     // full reload (no diff) so 'style.load' fires and the overlays come back on the new basemap
     mapRef.current.setStyle(STYLES[props.basemap], { diff: false, transformStyle: arabicLabels })
   }, [props.basemap])
+  const markers = useRef<Marker[]>([])
+  useEffect(() => {
+    const map = mapRef.current
+    markers.current.forEach((m) => m.remove())
+    markers.current = []
+    if (!map) return
+    for (const l of props.labels ?? []) {
+      const el = document.createElement('div')
+      el.className = 'map-edge'
+      el.textContent = l.text
+      markers.current.push(new Marker({ element: el }).setLngLat(l.at).addTo(map))
+    }
+  }, [props.labels, offlineShown, ready])
   useEffect(sync, [props.draft, props.vertices, props.parcel, props.envelopes, props.zones, props.showZones, props.scenario])
   useEffect(() => {
     const map = mapRef.current
