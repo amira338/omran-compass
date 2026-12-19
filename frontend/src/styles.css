@@ -847,3 +847,10 @@ body.o-print-msg .o-drawer-bg { position: static; background: none; }
 .o-help-card:hover { border-color: var(--primary); }
 .o-help-card .o-chip { align-self: flex-start; }
 .field textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .65rem; width: 100%; resize: vertical; }
+/* direct question to a specialist */
+.o-chip.info { background: var(--primary-soft); color: var(--primary); }
+.o-check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); margin-top: 4px; cursor: pointer; }
+.o-ref-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; background: var(--surface-2); }
+.o-preview { max-height: 380px; min-height: 200px; flex: none; }
+.o-drawer-body > * { flex-shrink: 0; }
+.o-drawer-body > .field, .o-drawer-body > .grid-2 { margin-bottom: 10px; }

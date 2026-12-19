@@ -25,7 +25,7 @@ export interface SavedAnalysis {
 }
 
 export type FollowUp = 'ready' | 'sent' | 'replied'
-export type ItemKind = 'conflict' | 'interpret' | 'general'
+export type ItemKind = 'conflict' | 'interpret' | 'general' | 'direct'
 
 export interface SpecialistItem {
   id: string
@@ -95,10 +95,11 @@ export function useLocal<T>(get: () => T): T {
 }
 
 export const FOLLOW_UP: Record<FollowUp, string> = { ready: 'جاهز للإرسال', sent: 'أرسلته', replied: 'تم الرد' }
-export const KIND: Record<ItemKind, { label: string; cls: 'ref' | 'warn' | 'plain' }> = {
+export const KIND: Record<ItemKind, { label: string; cls: 'ref' | 'warn' | 'plain' | 'info' }> = {
   conflict: { label: 'تعارض بين دليلين', cls: 'ref' },
   interpret: { label: 'يحتاج تفسير', cls: 'warn' },
   general: { label: 'استفسار عام', cls: 'plain' },
+  direct: { label: 'سؤال مباشر', cls: 'info' },
 }
 
 export const dateAr = (iso: string) =>

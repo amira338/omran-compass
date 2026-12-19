@@ -2,17 +2,22 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FOLLOW_UP, KIND, dateAr, specialist, useLocal, type FollowUp, type SpecialistItem } from '../features/local/store'
 import { CHANNELS } from '../features/specialist/message'
+import DirectQuestionDrawer from '../features/specialist/DirectQuestionDrawer'
 
 const n = (x: number) => x.toLocaleString('ar-SA-u-nu-latn')
 
 export default function SpecialistPage() {
   const items = useLocal(() => specialist.list())
   const [open, setOpen] = useState<string | null>(null)
+  const [writing, setWriting] = useState(false)
   const count = (s: FollowUp) => items.filter((i) => i.status === s).length
 
   return (
     <div className="o-page">
-      <header className="o-top"><h1 className="o-crumb">التواصل مع المختص</h1></header>
+      <header className="o-top">
+        <h1 className="o-crumb">التواصل مع المختص</h1>
+        <button type="button" className="o-btn o-push" onClick={() => setWriting(true)}>✎ اكتب سؤالًا لمختص</button>
+      </header>
       <div className="o-page-body">
         <p className="o-lock">🔒 محفوظة في متصفحك فقط، لا يراها أحد غيرك ولا نرسل شيئًا نيابة عنك. تمسحها من «الإعدادات والخصوصية».</p>
         <div className="o-split">
@@ -20,8 +25,10 @@ export default function SpecialistPage() {
             {items.length === 0 ? (
               <div className="o-empty">
                 <b>لا توجد رسائل محفوظة بعد</b>
-                <p className="o-muted">بعد التحليل، اضغط «تواصل مع مختص» عند أي تعارض أو بند يحتاج تفسيرًا، واحفظ الرسالة لتتابعها هنا.</p>
-                <Link to="/analyze" className="o-btn">حلّل أرضك ←</Link>
+                <p className="o-muted">اكتب سؤالك لمختص مباشرة، ونجهز لك رسالة تنسخها وترسلها بنفسك.</p>
+                <button type="button" className="o-btn" onClick={() => setWriting(true)}>✎ اكتب سؤالًا لمختص</button>
+                <p className="o-muted o-small">أو حلّل أرضك أولًا، ثم اضغط «تواصل مع مختص» عند أي تعارض أو بند يحتاج تفسيرًا لتصلك رسالة مبنية من النتيجة.
+                  {' '}<Link className="link" to="/analyze">حلّل أرضك ←</Link></p>
               </div>
             ) : (
               <table className="o-tbl">
@@ -47,6 +54,7 @@ export default function SpecialistPage() {
           </aside>
         </div>
       </div>
+      {writing && <DirectQuestionDrawer onClose={() => setWriting(false)} />}
     </div>
   )
 }
