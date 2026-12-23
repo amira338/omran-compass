@@ -1,0 +1,24 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-VEHICLE-REPAIR
+requirements:
+  - metric: activity_area_m2
+    value: 100
+    operator: ">="
+    note: "100م² لكل وحدة نشاط في المناطق الصناعية ومراكز الصيانة المتخصصة"
+    exception: "الدليل يكتفي بـ 30م² لكل مركبة لورش الفئة هـ، و40م² لكل مركبة لبعض الفئات في محطات الوقود"
+    citation: {article: "3.1.3، جدول 3", page: 14, printed_page: 14}
+  - metric: activity_area_m2
+    value: 30
+    operator: ">="
+    note: "ورش الفئة هـ: 30م² لكل مركبة"
+    citation: {article: "3.1.3، جدول 3", page: 14, printed_page: 14}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "السمكرة والدهان (الفئة ج) في مركز صيانة متخصص: 2000م² على الأقل، ومبنى مستقل على شارعين أحدهما لا يقل عن 30م"
+    citation: {article: "3.1.3، جدول 3", page: 14, printed_page: 14}
+  - text: "الميزانين لا يزيد على 30% من مساحة الدور الأرضي"
+    citation: {article: "3.1.2، جدول 2", page: 13, printed_page: 13}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1.2، جدول 2", page: 13, printed_page: 13}

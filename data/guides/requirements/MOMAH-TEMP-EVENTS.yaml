@@ -1,0 +1,7 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-TEMP-EVENTS
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "مواقف الفعالية لكل 100م² من مساحتها: 25 كحد أعلى في قلب المدينة، و20 على الأقل خارج قلب وسط المدينة، و22.2 على الأقل في الأطراف، و25 على الأقل في المناطق الريفية"
+    citation: {article: "متطلبات المواقف", page: 14, printed_page: 14}

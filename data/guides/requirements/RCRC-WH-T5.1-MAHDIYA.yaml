@@ -1,0 +1,82 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: RCRC-WH-T5.1-MAHDIYA
+requirements:
+  - metric: coverage_ratio
+    value: 70
+    operator: "<="
+    when: "not has_courtyard"
+    applies_to: [residential, commercial, mixed]
+    note: "المبنى بدون فناء داخلي"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - ضوابط نسبة تغطية الأرض", page: 9, printed_page: 9}
+  - metric: coverage_ratio
+    value: 85
+    operator: "<="
+    when: "has_courtyard"
+    applies_to: [residential, commercial, mixed]
+    note: "المبنى ذو الفناء الداخلي (فناء لا يقل عن 6% من مساحة الأرض)"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - ضوابط نسبة تغطية الأرض", page: 9, printed_page: 9}
+  - metric: floors
+    value: 4
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "أربعة أدوار بحد أقصى"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - عدد الأدوار المسموح بها", page: 9, printed_page: 9}
+  - metric: floors
+    value: 2
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "دوران وملحق علوي 50% باتجاه الواجهة الرئيسية بحد أدنى"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - عدد الأدوار المسموح بها", page: 9, printed_page: 9}
+  - metric: setback_front_m
+    value: null
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "70% على الأقل من واجهة الدور الأرضي ارتدادها بين صفر و1م، والباقي للمداخل والمخارج، فلا يُختصر في رقم واحد"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 9, printed_page: 9}
+  - metric: setback_rear_m
+    value: 2
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 9, printed_page: 9}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "unit_area_m2 <= 130"
+    applies_to: [residential, mixed]
+    note: "وحدة سكنية مساحتها 130م² أو أقل"
+    citation: {article: "الأحكام العامة - أعداد المواقف", page: 21, printed_page: 21}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    when: "unit_area_m2 > 130"
+    applies_to: [residential, mixed]
+    note: "وحدة سكنية مساحتها أكبر من 130م²"
+    citation: {article: "الأحكام العامة - أعداد المواقف", page: 21, printed_page: 21}
+  - metric: ground_floor_level_m
+    value: 0.15
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "عن منسوب الرصيف من جهة الشوارع الرئيسية"
+    exception: "الدليل يسمح بحد أقصى 0.6م عند أخفض نقطة إذا كانت الأرض مائلة"
+    citation: {article: "الارتفاعات - تفصيل ارتفاعات المباني", page: 15, printed_page: 15}
+  - metric: parcel_area_m2
+    value: 400
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "الحد الأدنى لمساحة الأرض"
+    exception: "الدليل يستثني قطع الأراضي المعتمدة قبل تطبيقه من شروط المساحة والأبعاد"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "عرض الأرض على الشارع الرئيسي لا يقل عن 20م"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "الارتداد الجانبي: بدون شروط"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 9, printed_page: 9}
+  - text: "الدور الأرضي تجاري، أو تجاري مع سكني أو ترفيهي أو مكتبي"
+    citation: {article: "أنماط التطوير المتاحة - الاستعمالات المسموحة حسب الأدوار", page: 7, printed_page: 7}
+  - text: "يُمنع سكن العمالة والأنشطة الصناعية والورش والمستودعات ومحطات الوقود ومسار طلبات السيارات"
+    citation: {article: "أنماط التطوير المتاحة - الأنشطة التجارية الممنوعة", page: 7, printed_page: 7}
+  - text: "مواقف غير السكني: حسب الاشتراطات العامة المعمول بها في المدينة"
+    citation: {article: "الأحكام العامة - أعداد المواقف", page: 21, printed_page: 21}
+  - text: "ارتفاع الأرضي من 3.25 إلى 5م، والأدوار العلوية 4م بحد أقصى"
+    citation: {article: "الارتفاعات", page: 15, printed_page: 15}

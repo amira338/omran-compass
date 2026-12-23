@@ -1,0 +1,14 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-RECREATION
+requirements:
+  - metric: parking_spaces
+    value_expr: "ceil(4 * total_floor_area_m2 / 100)"
+    operator: ">="
+    applies_to: [commercial]
+    note: "مراكز الترفيه: 4 مواقف لكل 100م² من إجمالي مساحة البناء"
+    exception: "هذا الاشتراط للموقع المستقل، ولا ينطبق على النشاط الذي هو جزء من مبنى قائم"
+    citation: {article: "جدول 2", page: 13, printed_page: 13}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "مدن الملاهي: دراسة مرورية، ومن 20 إلى 25 موقفاً لكل 100م² من مساحة المدينة حسب موقعها"
+    citation: {article: "جدول 3", page: 13, printed_page: 13}

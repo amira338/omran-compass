@@ -1,0 +1,77 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: RCRC-WH-T3.2-2025
+requirements:
+  - metric: coverage_ratio
+    value: 70
+    operator: "<="
+    applies_to: [residential]
+    note: "شاملة الملاحق الأرضية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - ضوابط نسبة تغطية الأرض", page: 9, printed_page: 9}
+  - metric: floors
+    value: 2
+    operator: "<="
+    applies_to: [residential]
+    note: "دوران، ويضاف ملحق علوي 50%"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - عدد الأدوار المسموح بها", page: 9, printed_page: 9}
+  - metric: setback_front_m
+    value: null
+    operator: ">="
+    applies_to: [residential]
+    note: "الدور الأرضي: 60% من الواجهة ارتدادها بين صفر و2م، فلا يُختصر في رقم واحد"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 9, printed_page: 9}
+  - metric: ground_floor_level_m
+    value: 0.45
+    operator: "<="
+    applies_to: [residential]
+    note: "ارتفاع المبنى عن مستوى الرصيف الخارجي"
+    citation: {article: "الارتفاعات - ضوابط الارتفاعات", page: 17, printed_page: 17}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "parcel_area_m2 <= 550"
+    applies_to: [residential]
+    note: "موقف واحد لأرض 550م² أو أقل"
+    citation: {article: "أحكام عامة - مواقف السيارات", page: 25, printed_page: 25}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    when: "parcel_area_m2 > 550"
+    applies_to: [residential]
+    note: "موقفان لأرض أكبر من 550م²"
+    citation: {article: "أحكام عامة - مواقف السيارات", page: 25, printed_page: 25}
+  - metric: parcel_area_m2
+    value: 300
+    operator: ">="
+    when: "units_count == 1"
+    applies_to: [residential]
+    note: "فيلا واحدة: من 300 إلى 999م²"
+    citation: {article: "أنماط التطوير المتاحة - الفلل", page: 7, printed_page: 7}
+  - metric: parcel_area_m2
+    value: 999
+    operator: "<="
+    when: "units_count == 1"
+    applies_to: [residential]
+    note: "فيلا واحدة: من 300 إلى 999م²"
+    citation: {article: "أنماط التطوير المتاحة - الفلل", page: 7, printed_page: 7}
+  - metric: parcel_area_m2
+    value: 400
+    operator: ">="
+    when: "units_count == 2"
+    applies_to: [residential]
+    note: "فيلتان متلاصقتان: من 400 إلى 999م²"
+    citation: {article: "أنماط التطوير المتاحة - الدوبلكس", page: 7, printed_page: 7}
+  - metric: parcel_area_m2
+    value: 999
+    operator: "<="
+    when: "units_count == 2"
+    applies_to: [residential]
+    note: "فيلتان متلاصقتان: من 400 إلى 999م²"
+    citation: {article: "أنماط التطوير المتاحة - الدوبلكس", page: 7, printed_page: 7}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الأنماط المسموحة: فيلا من وحدة واحدة، أو فيلتان متلاصقتان من جانب واحد. يمنع بناء أكثر من فيلتين متلاصقتين"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "عرض الأرض على الشارع الرئيسي: 12م على الأقل للفيلا، و20م للدوبلكس"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "الارتداد الخلفي والجانبي (2): 2م على الأقل للأدوار العلوية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 9, printed_page: 9}

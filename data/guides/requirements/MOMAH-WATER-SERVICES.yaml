@@ -1,0 +1,33 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-WATER-SERVICES
+requirements:
+  - metric: parcel_area_m2
+    value: 200
+    operator: ">="
+    when: "activity == 'water_purification'"
+    note: "محطات تنقية المياه"
+    citation: {article: "3.1 متطلبات التنظيم المكاني", page: 11, printed_page: 11}
+  - metric: parcel_area_m2
+    value: 500
+    operator: ">="
+    when: "activity == 'water_tankers'"
+    note: "الأشياب"
+    citation: {article: "3.1 متطلبات التنظيم المكاني", page: 11, printed_page: 11}
+  - metric: parcel_area_m2
+    value: 1000
+    operator: ">="
+    when: "activity == 'water_desalination'"
+    note: "محطات تحلية المياه"
+    citation: {article: "3.1 متطلبات التنظيم المكاني", page: 11, printed_page: 11}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "واجهة المبنى على الشارع الرئيسي 35م على الأقل"
+    citation: {article: "4.2 - البند 6", page: 14, printed_page: 14}
+  - text: "مدخل ومخرج منفصلان، عرض كل منهما 5م على الأقل"
+    citation: {article: "4.2 - البند 7", page: 14, printed_page: 14}
+  - text: "مسار الصهاريج داخل الملكية 50م على الأقل"
+    citation: {article: "4.2 - البند 9", page: 14, printed_page: 14}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات التنظيم المكاني", page: 11, printed_page: 11}

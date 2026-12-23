@@ -1,0 +1,13 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-MATERIAL-LABS
+requirements:
+  - metric: parking_spaces
+    value_expr: "ceil(parcel_area_m2 / 25)"
+    operator: ">="
+    note: "موقف لكل 25م² من مساحة الموقع"
+    exception: "هذا للموقع المستقل. المختبر داخل مبنى قائم يكفيه موقف للعاملين وموقف لكل 50م² من النشاط"
+    citation: {article: "3.1", page: 10, printed_page: 10}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1", page: 10, printed_page: 10}

@@ -158,7 +158,20 @@ export interface AnalyzeRequest {
   unit_area_m2?: number | null
   has_courtyard?: boolean | null
   floors?: number | null
+  building_type?: string | null
+  activity?: string | null
+  activity_area_m2?: number | null
+  area_code?: string | null
+  units_count?: number | null
+  total_floor_area_m2?: number | null
 }
+
+/** Choices of the project form that come from the guides (only what the analysis can really use). */
+export interface ProjectOptions {
+  activities: { key: string; label: string; group: string }[]
+  areas: { zone_id: string; name: string; group: string }[]
+}
+export const getProjectOptions = () => get<ProjectOptions>('/api/project-options')
 
 export const analyzeParcel = (body: AnalyzeRequest) => post<AnalyzeReport>('/api/analyze', body)
 
@@ -346,7 +359,20 @@ export interface GuidePassage {
   in_use?: boolean
 }
 export interface Quote extends GuidePassage { text: string; method: 'page' | 'search' }
-export interface SearchHit extends GuidePassage { snippet: string; score: number }
+export interface SearchHit extends GuidePassage {
+  snippet: string
+  score: number
+  /** 'table': the page was found through its verified requirement table only (it may have no readable text) */
+  kind?: 'text' | 'table'
+  /** the verified requirements of this page that led to it */
+  table?: { text: string; value: string; clause: string }[]
+  /** the 1-3 sentences or table rows of the page that best answer the query, as written in the guide */
+  answer?: { text: string; marks: [number, number][] }[]
+  /** the whole page text, with the answer spans and the search words in it */
+  page_text?: string
+  answer_spans?: [number, number][]
+  page_marks?: [number, number][]
+}
 
 export const getQuote = (guide: string, page: number, q: string) =>
   get<Quote>('/api/sources/quote', { guide, page, q })
@@ -359,3 +385,98 @@ export const searchGuides = (q: string, guide?: string, k = 8, versions: 'curren
 export const listGuides = () => get<any>('/api/guides')
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const addGuide = (g: unknown) => post<any>('/api/guides', g)
+
+// ---------------------------------------------------------------- one guide in detail (/guides/:id)
+
+/** [start, end) character spans to highlight in a text */
+export type Marks = [number, number][]
+
+export interface GuideVersion {
+  guide_id: string
+  name: string
+  version: string
+  published: string | null
+  effective_date: string | null
+  status: 'verified' | 'collected' | 'unavailable'
+  has_file: boolean
+  current: boolean
+  latest: boolean
+}
+
+export interface GuideRequirement {
+  metric: string
+  label: string
+  unit: string
+  value: number | null
+  operator: '<=' | '>=' | '=' | null
+  when: string | null
+  note: string | null
+  applies_to: string[]
+  article: string | null
+  page: number | null
+  printed_page: number | null
+}
+
+export interface GuideDetail {
+  guide_id: string
+  name: string
+  short_name: string | null
+  version: string
+  effective_date: string | null
+  published: string | null
+  supersedes: string | null
+  superseded_by: string | null
+  issuing_authority: string
+  scope: 'general' | 'special'
+  area: string | null
+  applies_to: string[]
+  land_types: string[]
+  zone_ids: string[]
+  shelf: 'land' | 'reference'
+  status: 'verified' | 'collected' | 'unavailable'
+  source_url: string | null
+  notes: string | null
+  pages: number | null
+  has_file: boolean
+  versions: GuideVersion[]
+  related: GuideVersion[]
+  requirements: GuideRequirement[]
+  /** requirements in words, not comparable with the project form */
+  other_requirements?: { text: string; article: string | null; page: number | null; printed_page: number | null }[]
+  index: { chunks: number; empty_pages: number[]; garbled_pages: number[] } | null
+}
+
+export interface GuidePageText {
+  page: number
+  pages: number
+  printed_page: number | null
+  /** ok / empty (a scanned image, no text layer) / garbled (the PDF's font map is broken) */
+  quality: 'ok' | 'empty' | 'garbled'
+  text: string
+  marks: Marks
+  /** with a query: the answer sentences / table rows in `text` */
+  answer: { start: number; end: number }[]
+  /** where the answer is on the page image: [x0, y0, x1, y1] as fractions of the page width and height */
+  boxes: [number, number, number, number][]
+}
+
+export interface InGuideHit {
+  page: number
+  printed_page: number | null
+  count: number
+  quality: 'ok' | 'garbled'
+  snippet: string
+  marks: Marks
+  prefix: boolean
+  suffix: boolean
+}
+
+export const getGuide = (id: string) => get<GuideDetail>(`/api/guides/${encodeURIComponent(id)}`)
+export const getGuidePageText = (id: string, n: number, q = '') =>
+  get<GuidePageText>(`/api/guides/${encodeURIComponent(id)}/pages/${n}/text`, { q })
+export const searchInGuide = (id: string, q: string) =>
+  get<{ query: string; terms: string[]; pages: number; total: number; results: InGuideHit[] }>(
+    `/api/guides/${encodeURIComponent(id)}/search`, { q })
+/** the original page as a PNG; w: 180 (thumbnail), 1000 (viewer) or 1600 (zoom) */
+export const guidePageImage = (id: string, n: number, w: 180 | 1000 | 1600 = 1000) =>
+  `${BASE}/api/guides/${encodeURIComponent(id)}/pages/${n}/image?w=${w}`

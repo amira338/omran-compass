@@ -1,0 +1,175 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: SBD-T4.2-v1.3
+requirements:
+  - metric: floors
+    value: 4
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "الحد الأقصى 4 أدوار"
+    citation: {article: "الارتفاعات", page: 6, printed_page: 6}
+  - metric: floors
+    value: 2
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "الحد الأدنى للارتفاع: دوران"
+    citation: {article: "الارتفاعات", page: 6, printed_page: 6}
+  - metric: coverage_ratio
+    value: 65
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "من 50% إلى 65%"
+    citation: {article: "الارتدادات - نسبة تغطية البناء في قطعة الأرض", page: 7, printed_page: 7}
+  - metric: coverage_ratio
+    value: 50
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "من 50% إلى 65%"
+    citation: {article: "الارتدادات - نسبة تغطية البناء في قطعة الأرض", page: 7, printed_page: 7}
+  - metric: setback_front_m
+    value: 3
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "الدور الأرضي والأول 3م كما في الرسم. ويصبح 6م إذا كان الرصيف العام الجديد يدخل في حدود الأرض (ص9)"
+    citation: {article: "الارتدادات - الدور الأرضي والأول", page: 7, printed_page: 7}
+  - metric: setback_side_m
+    value: null
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "صفر من جهة الجنوب أو الغرب، و3م من جهة الشمال أو الشرق"
+    citation: {article: "الارتدادات - الدور الأرضي", page: 7, printed_page: 7}
+  - metric: setback_rear_m
+    value: 4
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "الدور الأرضي والأول، وتزيد في الأدوار العلوية"
+    citation: {article: "الارتدادات - الدور الأرضي", page: 7, printed_page: 7}
+  - metric: parcel_area_m2
+    value: 600
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "أقل أبعاد لقطعة الأرض 20×30م (21×30م للتاون هاوس)"
+    exception: "الدليل يجيز الأراضي الأصغر بموافقة مشروطة من مؤسسة المسار الرياضي"
+    citation: {article: "أنماط التطوير", page: 6, printed_page: 6}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    applies_to: [residential, mixed]
+    note: "موقف لكل وحدة سكنية"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "units_count"
+    operator: ">="
+    when: "activity_kind == 'hotel'"
+    applies_to: [commercial]
+    note: "الفنادق: موقف لكل غرفة. اكتب عدد الغرف في خانة عدد الوحدات"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value: null
+    operator: ">="
+    when: "activity_kind == 'hotel'"
+    applies_to: [mixed]
+    note: "الفنادق: موقف لكل غرفة. في المشروع المختلط يُجمع مع مواقف الشقق"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 25)"
+    operator: ">="
+    when: "activity_kind == 'office'"
+    applies_to: [commercial]
+    note: "المكاتب: موقف لكل 25م² من المسطحات"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(units_count + activity_area_m2 / 25)"
+    operator: ">="
+    when: "activity_kind == 'office'"
+    applies_to: [mixed]
+    note: "المكاتب: موقف لكل 25م² من مساحة النشاط، مع مواقف الشقق"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind == 'clinic'"
+    applies_to: [commercial]
+    note: "الخدمات الطبية والصحية: موقف لكل 100م² من المسطحات"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(units_count + activity_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind == 'clinic'"
+    applies_to: [mixed]
+    note: "الخدمات الطبية والصحية: موقف لكل 100م² من مساحة النشاط، مع مواقف الشقق"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(8 * total_floor_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind == 'restaurant'"
+    applies_to: [commercial]
+    note: "المطاعم: 8 مواقف لكل 100م² من المسطحات"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(units_count + 8 * activity_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind == 'restaurant'"
+    applies_to: [mixed]
+    note: "المطاعم: 8 مواقف لكل 100م² من مساحة النشاط، مع مواقف الشقق"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value: null
+    operator: ">="
+    when: "activity_kind == 'assembly'"
+    applies_to: [commercial, mixed]
+    note: "أماكن التجمع: موقف لكل 5 مقاعد ثابتة، وعدد المقاعد غير موجود في بيانات المشروع"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(5 * total_floor_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind == 'supermarket'"
+    applies_to: [commercial]
+    note: "السوبر ماركت: 5 مواقف لكل 100م² من المسطحات"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(units_count + 5 * activity_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind == 'supermarket'"
+    applies_to: [mixed]
+    note: "السوبر ماركت: 5 مواقف لكل 100م² من مساحة النشاط، مع مواقف الشقق"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(3 * total_floor_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind == 'shop'"
+    applies_to: [commercial]
+    note: "المحلات التجارية: 3 مواقف لكل 100م² من المسطحات"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(units_count + 3 * activity_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind == 'shop'"
+    applies_to: [mixed]
+    note: "المحلات التجارية: 3 مواقف لكل 100م² من مساحة النشاط، مع مواقف الشقق"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(3 * total_floor_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind not in ('hotel', 'office', 'clinic', 'restaurant', 'assembly', 'supermarket', 'shop')"
+    applies_to: [commercial]
+    note: "الاستخدامات الأخرى: 3 مواقف لكل 100م² من المسطحات"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(units_count + 3 * activity_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind not in ('hotel', 'office', 'clinic', 'restaurant', 'assembly', 'supermarket', 'shop')"
+    applies_to: [mixed]
+    note: "الاستخدامات الأخرى: 3 مواقف لكل 100م² من مساحة النشاط، مع مواقف الشقق"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الفراغات المفتوحة لا تقل عن 35% من الأرض"
+    citation: {article: "الارتدادات - اشتراطات الفراغات المفتوحة", page: 7, printed_page: 7}
+  - text: "ارتفاع الدور الأرضي 5.4م والأدوار الأخرى 4م"
+    citation: {article: "الارتفاعات", page: 6, printed_page: 6}
+  - text: "المكاتب والفنادق استخدامات مشروطة. المطاعم والمحلات والخدمات الصحية مسموحة في الأرضي ومشروطة في الأدوار العلوية"
+    citation: {article: "الاستخدامات", page: 6, printed_page: 6}
+  - text: "الدور الثاني: يرتد 7م لجزء من 35% إلى 65% من الواجهة، و7.5م على الأقل من الخلف، و3م على الأقل من الجانب"
+    citation: {article: "الارتدادات - الدور الثاني", page: 7, printed_page: 7}
+  - text: "الدور الثالث: يرتد 7م من الأمام و7.5م على الأقل من الخلف و3م على الأقل من الجانب"
+    citation: {article: "الارتدادات - الدور الثالث", page: 8, printed_page: 8}

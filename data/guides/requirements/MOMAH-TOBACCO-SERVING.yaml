@@ -1,0 +1,11 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-TOBACCO-SERVING
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الموقع يبعد 150م (نصف قطر) عن المساجد والمرافق التعليمية"
+    citation: {article: "3.1 متطلبات الموقع", page: 11, printed_page: 11}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع", page: 11, printed_page: 11}

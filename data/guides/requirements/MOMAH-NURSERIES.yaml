@@ -1,0 +1,24 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-NURSERIES
+requirements:
+  - metric: activity_area_m2
+    value: 200
+    operator: ">="
+    note: "200م² للموقع المستقل"
+    exception: "الدليل يكتفي بـ 24م² إذا كان النشاط جزءاً من مبنى قائم"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 10, printed_page: 10}
+  - metric: activity_area_m2
+    value: 24
+    operator: ">="
+    note: "24م² إذا كان النشاط جزءاً من مبنى قائم"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 10, printed_page: 10}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "واجهة المحل الواحد 4م على الأقل في الموقع المستقل"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 10, printed_page: 10}
+  - text: "الأكشاك: 6م² داخل المجمعات، و4م² في الأسواق الشعبية"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 10, printed_page: 10}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع والمساحة", page: 10, printed_page: 10}

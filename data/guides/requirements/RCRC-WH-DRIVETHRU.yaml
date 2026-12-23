@@ -1,0 +1,35 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: RCRC-WH-DRIVETHRU
+requirements:
+  - metric: parcel_area_m2
+    value: 900
+    operator: ">="
+    applies_to: [commercial, mixed]
+    note: "الحد الأدنى لكل منشأة"
+    citation: {article: "آلية التطبيق", page: 6, printed_page: 6}
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 25)"
+    operator: ">="
+    applies_to: [commercial]
+    note: "موقف لكل 25م² من مساحة المنشأة"
+    citation: {article: "مواقف السيارات - البند 2", page: 10, printed_page: 10}
+  - metric: parking_spaces
+    value_expr: "ceil(activity_area_m2 / 25)"
+    operator: ">="
+    applies_to: [mixed]
+    note: "موقف لكل 25م² من مساحة المنشأة"
+    citation: {article: "مواقف السيارات - البند 2", page: 10, printed_page: 10}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "يُسمح بها للمطاعم والمقاهي فقط، وفي المقطع المركزي T5.2 فقط"
+    citation: {article: "آلية التطبيق", page: 6, printed_page: 6}
+  - text: "مسطح البناء لا يقل عن 150م²"
+    citation: {article: "كتلة المبنى - البند 1", page: 9, printed_page: 9}
+  - text: "40% على الأقل من الواجهة الرئيسية ارتدادها بين 6 و8م"
+    citation: {article: "كتلة المبنى - البند 2", page: 9, printed_page: 9}
+  - text: "عرض مسار الطلبات 3م على الأقل، ويتسع لـ 8 سيارات على الأقل"
+    citation: {article: "مسار خدمة طلبات السيارات - البندان 2 و3", page: 11, printed_page: 11}
+  - text: "جهاز الطلبات يبعد 20م على الأقل عن بداية المسار"
+    citation: {article: "مسار خدمة طلبات السيارات - البند 6", page: 11, printed_page: 11}
+  - text: "المدخل والمخرج: عرض 3م على الأقل، و12م من تقاطع طريقين رئيسيين، و9م من تقاطع شارع فرعي"
+    citation: {article: "المداخل والمخارج", page: 7, printed_page: 7}

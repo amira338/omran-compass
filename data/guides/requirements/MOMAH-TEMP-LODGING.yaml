@@ -1,0 +1,7 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-TEMP-LODGING
+requirements: []
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع والمساحة", page: 11, printed_page: 11}

@@ -125,6 +125,10 @@ export default function ProjectForm({ state, parcelArea, exampleNote, auto }: Pr
           <NumberInput {...common} field="ground_floor_level_m" label="منسوب الأرضي فوق الرصيف" unit="م" placeholder="مثال: 0.5" />
         </div>
         <div className="grid-2">
+          {state.draft.land_use !== 'residential' && (
+            <NumberInput {...common} field="activity_area_m2" label={state.draft.land_use === 'mixed' ? 'المساحة التجارية' : 'مساحة النشاط'}
+              unit="م²" placeholder="مثال: 200" />
+          )}
           <div className="field">
             <label htmlFor="pf-courtyard">فناء داخلي</label>
             <select id="pf-courtyard" value={state.draft.has_courtyard}

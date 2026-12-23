@@ -16,8 +16,7 @@ from typing import TypedDict
 from langgraph.graph import END, StateGraph
 
 from app.core.config import settings
-from app.ingest.requirements_store import requirements_for
-from app.ingest.versioning import active_guides, newer_unverified
+from app.core.schemas import ProjectInput
 from app.rules.compliance import DISCLAIMER, check, not_covered, summary
 
 NODES = ["locate_parcel", "applicable_requirements", "compliance_check", "source_quotes", "explain", "assemble"]
@@ -28,6 +27,8 @@ class CheckState(TypedDict, total=False):
     parcel_info: dict
     guides: list
     requirements: list
+    check_info: dict  # parcel_info plus the area the user declared, if any
+    check_project: ProjectInput
     notes: list[str]
     results: list[dict]
     statuses: dict[str, str]  # snapshot taken by compliance_check
@@ -70,23 +71,16 @@ def locate_parcel(s: CheckState) -> CheckState:
 
 
 def applicable_requirements(s: CheckState) -> CheckState:
-    from app.api.check_route import inputs_for
+    from app.api.check_route import applicable
     r = s["request"]
-    project = r["project"]
-    guides = active_guides([z["zone_id"] for z in s["parcel_info"]["zones"]], project.land_use)
-    inputs = inputs_for(project, r["conditions"])
-    reqs, notes = [], []
-    for g in guides:
-        got, a = requirements_for(g, project.land_use, inputs)
-        reqs += got
-        notes += a
-    notes = list(dict.fromkeys(notes + [n["message"] for n in newer_unverified(guides)]))
-    return {"guides": guides, "requirements": reqs, "notes": notes,
-            "trail": _step(s, "applicable_requirements", f"{len(guides)} دليل ساري، {len(reqs)} اشتراط")}
+    a = applicable(s["parcel_info"], r["project"], r["conditions"])
+    return {"guides": a["guides"], "requirements": a["requirements"], "notes": a["notes"],
+            "check_info": a["info"], "check_project": a["project"],
+            "trail": _step(s, "applicable_requirements", f"{len(a['guides'])} دليل ساري، {len(a['requirements'])} اشتراط")}
 
 
 def compliance_check(s: CheckState) -> CheckState:
-    results = [asdict(x) for x in check(s["request"]["project"], s["parcel_info"], s["requirements"], s["guides"])]
+    results = [asdict(x) for x in check(s["check_project"], s["check_info"], s["requirements"], s["guides"])]
     return {"results": results, "statuses": {r["metric"]: r["status"] for r in results},
             "trail": _step(s, "compliance_check", "فحص بالقواعد الثابتة: " + "، ".join(
                 f"{r['label']} {r['status_ar']}" for r in results))}
@@ -120,7 +114,7 @@ def explain_node(s: CheckState) -> CheckState:
             provider = p if p.is_available() else None
         except Exception:
             provider = None
-    exps, audit = explain(s["results"], s.get("quotes", {}), provider)
+    exps, audit = explain(s["results"], s.get("quotes", {}), provider, project=s["request"].get("project"))
     return {"explanations": exps, "trail": _step(s, "explain", " ".join(audit))}
 
 

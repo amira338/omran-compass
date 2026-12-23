@@ -7,16 +7,17 @@ interface Usage { calls: number; cached: number; cache_hit_rate: number | null; 
 const BASE: string = import.meta.env.VITE_API_URL ?? ''
 const n = (x: number) => x.toLocaleString('ar-SA-u-nu-latn')
 
-/* The evaluation numbers are copied from a real run of `python eval/run_eval.py` (backend/, 2026-12-18),
-   over backend/eval/golden_set.jsonl. No API exposes them yet, so they are fixed here with their date;
-   anything not measured says so instead of showing a number. */
-const EVAL_DATE = '18 ديسمبر 2026'
+/* Copied from real runs in backend/ on 2026-12-24, over the 46 test questions of eval/heldout_set.jsonl, which
+   the search was not tuned on: `python -m eval.heldout_eval --split test`, and `python -m eval.citation_eval`
+   judged by reading the cited pages (eval/heldout_test_judged.json). No API exposes them: update them with the date. */
+const EVAL_DATE = '24 ديسمبر 2026'
 const EVAL: { label: string; value: string | null; note: string }[] = [
-  { label: 'الأسئلة المرجعية', value: '10', note: 'كل سؤال جوابه في جدول متحقق منه، ومعه الدليل والصفحة الصحيحة' },
-  { label: 'الصفحة الصحيحة ضمن أول 5 نتائج', value: '80%', note: 'عند البحث داخل الدليل المعني، وهي طريقة «نص المادة»' },
-  { label: 'نفسها عند البحث في كل الأدلة', value: '20%', note: 'أدلة وادي حنيفة ونسخها متشابهة جدًا' },
+  { label: 'الصفحة الصحيحة ضمن أول 5 نتائج', value: '63%', note: '29 من 46 سؤالًا، عند البحث في كل الأدلة. كانت 41% قبل التحسين' },
+  { label: 'الصفحة الصحيحة هي أول نتيجة', value: '50%', note: '23 من 46 سؤالًا. كانت 15% قبل التحسين' },
+  { label: 'إجابة صحيحة من «اسأل البوصلة»', value: '52%', note: '24 من 46. وفي 14 سؤالًا لم يُجب، وفي 8 كانت الإجابة خاطئة أو غير مفيدة' },
+  { label: 'استشهادات تدعم الإجابة المصاغة', value: '93%', note: '28 من 30 استشهادًا، في 22 إجابة صاغها النموذج اللغوي' },
+  { label: 'استشهادات مفيدة عند عرض النص مباشرة', value: '21%', note: '6 من 29، في 10 إجابات تعذرت صياغتها. هذه أضعف نقطة حاليًا' },
   { label: 'حالات تعارض معروفة', value: '7', note: 'تُفحص آليًا في اختبارات الخادم مع كل تعديل' },
-  { label: 'دقة الاستشهاد في التقرير', value: null, note: 'لم تُقس بمقياس مستقل بعد' },
 ]
 
 const RULES = [
@@ -48,7 +49,7 @@ export default function TrustPage() {
 
         <section className="o-card o-pad">
           <h2 className="o-h2">التقييم</h2>
-          <p className="o-muted o-small">آخر قياس: {EVAL_DATE}، بتشغيل ملفات التقييم في <bdi dir="ltr">backend/eval/</bdi>.</p>
+          <p className="o-muted o-small">آخر قياس: {EVAL_DATE}، على 46 سؤالًا من أدلة مختارة عشوائيًا، لم يُضبط البحث عليها. العينة صغيرة، فالنسب تقريبية.</p>
           <div className="o-eval">
             {EVAL.map((e) => (
               <div key={e.label} className={`o-eval-t ${e.value == null ? 'none' : ''}`}>

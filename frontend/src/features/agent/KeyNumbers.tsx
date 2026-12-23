@@ -1,6 +1,6 @@
 import type { AnalyzeReport, CheckResponse, CheckResult, Citation, GuideFeature } from '../../api'
 import type { ProjectInput } from '../project-form/useProjectInput'
-import { fmt, shortArticle, type Conflict } from './model'
+import { fmt, shortArticle, strictest, type Conflict } from './model'
 
 /* «أهم الأرقام لقطعتك»: the governing (stricter) value of each key requirement, taken from the real answers.
    Priority: the value the project was checked against (/api/check, which knows the street width and the
@@ -19,14 +19,16 @@ interface Tile {
 
 const citeOf = (c: Citation | null | undefined) =>
   (c ? `${c.short_name ?? c.guide_name} · ${shortArticle(c.article)} · ص${c.printed_page ?? c.page}` : null)
-const citeCheck = (r: CheckResult) => {
-  const s = r.sources.find((x) => x.value === r.limit) ?? r.sources[0]
+const citeCheck = (r: CheckResult, value: number) => {
+  const s = r.sources.find((x) => x.value === value) ?? r.sources[0]
   return s ? `${s.guide_name} · ${shortArticle(s.article)} · ص${s.printed_page ?? s.page}` : null
 }
 
-function governing(metric: string, check: CheckResponse | null, report: AnalyzeReport | null) {
+function governing(metric: string, op: '<=' | '>=', check: CheckResponse | null, report: AnalyzeReport | null) {
   const r = check?.results.find((x) => x.metric === metric)
-  if (r && r.limit != null) return { value: r.limit, cite: citeCheck(r), uncertain: r.status === 'uncertain' }
+  // the side the tile is about: «أقصى عدد أدوار» is never the guide's minimum number of floors
+  const value = r ? strictest(r, op)?.value ?? r.limit : null
+  if (r && value != null) return { value, cite: citeCheck(r, value), uncertain: r.status === 'uncertain' }
   const f = report?.findings.find((x) => x.metric === metric)
   if (f && f.governing_value != null) return { value: f.governing_value, cite: citeOf(f.governing_citation), uncertain: false }
   return { value: null, cite: null, uncertain: !!f }
@@ -44,21 +46,24 @@ export default function KeyNumbers({ check, report, envelopes, project, conflict
   const combined = envelopes.find((e) => e.properties.kind === 'combined')
   const h = combined?.properties.height_m ?? null
   const hGuide = h != null ? envelopes.find((e) => e.properties.kind === 'guide' && e.properties.height_m === h) : null
-  const floors = governing('floors', check, report)
-  const cover = governing('coverage_ratio', check, report)
-  const front = governing('setback_front_m', check, report)
-  const side = governing('setback_side_m', check, report)
-  const rear = governing('setback_rear_m', check, report)
-  const park = governing('parking_per_unit', check, report)
+  const floors = governing('floors', '<=', check, report)
+  const cover = governing('coverage_ratio', '<=', check, report)
+  const front = governing('setback_front_m', '>=', check, report)
+  const side = governing('setback_side_m', '>=', check, report)
+  const rear = governing('setback_rear_m', '>=', check, report)
+  const park = governing('parking_per_unit', '>=', check, report)
+  const spaces = governing('parking_spaces', '>=', check, report)
   const units = project?.units_count ?? null
 
   const tiles: Tile[] = [
-    { key: 'h', label: 'أقصى ارتفاع', value: h, unit: 'م', cite: hGuide ? `${hGuide.properties.guide_name} · الغلاف المسموح` : null },
+    { key: 'h', label: 'أقصى ارتفاع', value: h, unit: 'م', cite: hGuide ? `${hGuide.properties.guide_name} · الغلاف المسموح`
+      : h != null && h === (floors.value ?? 0) * 4 ? 'تقدير: 4 م لكل دور' : null },
     { key: 'f', label: 'أقصى عدد أدوار', value: floors.value, unit: 'دور', cite: floors.cite, uncertain: floors.uncertain },
     { key: 'c', label: 'نسبة البناء', value: cover.value, unit: '٪', cite: cover.cite, uncertain: cover.uncertain },
     { key: 's', label: 'الارتداد الأمامي', value: front.value, unit: 'م', cite: front.cite, uncertain: front.uncertain,
       sub: `جانبي ${side.value == null ? '—' : `${fmt(side.value)} م`} · خلفي ${rear.value == null ? '—' : `${fmt(rear.value)} م`}` },
-    { key: 'p', label: 'مواقف مطلوبة', value: park.value != null && units != null ? park.value * units : park.value,
+    spaces.value != null ? { key: 'p', label: 'مواقف مطلوبة', value: spaces.value, unit: 'موقف', cite: spaces.cite, uncertain: spaces.uncertain }
+      : { key: 'p', label: 'مواقف مطلوبة', value: park.value != null && units != null ? park.value * units : park.value,
       unit: park.value != null && units != null ? 'موقف' : 'لكل وحدة', cite: park.cite, uncertain: park.uncertain,
       sub: park.value != null && units != null ? `${fmt(park.value)} لكل وحدة × ${fmt(units)} وحدات` : null },
   ]

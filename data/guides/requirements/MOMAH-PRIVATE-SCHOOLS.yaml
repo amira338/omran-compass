@@ -1,0 +1,58 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-PRIVATE-SCHOOLS
+requirements:
+  - metric: floors
+    value: 2
+    operator: "<="
+    when: "activity == 'school_kg'"
+    note: "الحضانة ورياض الأطفال: أرضي ودور أول يخصص للإدارة. ويسمح بالدور الأول للفصول إذا كان الصعود والنزول بمنحدر"
+    citation: {article: "4 - البند 4، جدول 4-3", page: 20, printed_page: 18}
+  - metric: floors
+    value: 3
+    operator: "<="
+    when: "activity == 'school_primary'"
+    note: "المدرسة الابتدائية: أرضي ودوران"
+    citation: {article: "4 - البند 4، جدول 4-3", page: 20, printed_page: 18}
+  - metric: floors
+    value: 4
+    operator: "<="
+    when: "activity in ('school_upper', 'school_complex')"
+    note: "المتوسطة والثانوية والمجمعات التعليمية: أرضي و3 أدوار، حتى لو كان نظام المنطقة أقل، مع معالجة الواجهات المطلة على الجيران"
+    citation: {article: "4 - البند 4، جدول 4-3", page: 20, printed_page: 18}
+  - metric: street_width_m
+    value: 12
+    operator: ">="
+    when: "activity == 'school_kg'"
+    note: "الحضانة ورياض الأطفال: شارع واحد"
+    exception: "عرض الشارع مطلوب للأراضي غير المخصصة مرفقاً تعليمياً. الأرض المخصصة للتعليم في المخطط المعتمد تتبع نظام البناء في المنطقة"
+    citation: {article: "4 - البند 2/ب، جدول 4-2", page: 19, printed_page: 17}
+  - metric: street_width_m
+    value: 20
+    operator: ">="
+    when: "activity in ('school_primary', 'school_upper')"
+    note: "المدارس الابتدائية والمتوسطة والثانوية: شارع مخصص للاستخدام التجاري"
+    exception: "عرض الشارع مطلوب للأراضي غير المخصصة مرفقاً تعليمياً. الأرض المخصصة للتعليم في المخطط المعتمد تتبع نظام البناء في المنطقة"
+    citation: {article: "4 - البند 2/ب، جدول 4-2", page: 19, printed_page: 17}
+  - metric: street_width_m
+    value: 30
+    operator: ">="
+    when: "activity == 'school_complex'"
+    note: "المجمعات التعليمية: شارعان، أحدهما تجاري لا يقل عن 30م والآخر لا يقل عن 12م"
+    exception: "عرض الشارع مطلوب للأراضي غير المخصصة مرفقاً تعليمياً. الأرض المخصصة للتعليم في المخطط المعتمد تتبع نظام البناء في المنطقة"
+    citation: {article: "4 - البند 2/ب، جدول 4-2", page: 19, printed_page: 17}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "مساحة الأرض تُحسب لكل طالب: من 3.5 إلى 5.25م² حسب المرحلة وفئة المدينة"
+    citation: {article: "4 - البند 2/أ، جدول 4-1", page: 19, printed_page: 17}
+  - text: "المواقف تُحسب بعدد الفصول وفئة المدينة: مثلاً في الفئة أ موقف لكل 3 فصول للروضة، وموقفان لكل فصل للابتدائي والمتوسط بنين، و4 مواقف لكل فصل للثانوي بنين، وموقف حافلة لكل 3 فصول"
+    citation: {article: "جدول 4-4", page: 21, printed_page: 19}
+  - text: "في المناطق التي ليس لها مخطط معتمد: الارتداد الأمامي خُمس عرض الشارع، من 3 إلى 6م، والجانبي والخلفي 3م على الأقل"
+    citation: {article: "4 - البند 5", page: 20, printed_page: 18}
+  - text: "المدارس الثانوية والمجمعات التعليمية تحتاج دراسة مرورية"
+    citation: {article: "4 - البند 3", page: 20, printed_page: 18}
+  - text: "أسوار المدرسة لا تقل عن 2.40م"
+    citation: {article: "4 - البند 9", page: 21, printed_page: 19}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "تكون الارتدادات ونسب البناء حسب أنظمة البناء المعتمدة في المنطقة"
+  citation: {article: "4 - البند 5", page: 20, printed_page: 18}

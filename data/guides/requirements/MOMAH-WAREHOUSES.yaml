@@ -1,0 +1,69 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-WAREHOUSES
+requirements:
+  - metric: parcel_area_m2
+    value: 400
+    operator: ">="
+    when: "activity == 'warehouse_s1'"
+    note: "خطورة متوسطة S1"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: parcel_area_m2
+    value: 300
+    operator: ">="
+    when: "activity == 'warehouse_s2'"
+    note: "خطورة منخفضة S2"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: setback_front_m
+    value: 6
+    operator: ">="
+    note: "للفئتين S1 وS2"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: setback_side_m
+    value: 3
+    operator: ">="
+    when: "activity == 'warehouse_s1'"
+    note: "خطورة متوسطة S1، ولا يسمح بالبناء على الصامت"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: setback_side_m
+    value: 3
+    operator: ">="
+    when: "activity == 'warehouse_s2'"
+    note: "خطورة منخفضة S2"
+    exception: "الدليل يسمح للمستودعات منخفضة الخطورة بالبناء على الصامت من جهتين"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: setback_rear_m
+    value: 3
+    operator: ">="
+    when: "activity == 'warehouse_s1'"
+    note: "خطورة متوسطة S1"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: setback_rear_m
+    value: 2
+    operator: ">="
+    when: "activity == 'warehouse_s2'"
+    note: "خطورة منخفضة S2"
+    exception: "الدليل يسمح للمستودعات منخفضة الخطورة بالبناء على الصامت من جهتين"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: height_m
+    value: 8
+    operator: ">="
+    note: "للفئتين S1 وS2"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: height_m
+    value: 24
+    operator: "<="
+    when: "activity == 'warehouse_s1'"
+    note: "خطورة متوسطة S1. لا تُحسب المداخن والهوائيات"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الموقع ضمن المناطق المخصصة للمستودعات أو المناطق الصناعية"
+    citation: {article: "3.2 - البند 1", page: 13, printed_page: 13}
+  - text: "موقف لكل 70م² من المكاتب الإدارية، وموقفان على الأقل"
+    citation: {article: "3.2 - البند 9", page: 13, printed_page: 13}
+  - text: "مواقف الشاحنات: 1 حتى 2000م²، و2 حتى 4000م²، و3 حتى 6000م²، و4 حتى 8000م²، و5 حتى 10000م²، ثم موقف لكل 10000م² إضافية"
+    citation: {article: "3.2، جدول 2", page: 14, printed_page: 14}
+  - text: "المستودعات المفتوحة: سور لا يقل عن 2.4م"
+    citation: {article: "3.2 - البند 6", page: 13, printed_page: 13}
+  - text: "الدليل يستثني المباني القائمة التي لها رخص معتمدة من اشتراطات المساحة والارتدادات"
+    citation: {article: "3.2", page: 14, printed_page: 14}

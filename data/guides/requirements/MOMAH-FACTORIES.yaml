@@ -1,0 +1,83 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-FACTORIES
+requirements:
+  - metric: street_width_m
+    value: 30
+    operator: ">="
+    when: "activity == 'factory_commercial'"
+    note: "شارع تجاري"
+    citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}
+  - metric: activity_area_m2
+    value: 300
+    operator: ">="
+    when: "activity == 'factory_commercial'"
+    note: "مساحة الموقع المخصص للنشاط الصناعي"
+    citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}
+  - metric: activity_area_m2
+    value: 600
+    operator: "<="
+    when: "activity == 'factory_commercial'"
+    note: "مساحة الموقع المخصص للنشاط الصناعي"
+    citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}
+  - metric: parcel_area_m2
+    value: 300
+    operator: ">="
+    when: "activity in ('factory_support', 'factory_plan')"
+    note: "مساحة الموقع"
+    citation: {article: "3.1، جدول 2", page: 13, printed_page: 13}
+  - metric: height_m
+    value: 6
+    operator: ">="
+    when: "activity in ('factory_support', 'factory_plan')"
+    citation: {article: "3.1، جدول 2", page: 13, printed_page: 13}
+  - metric: height_m
+    value: 20
+    operator: "<="
+    when: "activity in ('factory_support', 'factory_plan')"
+    note: "لا تُحسب المداخن والهوائيات"
+    exception: "الدليل يجيز ارتفاعاً أكبر بموافقة خاصة من الجهة المشرفة على الموقع"
+    citation: {article: "3.1، جدول 2", page: 13, printed_page: 13}
+  - metric: setback_front_m
+    value: 8
+    operator: ">="
+    when: "activity == 'factory_support'"
+    note: "مناطق الخدمات المساندة. المباني المتلاصقة تُحسب ارتداداتها ككتلة واحدة"
+    citation: {article: "3.1، جدول 2", page: 13, printed_page: 13}
+  - metric: setback_side_m
+    value: 4
+    operator: ">="
+    when: "activity == 'factory_support'"
+    note: "مناطق الخدمات المساندة. المباني المتلاصقة تُحسب ارتداداتها ككتلة واحدة"
+    citation: {article: "3.1، جدول 2", page: 13, printed_page: 13}
+  - metric: setback_rear_m
+    value: 4
+    operator: ">="
+    when: "activity == 'factory_support'"
+    note: "مناطق الخدمات المساندة. المباني المتلاصقة تُحسب ارتداداتها ككتلة واحدة"
+    citation: {article: "3.1، جدول 2", page: 13, printed_page: 13}
+  - metric: setback_front_m
+    value: 13
+    operator: ">="
+    when: "activity == 'factory_plan'"
+    note: "المخططات المعتمدة للمصانع. المباني المتلاصقة تُحسب ارتداداتها ككتلة واحدة"
+    citation: {article: "3.1، جدول 2", page: 13, printed_page: 13}
+  - metric: setback_side_m
+    value: 6
+    operator: ">="
+    when: "activity == 'factory_plan'"
+    note: "المخططات المعتمدة للمصانع. المباني المتلاصقة تُحسب ارتداداتها ككتلة واحدة"
+    citation: {article: "3.1، جدول 2", page: 13, printed_page: 13}
+  - metric: setback_rear_m
+    value: 6
+    operator: ">="
+    when: "activity == 'factory_plan'"
+    note: "المخططات المعتمدة للمصانع. المباني المتلاصقة تُحسب ارتداداتها ككتلة واحدة"
+    citation: {article: "3.1، جدول 2", page: 13, printed_page: 13}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المصنع في الموقع التجاري يشغل كامل واجهة الدور الأرضي للمبنى القائم، أو كامل المبنى المستقل من دور واحد"
+    citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك المواقف لنظام البناء المعتمد في المنطقة، وكذلك ارتدادات وارتفاع المصنع في الموقع التجاري"
+  citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}

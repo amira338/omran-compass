@@ -1,0 +1,13 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-MALLS-2024
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المحل داخل المجمع التجاري: 24م² على الأقل، وواجهته 4م على الأقل"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 12, printed_page: 12}
+  - text: "الأكشاك: 6م² في المجمع التجاري، و4م² في السوق الشعبي. والمحل داخل السوق الشعبي 4م² على الأقل"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 12, printed_page: 12}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع والمساحة", page: 12, printed_page: 12}

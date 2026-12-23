@@ -1,0 +1,47 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: RCRC-WH-T3.3-AHMADIYA
+requirements:
+  - metric: parcel_area_m2
+    value: 300
+    operator: ">="
+    when: "units_count == 1"
+    applies_to: [residential]
+    note: "فيلا من وحدة واحدة"
+    citation: {article: "ضوابط التجزئة - الفلل", page: 5, printed_page: 5}
+  - metric: parcel_area_m2
+    value: 400
+    operator: ">="
+    when: "units_count == 2"
+    applies_to: [residential]
+    note: "وحدتان متلاصقتان، 200م² لكل وحدة"
+    citation: {article: "ضوابط التجزئة - الدوبلكس", page: 5, printed_page: 5}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "parcel_area_m2 <= 550"
+    applies_to: [residential]
+    note: "أرض 550م² أو أقل"
+    citation: {article: "الأحكام العامة - مواقف السيارات", page: 8, printed_page: 8}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    when: "parcel_area_m2 > 550"
+    applies_to: [residential]
+    note: "أرض أكبر من 550م²"
+    citation: {article: "الأحكام العامة - مواقف السيارات", page: 8, printed_page: 8}
+  - metric: ground_floor_level_m
+    value: 0.45
+    operator: "<="
+    applies_to: [residential]
+    note: "ارتفاع المبنى عن منسوب الرصيف الخارجي"
+    citation: {article: "ضوابط الارتفاعات", page: 7, printed_page: 7}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "عرض الأرض على الشارع الرئيسي: 12م على الأقل للفيلا، و20م للدوبلكس"
+    citation: {article: "ضوابط التجزئة", page: 5, printed_page: 5}
+  - text: "يُمنع بناء أكثر من فيلتين متلاصقتين، ويُمنع فرز الفيلا أو أدوارها"
+    citation: {article: "ضوابط التجزئة", page: 5, printed_page: 5}
+  - text: "ارتفاع الحوش عن الرصيف 0.15م بحد أقصى، ودروة السطح 1.8م"
+    citation: {article: "ضوابط الارتفاعات", page: 7, printed_page: 7}
+  - text: "الكتلة المصمتة في واجهات الفلل من 50% إلى 55%، والباقي مفرغ بعمق 1م على الأقل"
+    citation: {article: "الأحكام العامة - الكتلة المصمتة والمفرغة", page: 9, printed_page: 9}

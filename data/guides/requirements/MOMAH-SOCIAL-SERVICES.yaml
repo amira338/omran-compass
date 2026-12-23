@@ -1,0 +1,91 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-SOCIAL-SERVICES
+requirements:
+  - metric: activity_area_m2
+    value: 300
+    operator: ">="
+    when: "activity == 'child_care'"
+    note: "مركز ضيافة الأطفال في مبنى مستقل، من مسطح البناء"
+    exception: "المركز المنزلي أو الملحق بمقر عمل يكفيه 50م²"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 13, printed_page: 13}
+  - metric: activity_area_m2
+    value: 50
+    operator: ">="
+    when: "activity == 'child_care'"
+    note: "مركز الضيافة المنزلي أو الملحق بمقر عمل"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 13, printed_page: 13}
+  - metric: activity_area_m2
+    value: 800
+    operator: ">="
+    when: "activity == 'elder_club'"
+    note: "النادي الاجتماعي لكبار السن، من مسطح البناء"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 13, printed_page: 13}
+  - metric: activity_area_m2
+    value: 600
+    operator: ">="
+    when: "activity == 'day_care'"
+    note: "دور كامل في مبنى تجاري بمدخل مستقل"
+    exception: "الدليل يكتفي بـ 500م² للمبنى المستقل من دورين فأكثر"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 14, printed_page: 14}
+  - metric: activity_area_m2
+    value: 500
+    operator: ">="
+    when: "activity == 'day_care'"
+    note: "مبنى مستقل من دورين فأكثر"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 14, printed_page: 14}
+  - metric: activity_area_m2
+    value: 100
+    operator: ">="
+    when: "activity == 'family_guidance'"
+    note: "مراكز الإرشاد الأسري والرعاية المنزلية ومراكز البحوث الاجتماعية"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 14, printed_page: 14}
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 50)"
+    operator: ">="
+    when: "activity == 'child_care'"
+    applies_to: [commercial]
+    note: "موقف لكل 50م² من مسطح البناء"
+    exception: "لا تنطبق المواقف على المركز المنزلي أو الملحق بمقر عمل"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 13, printed_page: 13}
+  - metric: parking_spaces
+    value_expr: "ceil(activity_area_m2 / 50)"
+    operator: ">="
+    when: "activity == 'child_care'"
+    applies_to: [mixed]
+    note: "موقف لكل 50م² من مسطح البناء، محسوبة على مساحة النشاط"
+    exception: "لا تنطبق المواقف على المركز المنزلي أو الملحق بمقر عمل"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 13, printed_page: 13}
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 50)"
+    operator: ">="
+    when: "activity == 'elder_club'"
+    applies_to: [commercial]
+    note: "موقف لكل 50م² من مسطح البناء"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 13, printed_page: 13}
+  - metric: parking_spaces
+    value_expr: "ceil(activity_area_m2 / 50)"
+    operator: ">="
+    when: "activity == 'elder_club'"
+    applies_to: [mixed]
+    note: "موقف لكل 50م² من مسطح البناء، محسوبة على مساحة النشاط"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 13, printed_page: 13}
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 50)"
+    operator: ">="
+    when: "activity in ('day_care', 'family_guidance')"
+    applies_to: [commercial]
+    note: "موقف لكل 50م² من مسطح البناء"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 14, printed_page: 14}
+  - metric: parking_spaces
+    value_expr: "ceil(activity_area_m2 / 50)"
+    operator: ">="
+    when: "activity in ('day_care', 'family_guidance')"
+    applies_to: [mixed]
+    note: "موقف لكل 50م² من مسطح البناء، محسوبة على مساحة النشاط"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 14, printed_page: 14}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "مراكز ضيافة الأطفال تبعد 500م عن أقرب روضة أو حضانة إذا كانت داخل حي سكني، و50م عن محطات الوقود ومحلات الغاز"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 13, printed_page: 13}
+  - text: "مراكز الإيواء والإقامة لذوي الإعاقة وكبار السن: 20م² لكل فرد وموقف لكل 50م²، في مبنى مستقل"
+    citation: {article: "3.4 متطلبات مباني الخدمات الاجتماعية", page: 14, printed_page: 14}

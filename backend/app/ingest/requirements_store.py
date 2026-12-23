@@ -5,16 +5,18 @@ project inputs: `value_expr` (e.g. "max(street_width_m / 5, 3)") and `when` (e.g
 Expressions are evaluated with a whitelist of AST nodes, no builtins.
 """
 import ast
+import math
 
 import yaml
 
 from app.core.config import settings
 from app.core.schemas import Citation, Guide, ProjectType, Requirement
+from app.ingest.activities import kind_of
 
 _ALLOWED = (ast.Expression, ast.BoolOp, ast.BinOp, ast.UnaryOp, ast.Compare, ast.Call, ast.Name, ast.Load,
             ast.Constant, ast.And, ast.Or, ast.Not, ast.Add, ast.Sub, ast.Mult, ast.Div, ast.USub,
-            ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Eq, ast.NotEq, ast.IfExp)
-_FUNCS = {"max": max, "min": min}
+            ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Eq, ast.NotEq, ast.In, ast.NotIn, ast.Tuple, ast.IfExp)
+_FUNCS = {"max": max, "min": min, "ceil": math.ceil}
 
 
 class MissingInput(Exception):
@@ -23,7 +25,24 @@ class MissingInput(Exception):
 
 
 def evaluate(expr: str, inputs: dict):
-    tree = ast.parse(expr, mode="eval")
+    """The expression's value. MissingInput when it needs an input nobody gave, except where the known part of an
+    and/or already settles it («villa and street < 30» is false for a flat building, whatever the street)."""
+    return _evaluate(ast.parse(expr, mode="eval"), expr, inputs)
+
+
+def _evaluate(tree: ast.Expression, expr: str, inputs: dict):
+    if isinstance(tree.body, ast.BoolOp):
+        settles = isinstance(tree.body.op, ast.Or)
+        missing = set()
+        for part in tree.body.values:
+            try:
+                if bool(_evaluate(ast.Expression(part), expr, inputs)) is settles:
+                    return settles
+            except MissingInput as e:
+                missing |= e.names
+        if missing:
+            raise MissingInput(missing)
+        return not settles
     names = set()
     for node in ast.walk(tree):
         if not isinstance(node, _ALLOWED):
@@ -39,7 +58,32 @@ def evaluate(expr: str, inputs: dict):
 
 
 INPUT_LABELS = {"street_width_m": "عرض الشارع", "unit_area_m2": "مساحة الوحدة السكنية", "has_courtyard": "وجود فناء داخلي",
-                "floors": "عدد أدوار المبنى"}
+                "floors": "عدد أدوار المبنى", "building_type": "نوع المبنى (فيلا أو عمارة)", "activity": "نوع النشاط", "activity_kind": "نوع النشاط",
+                "parcel_area_m2": "مساحة الأرض", "total_floor_area_m2": "إجمالي مسطحات البناء",
+                "units_count": "عدد الوحدات", "activity_area_m2": "مساحة النشاط"}
+
+
+def rule_inputs(project_type: ProjectType, *, parcel_area_m2: float | None = None, **given) -> dict:
+    """Every input the tables' conditions may read, from what the user gave. One value is derived: the building
+    type of a residential project, only where the ministry guide's own definitions settle it (3-1: a villa has at
+    most two floors; 3-2: a block of flats has more than two floors and at least three units). Otherwise it stays
+    unknown and the requirements that depend on it say so."""
+    out = {k: given.get(k) for k in INPUT_LABELS}
+    out["parcel_area_m2"] = parcel_area_m2
+    floors, units = out["floors"], out["units_count"]
+    if project_type == ProjectType.mixed:
+        out["building_type"] = "apartment"  # 3-3, 3-4: flats over shops or offices are blocks of flats
+    elif project_type == ProjectType.commercial:
+        out["building_type"] = None
+    elif out["building_type"] is None and floors and units:
+        if floors > 2 and units >= 3:
+            out["building_type"] = "apartment"
+        elif floors <= 2 and units == 1:
+            out["building_type"] = "villa"
+    if project_type == ProjectType.residential:
+        out["activity"] = None
+    out["activity_kind"] = kind_of(out["activity"])
+    return out
 
 
 def requirements_for(guide: Guide, project_type: ProjectType, inputs: dict) -> tuple[list[Requirement], list[str]]:
@@ -49,13 +93,18 @@ def requirements_for(guide: Guide, project_type: ProjectType, inputs: dict) -> t
         return [], [f"{guide.name} ({guide.version}): لا يوجد جدول اشتراطات موثق بعد."]
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     out, audit = [], []
+    if guide.effective_date is None:
+        audit.append(f"{guide.name} ({guide.version}): تاريخ السريان غير مذكور في الدليل نفسه؛ استُخدم لأنه أحدث نسخة منشورة.")
+    if data.get("refers"):  # what the guide leaves to the building rules of the area, in its own words
+        c = data["refers"]["citation"]
+        audit.append(f"{guide.short_name or guide.name}: {data['refers']['text']} ({c['article']}، ص{c.get('printed_page', c['page'])})")
     for rec in data.get("requirements", []):
         if project_type.value not in rec.get("applies_to", [pt.value for pt in ProjectType]):
             continue
         cit = Citation(guide_id=guide.guide_id, guide_name=guide.name, short_name=guide.short_name, **rec["citation"])
         cond = " و ".join(c for c in (rec.get("when"), rec.get("value_expr")) if c) or None
         base = dict(metric=rec["metric"], operator=rec.get("operator"), scope=guide.scope,
-                    issuing_authority=guide.issuing_authority, note=rec.get("note"), citation=cit,
+                    issuing_authority=guide.issuing_authority, note=rec.get("note"), exception=rec.get("exception"), citation=cit,
                     version=guide.version, applies_to=rec.get("applies_to"), condition=cond)
         try:
             if rec.get("when") and not evaluate(rec["when"], inputs):

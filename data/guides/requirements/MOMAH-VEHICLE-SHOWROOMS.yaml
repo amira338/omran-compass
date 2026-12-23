@@ -1,0 +1,16 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-VEHICLE-SHOWROOMS
+requirements:
+  - metric: activity_area_m2
+    value: 300
+    operator: ">="
+    note: "المعارض المفتوحة"
+    citation: {article: "3.1", page: 11, printed_page: 11}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المعارض المغلقة: 8م² على الأقل لكل مركبة، ومسافة 2م على الأقل بين المركبات"
+    citation: {article: "3.1", page: 11, printed_page: 11}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات والارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1", page: 11, printed_page: 11}

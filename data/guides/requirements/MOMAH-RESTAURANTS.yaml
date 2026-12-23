@@ -1,0 +1,27 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-RESTAURANTS
+requirements:
+  - metric: activity_area_m2
+    value: 16
+    operator: ">="
+    when: "activity in ('restaurant', 'drivethru')"
+    note: "الحد الأدنى لمساحة الموقع"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 15, printed_page: 15}
+  - metric: activity_area_m2
+    value: 50
+    operator: ">="
+    when: "activity == 'cloud_kitchen'"
+    note: "المجمع كاملاً، و16م² لكل مطبخ داخله"
+    citation: {article: "3.2 متطلبات الموقع والمساحة للمطابخ السحابية", page: 16, printed_page: 16}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الأكشاك: 4م² على الأقل داخل المجمعات والمباني، و10م² في الأراضي التجارية أو المختلطة، ولا يزيد ارتفاعها على 4م"
+    citation: {article: "3.3 متطلبات الموقع والمساحة للأكشاك الغذائية", page: 17, printed_page: 17}
+  - text: "المبنى المستقل المجاور للسكن: سور لا يقل عن 2.4م من جهة الجار السكني"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 15, printed_page: 15}
+  - text: "مجمع المطابخ السحابية يبعد 50م عن تقاطعات الشوارع التجارية والرئيسية"
+    citation: {article: "3.2 متطلبات الموقع والمساحة للمطابخ السحابية", page: 16, printed_page: 16}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع والمساحة", page: 15, printed_page: 15}

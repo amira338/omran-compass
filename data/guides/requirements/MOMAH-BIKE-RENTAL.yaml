@@ -1,0 +1,7 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-BIKE-RENTAL
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المحل داخل مبنى قائم 16م² على الأقل. والكشك من 6 إلى 16م²، وارتفاعه 4م"
+    citation: {article: "3.1", page: 10, printed_page: 10}

@@ -1,0 +1,128 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: SBD-T4.1-v1.3
+requirements:
+  - metric: floors
+    value: 3
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "الحد الأقصى 3 أدوار"
+    citation: {article: "الارتفاعات", page: 6, printed_page: 6}
+  - metric: floors
+    value: 2
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "الحد الأدنى للارتفاع: دوران"
+    citation: {article: "الارتفاعات", page: 6, printed_page: 6}
+  - metric: coverage_ratio
+    value: 70
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "من 50% إلى 70%"
+    citation: {article: "الارتدادات - نسبة تغطية البناء في قطعة الأرض", page: 7, printed_page: 7}
+  - metric: coverage_ratio
+    value: 50
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "من 50% إلى 70%"
+    citation: {article: "الارتدادات - نسبة تغطية البناء في قطعة الأرض", page: 7, printed_page: 7}
+  - metric: setback_front_m
+    value: null
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "صفر لجزء من 35% إلى 65% من طول الواجهة و2م للباقي، فلا يُختصر في رقم واحد"
+    citation: {article: "الارتدادات - الدور الأرضي", page: 7, printed_page: 7}
+  - metric: setback_side_m
+    value: null
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "صفر من جهة الجنوب أو الغرب، و3م من جهة الشمال أو الشرق"
+    citation: {article: "الارتدادات - الدور الأرضي", page: 7, printed_page: 7}
+  - metric: setback_rear_m
+    value: 4
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "الدور الأرضي، وتزيد في الأدوار العلوية"
+    citation: {article: "الارتدادات - الدور الأرضي", page: 7, printed_page: 7}
+  - metric: parcel_area_m2
+    value: 600
+    operator: ">="
+    when: "units_count >= 3"
+    applies_to: [residential, commercial, mixed]
+    note: "أقل أبعاد لقطعة الأرض 20×30م (21×30م للتاون هاوس)"
+    exception: "الدليل يجيز الأراضي الأصغر بموافقة مشروطة من مؤسسة المسار الرياضي"
+    citation: {article: "أنماط التطوير", page: 6, printed_page: 6}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "units_count == 1 and parcel_area_m2 <= 400"
+    applies_to: [residential]
+    note: "وحدة واحدة على أرض 400م² أو أقل"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 9, printed_page: 9}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    when: "units_count == 1 and parcel_area_m2 > 400"
+    applies_to: [residential]
+    note: "وحدة واحدة على أرض أكبر من 400م²"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 9, printed_page: 9}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "units_count >= 2"
+    applies_to: [residential, mixed]
+    note: "الوحدات المتعددة: موقف لكل وحدة"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 9, printed_page: 9}
+  - metric: parking_spaces
+    value_expr: "units_count"
+    operator: ">="
+    when: "activity_kind == 'hotel'"
+    applies_to: [commercial]
+    note: "الفنادق: موقف لكل غرفة. اكتب عدد الغرف في خانة عدد الوحدات"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 9, printed_page: 9}
+  - metric: parking_spaces
+    value: null
+    operator: ">="
+    when: "activity_kind == 'hotel'"
+    applies_to: [mixed]
+    note: "الفنادق: موقف لكل غرفة. في المشروع المختلط يُجمع مع مواقف الشقق"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 9, printed_page: 9}
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 43)"
+    operator: ">="
+    when: "activity_kind == 'office'"
+    applies_to: [commercial]
+    note: "المكاتب: موقف لكل 43م² من المسطحات"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 9, printed_page: 9}
+  - metric: parking_spaces
+    value_expr: "ceil(units_count + activity_area_m2 / 43)"
+    operator: ">="
+    when: "activity_kind == 'office'"
+    applies_to: [mixed]
+    note: "المكاتب: موقف لكل 43م² من مساحة النشاط، مع مواقف الشقق"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 9, printed_page: 9}
+  - metric: parking_spaces
+    value_expr: "ceil(3 * total_floor_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind not in ('hotel', 'office')"
+    applies_to: [commercial]
+    note: "الاستخدامات الأخرى: 3 مواقف لكل 100م² من المسطحات"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 9, printed_page: 9}
+  - metric: parking_spaces
+    value_expr: "ceil(units_count + 3 * activity_area_m2 / 100)"
+    operator: ">="
+    when: "activity_kind not in ('hotel', 'office')"
+    applies_to: [mixed]
+    note: "الاستخدامات الأخرى: 3 مواقف لكل 100م² من مساحة النشاط، مع مواقف الشقق"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 9, printed_page: 9}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الفراغات المفتوحة لا تقل عن 35% من الأرض"
+    citation: {article: "الارتدادات - اشتراطات الفراغات المفتوحة", page: 7, printed_page: 7}
+  - text: "ارتفاع الدور 4م"
+    citation: {article: "الارتفاعات", page: 6, printed_page: 6}
+  - text: "المكاتب والفنادق استخدامات مشروطة بموافقة مؤسسة المسار الرياضي"
+    citation: {article: "الاستخدامات", page: 6, printed_page: 6}
+  - text: "التاون هاوس: من 3 إلى 7 وحدات، وعرض الوحدة من 6 إلى 10م. وعرض الوحدة في الوحدتين المتلاصقتين لا يقل عن 10م"
+    citation: {article: "أنماط التطوير", page: 6, printed_page: 6}
+  - text: "الدور الثاني: لا يزيد على 50% من نسبة التغطية، ويرتد 4م من الأمام و7.5م على الأقل من الخلف و3م من الجانب"
+    citation: {article: "الارتدادات - الدور الثاني", page: 7, printed_page: 7}

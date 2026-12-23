@@ -1,0 +1,1316 @@
+{
+ "MOMAH-SIGNS-RIYADH": {
+  "ok": true,
+  "file": "MOMAH-SIGNS-RIYADH.pdf",
+  "size_mb": 18.2,
+  "sha256": "e2b6a5b1bda26488d6150e8275068994a03032d30817d1337c54edc11c7a948f",
+  "pages": 213
+ },
+ "MOMAH-NONFOOD-OUTLETS": {
+  "ok": true,
+  "file": "MOMAH-NONFOOD-OUTLETS.pdf",
+  "size_mb": 4.7,
+  "sha256": "53f5f22feaa158b724422b50aff2f381b8442b8731dd9e09341eac308b10b337",
+  "pages": 36
+ },
+ "MOMAH-CARSHADE-2025": {
+  "ok": true,
+  "file": "MOMAH-CARSHADE-2025.pdf",
+  "size_mb": 2.9,
+  "sha256": "02f27b8c0d79f3107c57c471d5305434b1caecd6fa7fd8977c215403697228b9",
+  "pages": 28
+ },
+ "MOMAH-RESTAURANTS-LUX": {
+  "ok": true,
+  "file": "MOMAH-RESTAURANTS-LUX.pdf",
+  "size_mb": 3.6,
+  "sha256": "f7405f3e66ffad340fcb412331e03d4cf58dfef1c1847c38fa939435a327adae",
+  "pages": 63
+ },
+ "MOMAH-ZOO": {
+  "ok": true,
+  "file": "MOMAH-ZOO.pdf",
+  "size_mb": 4.0,
+  "sha256": "45d594b4716ac81b0f4896b290469fd13c3d8d7d8530ec41acf70986d11d022f",
+  "pages": 29
+ },
+ "MOMAH-TRAINING": {
+  "ok": true,
+  "file": "MOMAH-TRAINING.pdf",
+  "size_mb": 4.5,
+  "sha256": "c8ac73dca69421578f426bc839c4e916c1fb831b4a7764b08ab9c299e0ebc6c1",
+  "pages": 34
+ },
+ "MOMAH-NURSERIES": {
+  "ok": true,
+  "file": "MOMAH-NURSERIES.pdf",
+  "size_mb": 3.8,
+  "sha256": "9e82397733e9fc3a187e00c178f1e7b3c02fa48e37bb0d30743936fef6178f47",
+  "pages": 27
+ },
+ "MOMAH-WATER-SERVICES": {
+  "ok": true,
+  "file": "MOMAH-WATER-SERVICES.pdf",
+  "size_mb": 3.9,
+  "sha256": "82d296a4fd9e2f5dffe30071934519dbb68b0df749b1e4208a622d1bb6cc280c",
+  "pages": 29
+ },
+ "MOMAH-VEHICLE-RENTAL": {
+  "ok": true,
+  "file": "MOMAH-VEHICLE-RENTAL.pdf",
+  "size_mb": 4.7,
+  "sha256": "5d2b646576924d1aff340157077f01d216bf7c21eb5f703c16a7fc4d16f5ac16",
+  "pages": 38
+ },
+ "MOMAH-RESTAURANTS": {
+  "ok": true,
+  "file": "MOMAH-RESTAURANTS.pdf",
+  "size_mb": 3.7,
+  "sha256": "d2dcc54e24c12610fc4b3ddbf16ed1952ecf55c510f5bd5b080b4780cfb87af0",
+  "pages": 64
+ },
+ "MOMAH-FOOD-LABS": {
+  "ok": true,
+  "file": "MOMAH-FOOD-LABS.pdf",
+  "size_mb": 4.4,
+  "sha256": "ea80ea7a75c6a264d7c44674c1a01170329add7deddc1e056417a6962b8f797c",
+  "pages": 34
+ },
+ "MOMAH-SCRAPYARDS": {
+  "ok": true,
+  "file": "MOMAH-SCRAPYARDS.pdf",
+  "size_mb": 5.5,
+  "sha256": "48c7cf90bb1a0f56f2ea7c4f8dc002a6a9da946688b9aa1c22228b7a9a6655f4",
+  "pages": 42
+ },
+ "MOMAH-FACTORIES": {
+  "ok": true,
+  "file": "MOMAH-FACTORIES.pdf",
+  "size_mb": 4.5,
+  "sha256": "36ef2dfb3d24f8bea0fe86fcc2d13b0b1bef8fb8645d942936d493552221a7a3",
+  "pages": 34
+ },
+ "MOMAH-TOBACCO-SHOPS": {
+  "ok": true,
+  "file": "MOMAH-TOBACCO-SHOPS.pdf",
+  "size_mb": 4.0,
+  "sha256": "22e76c215283aa2748a3fcbc0971b99cc0b939c6871e622abad1b4435a1964cf",
+  "pages": 31
+ },
+ "MOMAH-VEHICLE-REPAIR": {
+  "ok": true,
+  "file": "MOMAH-VEHICLE-REPAIR.pdf",
+  "size_mb": 5.0,
+  "sha256": "dd1caa31f749e4f16e26c13d1d2378da78cf7b2e8403a43f543ce65ff14b4f05",
+  "pages": 43
+ },
+ "MOMAH-BILLBOARDS": {
+  "ok": true,
+  "file": "MOMAH-BILLBOARDS.pdf",
+  "size_mb": 5.4,
+  "sha256": "dbd72484986823471286176e68687030e476bd753bbc1314f49bb9b48a95255a",
+  "pages": 39
+ },
+ "MOMAH-PRIVATE-HEALTH": {
+  "ok": true,
+  "file": "MOMAH-PRIVATE-HEALTH.pdf",
+  "size_mb": 4.6,
+  "sha256": "7d0be166b513965628287e9d19f52711afa47fa487b48259f05616c0b66e8aea",
+  "pages": 37
+ },
+ "MOMAH-HOME-DELIVERY": {
+  "ok": true,
+  "file": "MOMAH-HOME-DELIVERY.pdf",
+  "size_mb": 1.3,
+  "sha256": "6b2a779b7693760e96d2e45632ef311e8657b9f7c0c814f42c774cf066f304fc",
+  "pages": 21
+ },
+ "MOMAH-SELF-SERVICE": {
+  "ok": true,
+  "file": "MOMAH-SELF-SERVICE.pdf",
+  "size_mb": 6.7,
+  "sha256": "2d8cb2e86ed2b6a288361c0325abdc9396341f871831613044568dca969a822b",
+  "pages": 26
+ },
+ "MOMAH-SELF-SERVICE-2024": {
+  "ok": true,
+  "file": "MOMAH-SELF-SERVICE-2024.pdf",
+  "size_mb": 6.7,
+  "sha256": "2d8cb2e86ed2b6a288361c0325abdc9396341f871831613044568dca969a822b",
+  "pages": 26
+ },
+ "MOMAH-VEHICLE-SHOWROOMS": {
+  "ok": true,
+  "file": "MOMAH-VEHICLE-SHOWROOMS.pdf",
+  "size_mb": 4.5,
+  "sha256": "b7eca37419ddb577a4b48488eb35a4b91ee1173784444697d2accd010573d613",
+  "pages": 33
+ },
+ "MOMAH-VEHICLE-PARKING": {
+  "ok": true,
+  "file": "MOMAH-VEHICLE-PARKING.pdf",
+  "size_mb": 4.5,
+  "sha256": "8961e6013b55694359185b56a74ae1a310f321560b049db89434f38fc5128c84",
+  "pages": 24
+ },
+ "MOMAH-PRO-WORKSHOPS": {
+  "ok": true,
+  "file": "MOMAH-PRO-WORKSHOPS.pdf",
+  "size_mb": 3.5,
+  "sha256": "ab4fe35c409846511480bcd517b38252dc35436c407f1b73024672abcc5c8d8a",
+  "pages": 38
+ },
+ "MOMAH-CULTURAL": {
+  "ok": true,
+  "file": "MOMAH-CULTURAL.pdf",
+  "size_mb": 4.7,
+  "sha256": "5d79d3af27dbf2b57c55d47e95d7c1e9e3126ca0da6aa87dc2a10a9288386627",
+  "pages": 38
+ },
+ "MOMAH-LAUNDRIES": {
+  "ok": true,
+  "file": "MOMAH-LAUNDRIES.pdf",
+  "size_mb": 4.6,
+  "sha256": "e15ea75b1599c4ab31f9e072a4599489146fc492111fc955f09014bcccf80ad9",
+  "pages": 37
+ },
+ "MOMAH-SOCIAL-SERVICES": {
+  "ok": true,
+  "file": "MOMAH-SOCIAL-SERVICES.pdf",
+  "size_mb": 2.3,
+  "sha256": "58f2f4814cb82250acc4fabf5fbe2792f07aebe67b7652e812ed73c9011901b3",
+  "pages": 32
+ },
+ "MOMAH-BIKE-RENTAL": {
+  "ok": true,
+  "file": "MOMAH-BIKE-RENTAL.pdf",
+  "size_mb": 4.8,
+  "sha256": "4a9fc14e611170d35060d282d301de3ab9fed25c402ff63c2536db9386a3ad30",
+  "pages": 33
+ },
+ "MOMAH-RECREATION": {
+  "ok": true,
+  "file": "MOMAH-RECREATION.pdf",
+  "size_mb": 4.6,
+  "sha256": "7963f5fa0ed055c73ebe21e4482669faa20dbc39f02219c5624efb8d4ceccad1",
+  "pages": 34
+ },
+ "MOMAH-SOLAR": {
+  "ok": true,
+  "file": "MOMAH-SOLAR.pdf",
+  "size_mb": 1.8,
+  "sha256": "8511831c2ae51e5bbfc355fe0d2d2669e6f282176f0c433c12a1ce33ea21cd46",
+  "pages": 32
+ },
+ "MOMAH-WAREHOUSES": {
+  "ok": true,
+  "file": "MOMAH-WAREHOUSES.pdf",
+  "size_mb": 5.1,
+  "sha256": "b9a0ad175cc1fcdf432d1cbffbca3507e14e52ba4902b06e63b42d384a5e8d64",
+  "pages": 39
+ },
+ "MOMAH-TRANSPORT-CENTERS": {
+  "ok": true,
+  "file": "MOMAH-TRANSPORT-CENTERS.pdf",
+  "size_mb": 4.4,
+  "sha256": "7511d657762170d2b78b6806306307da73b114b26243c94a39676c686fde568d",
+  "pages": 40
+ },
+ "MOMAH-EVENT-HALLS": {
+  "ok": true,
+  "file": "MOMAH-EVENT-HALLS.pdf",
+  "size_mb": 4.8,
+  "sha256": "e1fd8d0edcb5588f48ff3a21856e5bf509098f79ccdc5b527e3f9904003e9bcd",
+  "pages": 36
+ },
+ "MOMAH-SPARE-PARTS": {
+  "ok": true,
+  "file": "MOMAH-SPARE-PARTS.pdf",
+  "size_mb": 4.0,
+  "sha256": "d721977d3ff6638dfbf578b3107290c7a3d62b28f034ee9a199100ec3cd69abf",
+  "pages": 35
+ },
+ "MOMAH-GROCERY": {
+  "ok": true,
+  "file": "MOMAH-GROCERY.pdf",
+  "size_mb": 2.7,
+  "sha256": "519bf11d9bb3651414bbfd1852fd1f6390436beb4b09eecc8f856ef99f0f7acb",
+  "pages": 52
+ },
+ "MOMAH-TAILORING": {
+  "ok": true,
+  "file": "MOMAH-TAILORING.pdf",
+  "size_mb": 3.7,
+  "sha256": "85792da9206549e6ddd0bca73fb0bbad35c645764aa99940e0b59484a9aab1c3",
+  "pages": 35
+ },
+ "MOMAH-BUILDING-MATERIALS": {
+  "ok": true,
+  "file": "MOMAH-BUILDING-MATERIALS.pdf",
+  "size_mb": 4.8,
+  "sha256": "5f5de1a14b0fb4893889ea4de501355c9632440291798a6b7c4ed1cdf476852f",
+  "pages": 39
+ },
+ "MOMAH-BUILDING-MATERIALS-2021": {
+  "ok": true,
+  "file": "MOMAH-BUILDING-MATERIALS-2021.pdf",
+  "size_mb": 1.2,
+  "sha256": "2f9fd1b4ee95d10ec95579e4df1f5bd8457030039f27e62c3751529be4904db6",
+  "pages": 34
+ },
+ "MOMAH-SPORTS": {
+  "ok": true,
+  "file": "MOMAH-SPORTS.pdf",
+  "size_mb": 4.6,
+  "sha256": "7bb14c11e606b7dc05c97d93e3aabb827d26da1a93e09a112e01d9acc3b64a12",
+  "pages": 32
+ },
+ "MOMAH-PAID-PARKING": {
+  "ok": true,
+  "file": "MOMAH-PAID-PARKING.pdf",
+  "size_mb": 18.9,
+  "sha256": "bba6c88af894a0c782ad9c2268078f1e0bff9d99c5f0d5963646a38fc7a84be2",
+  "pages": 14
+ },
+ "MOMAH-TOBACCO-SERVING": {
+  "ok": true,
+  "file": "MOMAH-TOBACCO-SERVING.pdf",
+  "size_mb": 3.9,
+  "sha256": "eddc6e1449a5eb5ce887131387137d0950e94a4456cfa72ce7906d1cef2c48b9",
+  "pages": 32
+ },
+ "MOMAH-EQUIP-LABS": {
+  "ok": true,
+  "file": "MOMAH-EQUIP-LABS.pdf",
+  "size_mb": 3.6,
+  "sha256": "d60af80131b12651d3977b260c907f933f10ce2ded1ada6d4c94f31b033b551d",
+  "pages": 26
+ },
+ "MOMAH-MATERIAL-LABS": {
+  "ok": true,
+  "file": "MOMAH-MATERIAL-LABS.pdf",
+  "size_mb": 3.6,
+  "sha256": "9eb601d9775ca2daf2aaf863f94c867d0557ab36572a38f303cff8e1c5a403bf",
+  "pages": 26
+ },
+ "MOMAH-COSMETIC-LABS": {
+  "ok": true,
+  "file": "MOMAH-COSMETIC-LABS.pdf",
+  "size_mb": 3.6,
+  "sha256": "adba0e7c8579501f4fca3ffb7eb8aedac6a5d69adab6452518ab2cd5c1b6bf2a",
+  "pages": 26
+ },
+ "MOMAH-SOCIAL-BUILDINGS-2024": {
+  "ok": true,
+  "file": "MOMAH-SOCIAL-BUILDINGS-2024.pdf",
+  "size_mb": 1.0,
+  "sha256": "109a153261d8fb0e3770babc2fb52060dc1dd1d46c8f85cc4ed128d570b8761d",
+  "pages": 20
+ },
+ "MOMAH-EV-CHARGING": {
+  "ok": true,
+  "file": "MOMAH-EV-CHARGING.pdf",
+  "size_mb": 1.0,
+  "sha256": "fa79e3adbbe4f8dea08e2c019a31cb0002f9d33da0b52a72b6fdc65d9922ca79",
+  "pages": 14
+ },
+ "MOMAH-HOSPITALITY": {
+  "ok": true,
+  "file": "MOMAH-HOSPITALITY.pdf",
+  "size_mb": 4.5,
+  "sha256": "f271d8d1ccd356175e3ea136a58d74c8a7ebfcd89b591271da4f24af6e58a94e",
+  "pages": 34
+ },
+ "MOMAH-ALT-MEDICINE": {
+  "ok": true,
+  "file": "MOMAH-ALT-MEDICINE.pdf",
+  "size_mb": 1.4,
+  "sha256": "3ecf981f17763ada34df076fd11abaf71a613e19fcb0d644dee8dc35f515c0db",
+  "pages": 30
+ },
+ "MOMAH-SPA": {
+  "ok": true,
+  "file": "MOMAH-SPA.pdf",
+  "size_mb": 4.2,
+  "sha256": "18455fb7426b3680b1f10e334aa916aeb29b78d3032033f3c675b6ef7aba737c",
+  "pages": 32
+ },
+ "MOMAH-VEHICLE-INSPECTION": {
+  "ok": true,
+  "file": "MOMAH-VEHICLE-INSPECTION.pdf",
+  "size_mb": 3.7,
+  "sha256": "e4646c6ca752dbadc13f8fd053734bc0b2abe50c014a68160869375332de0692",
+  "pages": 35
+ },
+ "MOMAH-AVIATION-SCHOOLS": {
+  "ok": true,
+  "file": "MOMAH-AVIATION-SCHOOLS.pdf",
+  "size_mb": 1.1,
+  "sha256": "deb8c477a397122938d1a09c9b8a27326c0d9f1632ebc509ae96caa2943e9000",
+  "pages": 25
+ },
+ "MOMAH-PLANNING-STANDARDS": {
+  "ok": true,
+  "file": "MOMAH-PLANNING-STANDARDS.pdf",
+  "size_mb": 64.7,
+  "sha256": "b6baff5355a3591bfc901ec9e490c5da21c365d19a07508cf03f85056cd427d7",
+  "pages": 234
+ },
+ "MOMAH-DISTINGUISHED-PROJECTS": {
+  "ok": true,
+  "file": "MOMAH-DISTINGUISHED-PROJECTS.pdf",
+  "size_mb": 0.5,
+  "sha256": "5df6ec820b1a6a6482a8b6b1539a3f7ebf6f3a2d5574070e81e60813fcd6c7b4",
+  "pages": 3
+ },
+ "MOMAH-GROUP-HOUSING": {
+  "ok": true,
+  "file": "MOMAH-GROUP-HOUSING.pdf",
+  "size_mb": 9.0,
+  "sha256": "ee88699dd0d30e6362bd8bb56f343b55fa27b295572159b9ab8606a92a740550",
+  "pages": 59
+ },
+ "MOMAH-TEMP-EVENTS": {
+  "ok": true,
+  "file": "MOMAH-TEMP-EVENTS.pdf",
+  "size_mb": 4.2,
+  "sha256": "bd0c2282cc1d7a834390d6ac91ba6d6704b1b3aee5565ab46394e04be0e1d834",
+  "pages": 33
+ },
+ "MOMAH-CONCRETE-UNIT": {
+  "ok": true,
+  "file": "MOMAH-CONCRETE-UNIT.pdf",
+  "size_mb": 0.8,
+  "sha256": "19947e43b77cea664c63e74b1af1e00e15242b7148f9ec46e388b5a824062bc6",
+  "pages": 16
+ },
+ "MOMAH-FUEL-STATIONS": {
+  "ok": true,
+  "file": "MOMAH-FUEL-STATIONS.pdf",
+  "size_mb": 10.1,
+  "sha256": "f8157567a81f35bbcdac272f8c595d7b6e699ada5820928fe9abb6f89c285c26",
+  "pages": 135
+ },
+ "MOMAH-DEMOLITION-WASTE": {
+  "ok": true,
+  "file": "MOMAH-DEMOLITION-WASTE.pdf",
+  "size_mb": 1.2,
+  "sha256": "2dba9326f3359852b820a96322fde8f4cdfc44c0d8941ef230dba58d3856a059",
+  "pages": 15
+ },
+ "MOMAH-BALCONIES": {
+  "ok": true,
+  "file": "MOMAH-BALCONIES.pdf",
+  "size_mb": 1.3,
+  "sha256": "f060ae51b155b33c5f7ce63cca8a3515f514dddb552e4c60511a8de3a7abbade",
+  "pages": 15
+ },
+ "MOMAH-CEMETERIES": {
+  "ok": true,
+  "file": "MOMAH-CEMETERIES.pdf",
+  "size_mb": 3.8,
+  "sha256": "a05724bb5b9cd4fa56abb6475e5bbf32e371f0822cbe437d51800581e4fb378b",
+  "pages": 26
+ },
+ "MOMAH-CHIMNEYS": {
+  "ok": true,
+  "file": "MOMAH-CHIMNEYS.pdf",
+  "size_mb": 1.4,
+  "sha256": "b784df007a15886dabfb4d93daa0f0acafc522aad2adb69010aa8231312c8689",
+  "pages": 22
+ },
+ "MOMAH-VENDOR-HUBS": {
+  "ok": true,
+  "file": "MOMAH-VENDOR-HUBS.pdf",
+  "size_mb": 1.5,
+  "sha256": "d75454e71743af8e7a2df9f91c13f8f7e636dbbd9ec23f7b41bc90a345626357",
+  "pages": 27
+ },
+ "MOMAH-CLOSED-STORES": {
+  "ok": true,
+  "file": "MOMAH-CLOSED-STORES.pdf",
+  "size_mb": 2.2,
+  "sha256": "0dfc31ffc7c6b2f1b84d553f4bebdc3923e58dc382c3f05d98a5484c0437b623",
+  "pages": 28
+ },
+ "MOMAH-AUCTIONS": {
+  "ok": true,
+  "file": "MOMAH-AUCTIONS.pdf",
+  "size_mb": 1.5,
+  "sha256": "ef6da88b0a1af980264ceb6f0628f86d170e4478a6876d1b36318723e5af51ee",
+  "pages": 17
+ },
+ "MOMAH-VETERINARY": {
+  "ok": true,
+  "file": "MOMAH-VETERINARY.pdf",
+  "size_mb": 4.1,
+  "sha256": "ed9ff19bc8960157e1e8484ffc70f9545dab4875b1c2804f4ea5fc6a7e9242fe",
+  "pages": 34
+ },
+ "MOMAH-VET-HOSPITALS-2021": {
+  "ok": true,
+  "file": "MOMAH-VET-HOSPITALS-2021.pdf",
+  "size_mb": 1.6,
+  "sha256": "1230adb5781fb4228ef42a39c413ffec9bd1005487ee8b1d526701e166291bde",
+  "pages": 21
+ },
+ "MOMAH-EQUIP-RENTAL": {
+  "ok": true,
+  "file": "MOMAH-EQUIP-RENTAL.pdf",
+  "size_mb": 4.7,
+  "sha256": "3ad62f9a25488900f7f74565e68a398ebffbb9fd4685219fdf4aee846b9c2790",
+  "pages": 38
+ },
+ "MOMAH-EQUIP-RENTAL-2021": {
+  "ok": true,
+  "file": "MOMAH-EQUIP-RENTAL-2021.pdf",
+  "size_mb": 1.1,
+  "sha256": "f439f01d8b707c3027c32e586873889c8a596ee10201ab318b8cd784eeb4cdc1",
+  "pages": 33
+ },
+ "MOMAH-VACANT-FENCING": {
+  "ok": true,
+  "file": "MOMAH-VACANT-FENCING.pdf",
+  "size_mb": 2.4,
+  "sha256": "aeb24098a7bcaaafa7c499c0d3aff3190a6eaf69ba66bab9eccffb45ba7f5f94",
+  "pages": 23
+ },
+ "MOMAH-SITE-FENCING": {
+  "ok": true,
+  "file": "MOMAH-SITE-FENCING.pdf",
+  "size_mb": 2.3,
+  "sha256": "63825b974100a6d77beade964fdfdee90c6df53ad4d426e1acb363adf38f67a5",
+  "pages": 26
+ },
+ "MOMAH-UNDER-CONSTRUCTION-COVER": {
+  "ok": true,
+  "file": "MOMAH-UNDER-CONSTRUCTION-COVER.pdf",
+  "size_mb": 1.3,
+  "sha256": "ac3326e5f58864c2da10702663c1b58ee9b97944aa727d34b5b48e6da6d1c170",
+  "pages": 18
+ },
+ "MOMAH-COMPLIANCE-CERT": {
+  "ok": true,
+  "file": "MOMAH-COMPLIANCE-CERT.pdf",
+  "size_mb": 1.7,
+  "sha256": "00a3a00c02624e2fc8ca0dfc811655cdea353f224995e7e0eb3eeb318abb0901",
+  "pages": 20
+ },
+ "MOMAH-ELEVATORS": {
+  "ok": true,
+  "file": "MOMAH-ELEVATORS.pdf",
+  "size_mb": 3.5,
+  "sha256": "79f10fef9ac68cf1d31f15c71da5419ba46e394eea87ec2c79d8e6c31a1d4f22",
+  "pages": 104
+ },
+ "MOMAH-BUILDING-INSPECTOR": {
+  "ok": true,
+  "file": "MOMAH-BUILDING-INSPECTOR.pdf",
+  "size_mb": 0.6,
+  "sha256": "acb31356933397c37402d7ae7bbff53b4a4dc7f18337fbeb047f57c3f6e1371c",
+  "pages": 17
+ },
+ "MOMAH-PRIVATE-SCHOOLS": {
+  "ok": true,
+  "file": "MOMAH-PRIVATE-SCHOOLS.pdf",
+  "size_mb": 0.7,
+  "sha256": "433987a20b1439f7ade8bfa002ba96413bbb395b836c29baa8702ac71d4bb45e",
+  "pages": 36
+ },
+ "MOMAH-HEALTH-SOCIAL-2022": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-SOCIAL-2022.pdf",
+  "size_mb": 0.8,
+  "sha256": "e23cd1005b393881eab8316d58fbd70c3ae73147e2a1b6c868d04ccb9bd6b41d",
+  "pages": 38
+ },
+ "MOMAH-TEMP-LODGING": {
+  "ok": true,
+  "file": "MOMAH-TEMP-LODGING.pdf",
+  "size_mb": 3.6,
+  "sha256": "6fcd2c7bb96d20ea23ffbddc4ca42ccc78f154db026f610b818eeeeb1d94b84d",
+  "pages": 30
+ },
+ "MOMAH-MORGUES": {
+  "ok": true,
+  "file": "MOMAH-MORGUES.pdf",
+  "size_mb": 3.4,
+  "sha256": "6c46508b6852f45a56d707af5d9f9b41d752c46eaf88f21460bb391edaf61138",
+  "pages": 33
+ },
+ "MOMAH-DATA-CENTERS": {
+  "ok": true,
+  "file": "MOMAH-DATA-CENTERS.pdf",
+  "size_mb": 2.4,
+  "sha256": "ce3d52c00a4eca7910d76fc700a2e77519196cd2203d45f16b4760e31c37c0f8",
+  "pages": 28
+ },
+ "MOMAH-URBAN-BOUNDARY-1450": {
+  "ok": true,
+  "file": "MOMAH-URBAN-BOUNDARY-1450.pdf",
+  "size_mb": 0.7,
+  "sha256": "232a4f7dbdbfbc588f02569ca91983da9ac40941fbfae669077c9f1c70cf17e9",
+  "pages": 6
+ },
+ "MOMAH-URBAN-BOUNDARY-REG": {
+  "ok": true,
+  "file": "MOMAH-URBAN-BOUNDARY-REG.pdf",
+  "size_mb": 16.4,
+  "sha256": "ec08801294a9efff814388e4d835403a07f7566a633bbde3cd2498b76fb42d0d",
+  "pages": 81
+ },
+ "MOMAH-NO-PERMIT-UNPLANNED": {
+  "ok": true,
+  "file": "MOMAH-NO-PERMIT-UNPLANNED.pdf",
+  "size_mb": 0.5,
+  "sha256": "791fd1e1630a43e888bb123e6e933bb720e7abcd49024f581bceab47808d5980",
+  "pages": 3
+ },
+ "MOMAH-SUBDIVISION-60DAYS": {
+  "ok": true,
+  "file": "MOMAH-SUBDIVISION-60DAYS.pdf",
+  "size_mb": 8.2,
+  "sha256": "c6a368da82e846b66c549ca06fa16d457b1b5c85e4bafee60d3bbf3933179a10",
+  "pages": 23
+ },
+ "MOMAH-PUBLIC-LAND-USE-RULES": {
+  "ok": true,
+  "file": "MOMAH-PUBLIC-LAND-USE-RULES.pdf",
+  "size_mb": 3.5,
+  "sha256": "ba0fa89d596ff31025e5bb2a4c08b81fdc85bb3d1d334ac31bfc194ad4a4617e",
+  "pages": 12
+ },
+ "MOMAH-PUBLIC-LAND-USE-PROC": {
+  "ok": true,
+  "file": "MOMAH-PUBLIC-LAND-USE-PROC.pdf",
+  "size_mb": 2.0,
+  "sha256": "90f5250ebfdf8dba5507aea5773ac1637d2e0a92578291d8a368e197b16c26c1",
+  "pages": 35
+ },
+ "MOMAH-STREET-VACATION": {
+  "ok": true,
+  "file": "MOMAH-STREET-VACATION.pdf",
+  "size_mb": 1.2,
+  "sha256": "9644a4a9814f1e08039849eeb79c4be8080e266d646b9aaaaeb938839bf0e26f",
+  "pages": 5
+ },
+ "MOMAH-WHITE-LAND-LAW": {
+  "ok": true,
+  "file": "MOMAH-WHITE-LAND-LAW.pdf",
+  "size_mb": 0.6,
+  "sha256": "92bafc7b9cc7f3d8d342171f9c7aa91d34a99eaf5bea9baa6ecbdf91e16dcefc",
+  "pages": 4
+ },
+ "MOMAH-WHITE-LAND-REG": {
+  "ok": true,
+  "file": "MOMAH-WHITE-LAND-REG.pdf",
+  "size_mb": 0.8,
+  "sha256": "a19189b6756429ecd854e2ff40d9fb0abc951cdd3ca35d63030decc8f3c3ba88",
+  "pages": 8
+ },
+ "MOMAH-WHITE-LAND-PHASE1": {
+  "ok": true,
+  "file": "MOMAH-WHITE-LAND-PHASE1.pdf",
+  "size_mb": 1.2,
+  "sha256": "f050ed4e7ea8ab3696bdfe44e8e401a55236828e3ac8975ff24903d8b32870ff",
+  "pages": 1
+ },
+ "MOMAH-SBC-APPLICATION-LAW": {
+  "ok": true,
+  "file": "MOMAH-SBC-APPLICATION-LAW.pdf",
+  "size_mb": 2.7,
+  "sha256": "1a5688ddb41b15b4802d70fb3f9b410bcdb9e5668d361dc0e5b362fbb7b78ff8",
+  "pages": 9
+ },
+ "MOMAH-SBC-APPLICATION-REG": {
+  "ok": true,
+  "file": "MOMAH-SBC-APPLICATION-REG.pdf",
+  "size_mb": 2.3,
+  "sha256": "816b445eea9b9f221df33ffdde380ba4a1c96fee8f8dec3dbf400b06ebd3a0c3",
+  "pages": 11
+ },
+ "MOMAH-UNIT-SPLIT-CONTROL": {
+  "ok": true,
+  "file": "MOMAH-UNIT-SPLIT-CONTROL.pdf",
+  "size_mb": 3.5,
+  "sha256": "ed45089d787fec259ee4b043f4fc7eb8770707edf9ea73eb5e493f018df66d15",
+  "pages": 26
+ },
+ "MOMAH-MUNICIPALITIES-LAW": {
+  "ok": true,
+  "file": "MOMAH-MUNICIPALITIES-LAW.pdf",
+  "size_mb": 2.2,
+  "sha256": "b7df7e45ec454d356cd233bc2a7e552ee79fea8d07761596b690beab3cb23c0b",
+  "pages": 13
+ },
+ "MOMAH-EXPROPRIATION-LAW": {
+  "ok": true,
+  "file": "MOMAH-EXPROPRIATION-LAW.pdf",
+  "size_mb": 0.6,
+  "sha256": "b2b1cd0c21e7b1849088256ae274aac45bd83503bb3e4bd8273e399db3ab40b4",
+  "pages": 10
+ },
+ "MOMAH-EXPROPRIATION-REG": {
+  "ok": true,
+  "file": "MOMAH-EXPROPRIATION-REG.pdf",
+  "size_mb": 0.7,
+  "sha256": "f05b0825ed4d3aed89249459b7b20ef0e2a35a73af287725f498cab128958d69",
+  "pages": 15
+ },
+ "MOMAH-STREET-NAMING": {
+  "ok": true,
+  "file": "MOMAH-STREET-NAMING.pdf",
+  "size_mb": 0.6,
+  "sha256": "15e36c860bd820468f68ff253f6b79855accf3f1e915f53be448393c83a972ac",
+  "pages": 4
+ },
+ "MOMAH-INFRA-CIVIL": {
+  "ok": true,
+  "file": "MOMAH-INFRA-CIVIL.pdf",
+  "size_mb": 9.5,
+  "sha256": "d8835422ae83b079aed8cf6047b85085e08ccb11e241d17d8025b237e141c4ed",
+  "pages": 194
+ },
+ "MOMAH-EXCAVATION-PERMITS": {
+  "ok": true,
+  "file": "MOMAH-EXCAVATION-PERMITS.pdf",
+  "size_mb": 1.1,
+  "sha256": "60c671c4fd5fe83291f84a1a20d7492adbf0797f8ad68bb2345fe3c45436236b",
+  "pages": 18
+ },
+ "MOMAH-WALL-GRAFFITI": {
+  "ok": true,
+  "file": "MOMAH-WALL-GRAFFITI.pdf",
+  "size_mb": 1.5,
+  "sha256": "d3dde940bff56def927b813f89336b5d2f90f4eaca9dbd1a20aecaa608a289ee",
+  "pages": 14
+ },
+ "MOMAH-BARBERS": {
+  "ok": true,
+  "file": "MOMAH-BARBERS.pdf",
+  "size_mb": 4.4,
+  "sha256": "475c1e40cf19e20cca01c0c74ae769b5fa1d908103cba563821a7af867bfb8b8",
+  "pages": 33
+ },
+ "MOMAH-WOMEN-SALONS": {
+  "ok": true,
+  "file": "MOMAH-WOMEN-SALONS.pdf",
+  "size_mb": 3.2,
+  "sha256": "f5671c16239f69cc12fee70a9ea053b72e2b63b87d296c871e97e6fcad3b3de9",
+  "pages": 9
+ },
+ "MOMAH-WOMEN-SALONS-RULES": {
+  "ok": true,
+  "file": "MOMAH-WOMEN-SALONS-RULES.pdf",
+  "size_mb": 2.8,
+  "sha256": "173fd1ef68e2ea8913261d206619a194ee147f838fe61926de838746b1b67325",
+  "pages": 33
+ },
+ "MOMAH-STREET-VENDORS": {
+  "ok": true,
+  "file": "MOMAH-STREET-VENDORS.pdf",
+  "size_mb": 4.0,
+  "sha256": "807f7701986b229ea98f3435d68f7780a9f8321369a151cfa1fbd55f9a16f8bd",
+  "pages": 36
+ },
+ "MOMAH-MOBILE-CARTS": {
+  "ok": true,
+  "file": "MOMAH-MOBILE-CARTS.pdf",
+  "size_mb": 3.0,
+  "sha256": "a29cb12e4c342554f981a311d8ad5c3a3a928f395c24f702d6c7f7c7a4bb429b",
+  "pages": 41
+ },
+ "MOMAH-PUBLIC-TOILETS": {
+  "ok": true,
+  "file": "MOMAH-PUBLIC-TOILETS.pdf",
+  "size_mb": 1.7,
+  "sha256": "ca20f7a422aa52303211b97f7e022dce65538d6c3fe0d4650bb123f1db6736c0",
+  "pages": 46
+ },
+ "MOMAH-SIGNS-TABUK": {
+  "ok": true,
+  "file": "MOMAH-SIGNS-TABUK.pdf",
+  "size_mb": 9.5,
+  "sha256": "8bf07de3598052b6e3bc29290c4e885faa7ee19e17a9d1ef0c0dcc6c72e6bf3f",
+  "pages": 62
+ },
+ "MOMAH-CONSULTANTS-QUAL": {
+  "ok": true,
+  "file": "MOMAH-CONSULTANTS-QUAL.pdf",
+  "size_mb": 2.4,
+  "sha256": "40562d778469ac836d2c6f40c5caf5829979e494fd0d2fd48f51b5d657d1116c",
+  "pages": 36
+ },
+ "MOMAH-GROUP-HOUSING-CONTROL": {
+  "ok": true,
+  "file": "MOMAH-GROUP-HOUSING-CONTROL.pdf",
+  "size_mb": 3.4,
+  "sha256": "0415ef37f3c2da6b7605b3365ab84e2749cdb2be59eccb0f772257750b6ff909",
+  "pages": 32
+ },
+ "MOMAH-RENTAL-TRUST": {
+  "ok": true,
+  "file": "MOMAH-RENTAL-TRUST.pdf",
+  "size_mb": 0.8,
+  "sha256": "459524c952593a5ddddd5dc462f8d799fd83e618380893f084c5ec84df69aae5",
+  "pages": 1
+ },
+ "MOMAH-OPEN-COMPETITION": {
+  "ok": true,
+  "file": "MOMAH-OPEN-COMPETITION.pdf",
+  "size_mb": 0.8,
+  "sha256": "ffab799192e96e80d8a93741e45b0ca301307004744544357a303c6739ac9bac",
+  "pages": 3
+ },
+ "MOMAH-CONSULTANTS-CLASS": {
+  "ok": true,
+  "file": "MOMAH-CONSULTANTS-CLASS.pdf",
+  "size_mb": 0.6,
+  "sha256": "72f05d387316fed431ba6b9b58f1515e0edcaf8925677fb1d3e6932d5ba671f0",
+  "pages": 7
+ },
+ "MOMAH-24H-FEE": {
+  "ok": true,
+  "file": "MOMAH-24H-FEE.pdf",
+  "size_mb": 4.9,
+  "sha256": "fb7ec9178579e55512158fb986f277dba2bd3d86df5e037a3d124dbc89f84ce0",
+  "pages": 10
+ },
+ "MOMAH-HEALTH-ICECREAM": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-ICECREAM.pdf",
+  "size_mb": 3.3,
+  "sha256": "466b943937603099622f7ad25bba2ed7ecdb07dc02bdd2228a893772f83d40ef",
+  "pages": 51
+ },
+ "MOMAH-HEALTH-ATTARAH": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-ATTARAH.pdf",
+  "size_mb": 2.4,
+  "sha256": "204e73f3cdb77030e1efd41cf7d7ba60f1262b65330d5bad29062ae40e720af4",
+  "pages": 43
+ },
+ "MOMAH-HEALTH-PET-SHOPS": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-PET-SHOPS.pdf",
+  "size_mb": 3.0,
+  "sha256": "af35a774a8bf99f33e39a0e945ca55ece910e110adff079d8ae179fe38915eaa",
+  "pages": 43
+ },
+ "MOMAH-HEALTH-SWEETS": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-SWEETS.pdf",
+  "size_mb": 3.4,
+  "sha256": "a3e4e94f374c80b0a38e2a1008a5b6ee0edaf9583b6af16ed840ce28655693a4",
+  "pages": 63
+ },
+ "MOMAH-HEALTH-EGGS": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-EGGS.pdf",
+  "size_mb": 3.1,
+  "sha256": "77375e8f3c9fd6226df26b11864410ffd55bd8b031f91db637260a3e83c19868",
+  "pages": 47
+ },
+ "MOMAH-HEALTH-JUICES": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-JUICES.pdf",
+  "size_mb": 2.9,
+  "sha256": "15bed0dcc7e394e90c4aab38afd3a4caf9922f8fd555a4203e02e536c9a13036",
+  "pages": 51
+ },
+ "MOMAH-HEALTH-BAKERIES": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-BAKERIES.pdf",
+  "size_mb": 3.2,
+  "sha256": "91668637da79df8483cc97205d084f65be440feee0b8655623069bdfefa29a1f",
+  "pages": 55
+ },
+ "MOMAH-HEALTH-FOOD-GENERAL": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-FOOD-GENERAL.pdf",
+  "size_mb": 4.0,
+  "sha256": "69f79c1840455a85878b7593cf39afb95e5c0922537ada44c4f38b44f5920f22",
+  "pages": 59
+ },
+ "MOMAH-HEALTH-OIL-PRESSES": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-OIL-PRESSES.pdf",
+  "size_mb": 3.2,
+  "sha256": "dca434ba877c13dd882d52d3447b2c86511eb165ef1a2193a6627972f9beb7b7",
+  "pages": 59
+ },
+ "MOMAH-HEALTH-GRAIN-MILLS": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-GRAIN-MILLS.pdf",
+  "size_mb": 3.1,
+  "sha256": "aabac67660bdd0e3b39b945a48f3b72c7d2df1b50c9bc1f0b9ab5f0331f9e7fd",
+  "pages": 47
+ },
+ "MOMAH-HEALTH-DRY-FOOD": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-DRY-FOOD.pdf",
+  "size_mb": 3.6,
+  "sha256": "5e064bc6208987abb7ab5cd2635fe8a59ccb61ef89f90cca541a9ef1ebfec00f",
+  "pages": 47
+ },
+ "MOMAH-HEALTH-VEGETABLES": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-VEGETABLES.pdf",
+  "size_mb": 3.6,
+  "sha256": "5c3ec2fda6b0de939ce4b0b3571cc72856a61cb3e39ab4fa3a4efa9aefb6ff46",
+  "pages": 47
+ },
+ "MOMAH-HEALTH-DELIVERY-HEALTH": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-DELIVERY-HEALTH.pdf",
+  "size_mb": 2.7,
+  "sha256": "eb464c5664b86357f3b75aa5393b83af387c472adc42a5980dfc3b818b64b6df",
+  "pages": 39
+ },
+ "MOMAH-HEALTH-USED-OIL": {
+  "ok": true,
+  "file": "MOMAH-HEALTH-USED-OIL.pdf",
+  "size_mb": 3.2,
+  "sha256": "84a90a5c2de1bcc8c275aa18eec2b9c69905bdb58bc0e6aba6811e16f056693b",
+  "pages": 43
+ },
+ "MOMAH-ROAD-STRUCTURES": {
+  "ok": true,
+  "file": "MOMAH-ROAD-STRUCTURES.pdf",
+  "size_mb": 22.2,
+  "sha256": "e4c9862fce248ed346f6a64d9899084177c96aa89280137ec2dc9e88780f1762",
+  "pages": 233
+ },
+ "MOMAH-ROAD-AUDIT": {
+  "ok": true,
+  "file": "MOMAH-ROAD-AUDIT.pdf",
+  "size_mb": 4.0,
+  "sha256": "990d0ade6faebd8eaa463e05b1fc4ff6f16899d18aa2ed6f1a90408ecd4b10f5",
+  "pages": 33
+ },
+ "MOMAH-STREET-LIGHTING": {
+  "ok": true,
+  "file": "MOMAH-STREET-LIGHTING.pdf",
+  "size_mb": 1.3,
+  "sha256": "041d7fdeede0aafc11d4027a9ce8e3ff5a4fd46f9bb1f4e216f5d749335bc1ff",
+  "pages": 41
+ },
+ "MOMAH-ROAD-SPECS": {
+  "ok": true,
+  "file": "MOMAH-ROAD-SPECS.pdf",
+  "size_mb": 7.5,
+  "sha256": "8883a9068bf4a5cb1f914788f43b62a1f6e670f0e7d9212259b2a5fb0345ad1b",
+  "pages": 754
+ },
+ "MOMAH-ROAD-PARK-CONTRACTS": {
+  "ok": true,
+  "file": "MOMAH-ROAD-PARK-CONTRACTS.pdf",
+  "size_mb": 3.9,
+  "sha256": "ae523d60bf31b88bbf4048374a820d0c016132b46958ab74771ea5cb98744b34",
+  "pages": 282
+ },
+ "MOMAH-PAVEMENT-EVAL": {
+  "ok": true,
+  "file": "MOMAH-PAVEMENT-EVAL.pdf",
+  "size_mb": 24.9,
+  "sha256": "ab9190026130b39c001d78df2705bdbc7a52222080312bf9dfd3b7db2cec766d",
+  "pages": 566
+ },
+ "MOMAH-UTILITIES-CIVIL": {
+  "ok": true,
+  "file": "MOMAH-UTILITIES-CIVIL.pdf",
+  "size_mb": 5.4,
+  "sha256": "a0e669e5c5045e582c569914420f40561a6e026e0bdc44540fd08e70c1448d7c",
+  "pages": 170
+ },
+ "MOMAH-ROAD-GEOMETRIC": {
+  "ok": true,
+  "file": "MOMAH-ROAD-GEOMETRIC.pdf",
+  "size_mb": 12.6,
+  "sha256": "d041d5ce25da94d7502d2538e369c8510a72961510fc17369d6d7d5078255bed",
+  "pages": 110
+ },
+ "MOMAH-ROAD-QC": {
+  "ok": true,
+  "file": "MOMAH-ROAD-QC.pdf",
+  "size_mb": 10.4,
+  "sha256": "65e9c7d0b3df4891c6aa40062fca93bbd8544c6ff6585f2d1bbeaa573a1910f6",
+  "pages": 120
+ },
+ "MOMAH-CONSUMER-GUIDE": {
+  "ok": true,
+  "file": "MOMAH-CONSUMER-GUIDE.pdf",
+  "size_mb": 2.9,
+  "sha256": "bda8e7e0ac61f9989dfe841e934cd0db917a67ec668317617a9ea7609fe9e099",
+  "pages": 87
+ },
+ "MOMAH-TEMP-BARRIERS": {
+  "ok": true,
+  "file": "MOMAH-TEMP-BARRIERS.pdf",
+  "size_mb": 11.3,
+  "sha256": "7d9465817628f5e35c269ac6e017f2ed5cdfd1fbb0a56598beaa2acd2260bfec",
+  "pages": 52
+ },
+ "MOMAH-VIOLATIONS-GUIDE": {
+  "ok": true,
+  "file": "MOMAH-VIOLATIONS-GUIDE.pdf",
+  "size_mb": 5.2,
+  "sha256": "c9074f2c577cf3ff5b3c1c9ed0004b39740de211389db585d0baf619535a26fa",
+  "pages": 294
+ },
+ "MOMAH-PARKING-VIOLATIONS": {
+  "ok": true,
+  "file": "MOMAH-PARKING-VIOLATIONS.pdf",
+  "size_mb": 0.3,
+  "sha256": "aa63e1e2087e3ac4a23aec06416ca7557fe2adb2022b48ae91845d3d988ba2cb",
+  "pages": 3
+ },
+ "MOMAH-BROKERS-EJAR": {
+  "ok": true,
+  "file": "MOMAH-BROKERS-EJAR.pdf",
+  "size_mb": 0.9,
+  "sha256": "18158951b940a4ac50a2c31be155d0be5151afd08acc7b35010a12b75c5f33c0",
+  "pages": 1
+ },
+ "MOMAH-AD-FEES-1445": {
+  "ok": true,
+  "file": "MOMAH-AD-FEES-1445.pdf",
+  "size_mb": 1.3,
+  "sha256": "2c1f44cd18acd6596b2dbe10094beacc1ab60eea1584f93faf7d183a8fa11696",
+  "pages": 9
+ },
+ "MOMAH-TEMP-EVENTS-PROPERTY": {
+  "ok": true,
+  "file": "MOMAH-TEMP-EVENTS-PROPERTY.pdf",
+  "size_mb": 1.8,
+  "sha256": "71a1cdc59e2f08cd00dab36a226e6c12ca13b711e78fe0cfc3d38ae167e23047",
+  "pages": 7
+ },
+ "MOMAH-CONTRACTOR-PENALTIES": {
+  "ok": true,
+  "file": "MOMAH-CONTRACTOR-PENALTIES.pdf",
+  "size_mb": 0.4,
+  "sha256": "4809c7be203fb1a3087f961088fb274986bf2f0c932254380987de53a00170d8",
+  "pages": 6
+ },
+ "MOMAH-PROPERTY-DISPOSAL-INSTR": {
+  "ok": true,
+  "file": "MOMAH-PROPERTY-DISPOSAL-INSTR.pdf",
+  "size_mb": 0.7,
+  "sha256": "3569fb6f98f578b26d1e07ef4c3ff047066ce31081cc4d454a757a2be2697e66",
+  "pages": 15
+ },
+ "MOMAH-INVESTOR-RELATIONS": {
+  "ok": true,
+  "file": "MOMAH-INVESTOR-RELATIONS.pdf",
+  "size_mb": 0.8,
+  "sha256": "053379c6c858c56c2b0b4f07d6917126c3ce29384c8eac4b7b0b4b328aece474",
+  "pages": 1
+ },
+ "MOMAH-EJAR-131": {
+  "ok": true,
+  "file": "MOMAH-EJAR-131.pdf",
+  "size_mb": 0.9,
+  "sha256": "5301ccf9046b881917b2cfb7d0e85d7886c700badd70f7879d640b217e096176",
+  "pages": 1
+ },
+ "MOMAH-LICENSING-LAW": {
+  "ok": true,
+  "file": "MOMAH-LICENSING-LAW.pdf",
+  "size_mb": 0.5,
+  "sha256": "ebeec3c2f1fb8660c66ef76de5eebfe62e1699ff7c64ce5a2bd8ae027ad584dd",
+  "pages": 5
+ },
+ "MOMAH-COUNCILS-LAW": {
+  "ok": true,
+  "file": "MOMAH-COUNCILS-LAW.pdf",
+  "size_mb": 0.7,
+  "sha256": "2877ef4413fc4b8b61b3e9a5cf0c107d976b04d2b4b92f5a6d9f500244eaf5c5",
+  "pages": 19
+ },
+ "MOMAH-LICENSING-REG": {
+  "ok": true,
+  "file": "MOMAH-LICENSING-REG.pdf",
+  "size_mb": 1.4,
+  "sha256": "38365000875142307fd97e8d5aaa91f0db12a0f00683939b6f1ef07658d334a2",
+  "pages": 32
+ },
+ "MOMAH-PROFESSIONS-REG": {
+  "ok": true,
+  "file": "MOMAH-PROFESSIONS-REG.pdf",
+  "size_mb": 0.4,
+  "sha256": "58bd1acb9eb7bb24999ccaffa1f0bc9503b6d5975990ffcea76844119953e4f9",
+  "pages": 9
+ },
+ "MOMAH-INSPECTORS-REG": {
+  "ok": true,
+  "file": "MOMAH-INSPECTORS-REG.pdf",
+  "size_mb": 2.1,
+  "sha256": "c79fde539334fae53619ed56b6841a603fc23349c9ca5b3f797e127aaf8c98e2",
+  "pages": 14
+ },
+ "MOMAH-PENALTIES-REG": {
+  "ok": true,
+  "file": "MOMAH-PENALTIES-REG.pdf",
+  "size_mb": 0.8,
+  "sha256": "f136e26483e4102774c05e6c6577c3e2c30c6e04de60a674b6c249d5500a519b",
+  "pages": 7
+ },
+ "MOMAH-PROPERTY-DISPOSAL-REG": {
+  "ok": true,
+  "file": "MOMAH-PROPERTY-DISPOSAL-REG.pdf",
+  "size_mb": 0.7,
+  "sha256": "293c554ffa9588ff697832165d32f4ca31113c2a460a468fffc80e19d8449b5b",
+  "pages": 11
+ },
+ "MOMAH-COUNCILS-FIN-REG": {
+  "ok": true,
+  "file": "MOMAH-COUNCILS-FIN-REG.pdf",
+  "size_mb": 0.6,
+  "sha256": "2445d95c37d2478f1a33b2339232a329e8ef43e020753e205579bff3fe52cc56",
+  "pages": 6
+ },
+ "MOMAH-CONTRACTOR-CLASS-REG": {
+  "ok": true,
+  "file": "MOMAH-CONTRACTOR-CLASS-REG.pdf",
+  "size_mb": 4.1,
+  "sha256": "183626d329472fe7ed10af918022bd860fa351a9bba39e3001013bc7ba7833eb",
+  "pages": 11
+ },
+ "MOMAH-COUNCILS-EXEC-REG": {
+  "ok": true,
+  "file": "MOMAH-COUNCILS-EXEC-REG.pdf",
+  "size_mb": 0.8,
+  "sha256": "18832bb214c7edd59134d1fd5f6e715fb254508730db71fe73bbf67f20d9adff",
+  "pages": 25
+ },
+ "MOMAH-SBC-COMMITTEE": {
+  "ok": true,
+  "file": "MOMAH-SBC-COMMITTEE.pdf",
+  "size_mb": 2.6,
+  "sha256": "218cc7395636e8ef016c49402066596e69fc3afea7f0e6905e63a9183c09dba1",
+  "pages": 16
+ },
+ "MOMAH-SBC-VIOLATIONS-CLASS": {
+  "ok": true,
+  "file": "MOMAH-SBC-VIOLATIONS-CLASS.pdf",
+  "size_mb": 1.0,
+  "sha256": "f6080badf1199e4e8738e7edd1d48215b7b755b61a735420acc294b728edae4c",
+  "pages": 41
+ },
+ "MOMAH-CONTRACTOR-CLASS-LAW": {
+  "ok": true,
+  "file": "MOMAH-CONTRACTOR-CLASS-LAW.pdf",
+  "size_mb": 0.7,
+  "sha256": "800277846d5220a5ef312f3a2320c5c9d1c0bb531b4799cda84370129e8b09c6",
+  "pages": 5
+ },
+ "MOMAH-PROPERTY-DISPOSAL-LAW": {
+  "ok": true,
+  "file": "MOMAH-PROPERTY-DISPOSAL-LAW.pdf",
+  "size_mb": 0.5,
+  "sha256": "8f7b1c9724fc90abec77e4ed8f0d7e6fa104429d20f95d624c0033072f7c87db",
+  "pages": 3
+ },
+ "MOMAH-TOBACCO-FEES": {
+  "ok": true,
+  "file": "MOMAH-TOBACCO-FEES.pdf",
+  "size_mb": 1.0,
+  "sha256": "88e639d0e2ce9dcbdbf0911b8d7d9932b3f06d234e8bbb8cb5e86a32f7d53e5a",
+  "pages": 11
+ },
+ "MOMAH-PENALTIES-TABLE": {
+  "ok": true,
+  "file": "MOMAH-PENALTIES-TABLE.pdf",
+  "size_mb": 1.3,
+  "sha256": "2f199eacda34dfe3e76dfa59e441a671e888e0a3227381e0a0467f81e1b69d0c",
+  "pages": 49
+ },
+ "MOMAH-MUNICIPAL-FEES": {
+  "ok": true,
+  "file": "MOMAH-MUNICIPAL-FEES.pdf",
+  "size_mb": 1.2,
+  "sha256": "e6b7010eaf4e969d2bf61c9427a6387ced070cec8ede92b19a6e292dfbb23a64",
+  "pages": 30
+ },
+ "MOMAH-DATA-UNITS-REG": {
+  "ok": true,
+  "file": "MOMAH-DATA-UNITS-REG.pdf",
+  "size_mb": 0.9,
+  "sha256": "cc24e8c2fa3526bb8105609addaf7e458000c9b5391bcf2a1ba60185005e230f",
+  "pages": 12
+ },
+ "MOMAH-URBAN-OBSERVATORIES-REG": {
+  "ok": true,
+  "file": "MOMAH-URBAN-OBSERVATORIES-REG.pdf",
+  "size_mb": 0.9,
+  "sha256": "c1f7a735499c8be3e4d4d207b772510fba142421373cabd9b3ae69c1283d3f6d",
+  "pages": 19
+ },
+ "MOMAH-PENALTIES-EXEC-RULES": {
+  "ok": true,
+  "file": "MOMAH-PENALTIES-EXEC-RULES.pdf",
+  "size_mb": 1.7,
+  "sha256": "f1818e6730e96195830ea24c4e12589647de4bcd010994b83e0d71ffb866d81d",
+  "pages": 19
+ },
+ "MOMAH-AD-RULES": {
+  "ok": true,
+  "file": "MOMAH-AD-RULES.pdf",
+  "size_mb": 2.5,
+  "sha256": "9006e4efffa8bf8e44bf6643a951289505f6a77fc9bea40d3737fce26b0cca3e",
+  "pages": 19
+ },
+ "RCRC-WH-T2.1-2025": {
+  "ok": true,
+  "file": "RCRC-WH-T2.1-2025.pdf",
+  "size_mb": 45.3,
+  "sha256": "c4e10c229645890db0a422c665ffd034a5b3841a6e562ceed05f991f9eeb7d8d",
+  "pages": 28
+ },
+ "RCRC-WH-T2.2-2025": {
+  "ok": true,
+  "file": "RCRC-WH-T2.2-2025.pdf",
+  "size_mb": 11.8,
+  "sha256": "409af5e677c3d67755aa0d5209f4c86effce15501f7b776f54e0c61925b0f0b5",
+  "pages": 28
+ },
+ "RCRC-T2.2-v2.2": {
+  "ok": true,
+  "file": "RCRC-T2.2-v2.2.pdf",
+  "size_mb": 13.5,
+  "sha256": "982d131182bb8cc02fc78f51940ec9f22aa6b0f255c275e2b53eef77cdb17d56",
+  "pages": 28
+ },
+ "RCRC-WH-T3.3-AHMADIYA": {
+  "ok": true,
+  "file": "RCRC-WH-T3.3-AHMADIYA.pdf",
+  "size_mb": 26.0,
+  "sha256": "9cf5264680bdcc445b19b0653305218c2b30d068f0d8aab9f80815792ddab304",
+  "pages": 17
+ },
+ "RCRC-WH-T5.1-MAHDIYA": {
+  "ok": true,
+  "file": "RCRC-WH-T5.1-MAHDIYA.pdf",
+  "size_mb": 17.3,
+  "sha256": "91f854d069a22ddf0f257fa82292884ac9198f9adcc7a11beb26172f64c1a07d",
+  "pages": 40
+ },
+ "RCRC-WH-DRIVETHRU": {
+  "ok": true,
+  "file": "RCRC-WH-DRIVETHRU.pdf",
+  "size_mb": 72.6,
+  "sha256": "79d7b3008b39c751aaf9f44b6f5570bb5a46efa4f21fb8946bc12a1dfe465487",
+  "pages": 16
+ },
+ "RCRC-WH-EXISTING": {
+  "ok": true,
+  "file": "RCRC-WH-EXISTING.pdf",
+  "size_mb": 42.4,
+  "sha256": "843317f93161cd67d4cc037ccea7a227ba6e47569cf9dffdd06241fde11b78d3",
+  "pages": 30
+ },
+ "RCRC-WH-FENCES": {
+  "ok": true,
+  "file": "RCRC-WH-FENCES.pdf",
+  "size_mb": 44.3,
+  "sha256": "2a3a0e2b4a03dddd260350b25bf1a37fdd3ba85b1866612617cfe7536ad84b5f",
+  "pages": 8
+ },
+ "RCRC-ACCESSIBILITY": {
+  "ok": true,
+  "file": "RCRC-ACCESSIBILITY.pdf",
+  "size_mb": 34.3,
+  "sha256": "7ba91776f40ca81711220ae8c9bfcee3bbacede1997c0b33c81c0cfb23dc9e87",
+  "pages": 226
+ },
+ "RCRC-SUBDIVISION": {
+  "ok": true,
+  "file": "RCRC-SUBDIVISION.pdf",
+  "size_mb": 25.6,
+  "sha256": "e04b2ee685bfa3a814a832705e0be6fb62406c5fe26628cd4975ba36c47e6b74",
+  "pages": 122
+ },
+ "RCRC-TRAFFIC": {
+  "ok": true,
+  "file": "RCRC-TRAFFIC.pdf",
+  "size_mb": 1.3,
+  "sha256": "f3698361a90c89455fe7de8a569619e3c4047b76953c2559f1f50954633aa53b",
+  "pages": 29
+ },
+ "SBD-T5.1TOD-v1.3": {
+  "ok": true,
+  "file": "SBD-T5.1TOD-v1.3.pdf",
+  "size_mb": 22.5,
+  "sha256": "8156bd0f3240b86a4328f217df5eff90bb88973ff0ff92a94173a4bf0c263a2a",
+  "pages": 40
+ },
+ "SBD-T5.3-v1.3": {
+  "ok": true,
+  "file": "SBD-T5.3-v1.3.pdf",
+  "size_mb": 22.8,
+  "sha256": "584dfb13be67e8b09c2f9b8df33f8cd7fa63ffbe12ec30a8c858c7aea82e1176",
+  "pages": 40
+ },
+ "SBD-T5.3TOD-v1.3": {
+  "ok": true,
+  "file": "SBD-T5.3TOD-v1.3.pdf",
+  "size_mb": 22.5,
+  "sha256": "341704986a63769aa7a7a1a96dbf8e2c5ff693e213fc10f8998a4850693539a1",
+  "pages": 38
+ },
+ "SBD-T6-v1.3": {
+  "ok": true,
+  "file": "SBD-T6-v1.3.pdf",
+  "size_mb": 23.3,
+  "sha256": "1ced0bfc75bd1898af7c62f69951f3014d0889225778df6813dfd202a844cff8",
+  "pages": 38
+ },
+ "SBD-UTILITIES-v1.0": {
+  "ok": true,
+  "file": "SBD-UTILITIES-v1.0.pdf",
+  "size_mb": 18.8,
+  "sha256": "307fb25e5986af1dc815c1067ad6dbb3ebf825c1009fb729f4a8ce56e348c656",
+  "pages": 18
+ },
+ "SBD-HOARDING-v1.1": {
+  "ok": true,
+  "file": "SBD-HOARDING-v1.1.pdf",
+  "size_mb": 6.8,
+  "sha256": "495adda6be8d26ac233e487d81f6ac55a9595b11c4a659bfaeceb0f088bb87a4",
+  "pages": 6
+ },
+ "DASC-NAJDI-VILLAS": {
+  "ok": true,
+  "file": "DASC-NAJDI-VILLAS.pdf",
+  "size_mb": 24.0,
+  "sha256": "f4edcd0bf879dd2024b5812c2d5e09e58fd032bcaddc53074881d9b08a4efceb",
+  "pages": 21
+ },
+ "DASC-NAJDI-LOWRISE": {
+  "ok": true,
+  "file": "DASC-NAJDI-LOWRISE.pdf",
+  "size_mb": 26.0,
+  "sha256": "380eeea1c198f0c3543f24d8d620d2cdef250efa13be63f56edb8ceb20800e65",
+  "pages": 22
+ },
+ "DASC-NAJDI-GUIDELINES": {
+  "ok": true,
+  "file": "DASC-NAJDI-GUIDELINES.pdf",
+  "size_mb": 40.4,
+  "sha256": "6889d671a33e7169ca49f7c1f5e74df18b4df36031d8d64fe7598d7a67e75a96",
+  "pages": 70
+ },
+ "AMANA-CARSHADE-2024": {
+  "ok": true,
+  "file": "AMANA-CARSHADE-2024.pdf",
+  "size_mb": 4.6,
+  "sha256": "a4b63e0c647b6c0050e3cfe44dba002e2f9dc7f2271b019a417e4a7376cd9946",
+  "pages": 30
+ },
+ "DGDA-SUBMISSION": {
+  "ok": false,
+  "error": "HTTP Error 522: <none>",
+  "url": "https://eservices.dgda.gov.sa/Manuals/%D9%83%D8%AA%D9%8A%D8%A8-%D8%A7%D8%B1%D8%B4%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA_Architectural%20Package%20Submission%20guidelines.pdf"
+ }
+}

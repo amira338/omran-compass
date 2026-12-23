@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import type { CheckResult, CheckStatus, DataQuality } from '../api'
 import { STATUS } from '../features/results/status'
-import { opWords, shortArticle, withUnit } from '../features/agent/model'
+import { opWords, requiredOf, shortArticle, strictest, withUnit } from '../features/agent/model'
 import { getReport, type ReportData } from '../features/report/reportStore'
 
 const ORDER: CheckStatus[] = ['conflict', 'uncertain', 'compliant']
@@ -113,7 +113,7 @@ export function ReportView({ data, onBack }: { data: ReportData; onBack?: () => 
         <section className="report-section">
           <h2>بيانات المشروع</h2>
           <dl className="kv report-inputs">
-            <dt>نوع المشروع</dt><dd>{LAND_USE[p.land_use] ?? p.land_use}</dd>
+            <dt>نوع المشروع</dt><dd>{LAND_USE[p.land_use] ?? p.land_use}{p.building_type ? ` · ${p.building_type === 'villa' ? 'فيلا' : 'عمارة'}` : ''}</dd>
             <dt>الارتفاع</dt><dd>{num(p.building_height_m)} م</dd>
             <dt>عدد الأدوار</dt><dd>{num(p.floors)}</dd>
             <dt>الارتدادات (أمامي/جانبي/خلفي)</dt><dd>{num(p.setbacks_m.front)} / {num(p.setbacks_m.side)} / {num(p.setbacks_m.rear)} م</dd>
@@ -216,7 +216,7 @@ function ReportRow({ r, referred }: { r: CheckResult; referred?: boolean }) {
       </div>
       <div className="report-row-values">
         <span>قيمة مشروعك: <b>{unitOf(r.project_value, r.unit)}</b></span>
-        <span>الحد: <b>{limitWords(r.operator, r.limit, r.unit)}</b></span>
+        <span>الحد: <b>{strictest(r, '>=') && strictest(r, '<=') ? requiredOf(r) : limitWords(r.operator, r.limit, r.unit)}</b></span>
         {r.margin != null && <span>{r.margin < 0 ? 'تجاوز' : 'الهامش'}: <b>{unitOf(Math.abs(r.margin), r.unit)}</b></span>}
       </div>
       <ul className="report-sources">

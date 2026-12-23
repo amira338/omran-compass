@@ -1,0 +1,61 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: RCRC-WH-T3.1-2025
+requirements:
+  - metric: coverage_ratio
+    value: 60
+    operator: "<="
+    when: "parcel_area_m2 <= 2500"
+    applies_to: [residential]
+    note: "أرض 2,500م² أو أقل، شاملة الملاحق الأرضية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - ضوابط نسبة تغطية الأرض", page: 9, printed_page: 9}
+  - metric: coverage_ratio
+    value: 40
+    operator: "<="
+    when: "parcel_area_m2 > 2500"
+    applies_to: [residential]
+    note: "أرض أكبر من 2,500م²، شاملة الملاحق الأرضية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - ضوابط نسبة تغطية الأرض", page: 9, printed_page: 9}
+  - metric: floors
+    value: 2
+    operator: "<="
+    applies_to: [residential]
+    note: "دوران، ويضاف ملحق علوي 50%"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - عدد الأدوار المسموح بها", page: 9, printed_page: 9}
+  - metric: setback_front_m
+    value: null
+    operator: ">="
+    applies_to: [residential]
+    note: "الدور الأرضي: 30% على الأقل من الواجهة ارتدادها بين صفر و2م، والباقي بدون شروط، فلا يُختصر في رقم واحد"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 9, printed_page: 9}
+  - metric: ground_floor_level_m
+    value: 0.45
+    operator: "<="
+    applies_to: [residential]
+    note: "ارتفاع المبنى عن مستوى الرصيف الخارجي"
+    citation: {article: "الارتفاعات - ضوابط الارتفاعات", page: 15, printed_page: 15}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    applies_to: [residential]
+    note: "موقفان داخل حد الملكية"
+    citation: {article: "أحكام عامة - مواقف السيارات", page: 23, printed_page: 23}
+  - metric: parcel_area_m2
+    value: 1000
+    operator: ">="
+    applies_to: [residential]
+    note: "الحد الأدنى لمساحة الأرض"
+    citation: {article: "أنماط التطوير المتاحة - الفلل", page: 7, printed_page: 7}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "النمط المسموح فلل فقط: وحدة سكنية واحدة لا تُفرز ولا تُجزأ"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "عرض الأرض على الشارع الرئيسي لا يقل عن 25م"
+    citation: {article: "أنماط التطوير المتاحة - الفلل", page: 7, printed_page: 7}
+  - text: "الأراضي 5,000م² فأكثر تُراجع فيها الهيئة الملكية لمدينة الرياض"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "الارتداد الخلفي والجانبي (2): لا شرط للأرضي، و2م على الأقل للأدوار العلوية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 9, printed_page: 9}
+  - text: "ارتفاع كل دور لا يزيد على 4م"
+    citation: {article: "الارتفاعات - ضوابط الارتفاعات", page: 15, printed_page: 15}
+  - text: "يجب توفير فناء داخلي لكل وحدة سكنية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الفناء الداخلي", page: 9, printed_page: 9}

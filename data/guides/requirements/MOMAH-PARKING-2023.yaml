@@ -1,0 +1,13 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-PARKING-2023
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الموقف المائل أو العمودي: عرض 2.8م وطول 5.5م"
+    citation: {article: "الفصل 1 - البند 2", page: 8, printed_page: 7}
+  - text: "الموقف الطولي (الموازي): عرض 2.5م وطول 6.5م"
+    citation: {article: "الفصل 2، جدول 1", page: 10, printed_page: 9}
+  - text: "ممر المواقف العمودية 7.5م. والمائلة 5م باتجاه واحد و7.2م باتجاهين. والمتوازية 4م باتجاه واحد و7م باتجاهين"
+    citation: {article: "الفصل 2، جدول 1", page: 10, printed_page: 9}
+  - text: "مدخل المواقف أو مخرجها: 3.5م باتجاه واحد و7م باتجاهين. ومدخل واحد بعرض 4م يكفي إذا كانت المواقف أقل من 25"
+    citation: {article: "الفصل 2 - البند 1", page: 9, printed_page: 8}

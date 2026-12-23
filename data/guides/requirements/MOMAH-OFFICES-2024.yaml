@@ -1,0 +1,23 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-OFFICES-2024
+requirements:
+  - metric: activity_area_m2
+    value: 18
+    operator: ">="
+    when: "activity == 'office'"
+    note: "مكتب خارجي كجزء من مبنى قائم"
+    exception: "المكتب الداخلي في مبنى مستقل يتبع نظام البناء في المنطقة، والمكتب المغلق داخل حاضنة أعمال يكفيه 7م²"
+    citation: {article: "3.1.1 المتطلبات التخطيطية، جدول 1.3", page: 11, printed_page: 11}
+  - metric: activity_area_m2
+    value: 450
+    operator: ">="
+    when: "activity == 'incubator'"
+    note: "450م² للموقع المستقل"
+    exception: "الدليل يكتفي بـ 250م² إذا كان النشاط جزءاً من مبنى قائم"
+    citation: {article: "3.1.1 المتطلبات التخطيطية، جدول 1.3", page: 11, printed_page: 11}
+  - metric: activity_area_m2
+    value: 250
+    operator: ">="
+    when: "activity == 'incubator'"
+    note: "250م² إذا كان النشاط جزءاً من مبنى قائم"
+    citation: {article: "3.1.1 المتطلبات التخطيطية، جدول 1.3", page: 11, printed_page: 11}

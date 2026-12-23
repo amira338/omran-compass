@@ -1,0 +1,53 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: RCRC-RUC-VILLA-C
+requirements:
+  - metric: coverage_ratio
+    value: 60
+    operator: "<="
+    applies_to: [residential]
+    note: "الدور الأرضي شامل الملحق الأرضي"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - نسبة البناء", page: 6, printed_page: 6}
+  - metric: floors
+    value: 2
+    operator: "<="
+    applies_to: [residential]
+    note: "دوران، ويضاف ملحق علوي بنسبة 50% من الدور الأول"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - عدد الأدوار", page: 6, printed_page: 6}
+  - metric: setback_front_m
+    value: 6
+    operator: "="
+    applies_to: [residential]
+    note: "الدور الأرضي: يلزم البناء على حد الارتداد"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 6, printed_page: 6}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    applies_to: [residential]
+    note: "موقفا سيارة داخل حدود الملكية"
+    citation: {article: "المواقف - ضوابط واشتراطات مواقف السيارات", page: 25, printed_page: 25}
+  - metric: height_m
+    value: 11
+    operator: "<="
+    applies_to: [residential]
+    note: "الارتفاع الكلي للمبنى"
+    citation: {article: "الارتفاعات", page: 13, printed_page: 13}
+  - metric: ground_floor_level_m
+    value: 0.3
+    operator: "<="
+    applies_to: [residential]
+    note: "منسوب الدور الأرضي من صفر إلى 0.30م"
+    citation: {article: "الارتفاعات", page: 13, printed_page: 13}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الدور الأول: نسبة البناء لا تزيد على 55%"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - نسبة البناء", page: 6, printed_page: 6}
+  - text: "الملحق العلوي: لا يزيد على 50% من مساحة الدور الأول، ويتراجع 3م على الأقل عن سترة الواجهة الأمامية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الملحق العلوي", page: 7, printed_page: 7}
+  - text: "الواجهة الأمامية للأدوار العلوية: ارتداد 4.8م أو 6م"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 6, printed_page: 6}
+  - text: "الارتداد الخلفي: لا شرط للأرضي، و2م على الأقل للأدوار العلوية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 6, printed_page: 6}
+  - text: "الارتداد الجانبي: لا شرط للواجهة الجانبية (1)، و2م على الأقل للواجهة الجانبية (2)"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات", page: 6, printed_page: 6}
+  - text: "أبعاد قطعة النموذج: 12.5×24م"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - أبعاد القطعة", page: 6, printed_page: 6}

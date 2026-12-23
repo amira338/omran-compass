@@ -11,6 +11,9 @@ class ProjectType(str, Enum):
     mixed = "mixed"
 
 
+BuildingType = Literal["villa", "apartment"]  # residential only; the guides set different numbers for each
+
+
 class GuideScope(str, Enum):
     general = "general"   # city-wide / national guide
     special = "special"   # area-specific code (e.g. Wadi Hanifa)
@@ -37,6 +40,32 @@ class GuideStatus(str, Enum):
     unavailable = "unavailable"  # listed, but the official file could not be fetched
 
 
+# Land-use tags of the library, in display order: stable key -> Arabic label (the frontend keeps the same list,
+# frontend/src/components/ui.jsx LAND_TYPES). Some have no official guide yet (e.g. heritage of a single site,
+# mosques): they stay unused rather than invented.
+LAND_TYPES: dict[str, str] = {
+    "residential": "سكني",
+    "commercial": "تجاري",
+    "mixed": "مختلط",
+    "offices": "مكاتب",
+    "industrial": "صناعي",
+    "warehouses": "مستودعات",
+    "agricultural": "زراعي",
+    "education": "تعليمي",
+    "health": "صحي",
+    "religious": "ديني (مساجد ومقابر)",
+    "government": "حكومي",
+    "recreation": "ترفيهي وحدائق",
+    "tourism": "سياحي وفندقي",
+    "events": "قاعات ومناسبات",
+    "fuel": "محطات وقود",
+    "vehicles": "خدمات المركبات",
+    "utilities": "مرافق وبنية تحتية",
+    "heritage": "تراثي",
+    "general": "عام (كل الأراضي)",
+}
+
+
 class Guide(BaseModel):
     guide_id: str
     name: str
@@ -53,9 +82,24 @@ class Guide(BaseModel):
     notes: str | None = None
     precedence_clause: dict | None = None  # the guide's own statement on precedence {text, article, page}; shown, never applied
     status: GuideStatus = GuideStatus.verified
+    activities: list[str] = Field(default_factory=list, description="keys of data/guides/activities.json; a guide with "
+                                  "activities is used only when the project is one of them")
     area: str | None = None  # where a special guide applies, in words (until its GIS zone exists)
     pages: int | None = None
     related_versions: list[str] = Field(default_factory=list, description="other files of the same guide; link only, not supersession")
+    # library tags, keys of LAND_TYPES (fixed vocabulary). residential/commercial/mixed/general also drive
+    # applies_to for catalogue guides (scripts/collect_catalog.py); the finer ones are for the library only.
+    land_types: list[str] = Field(default_factory=list, description="land types / activities the guide concerns")
+    shelf: Literal["land", "reference"] = "land"  # reference = official text shown in the library, not used in parcel analysis
+    published: str | None = None  # YYYY-MM the official file was published (from its URL), when known
+
+    @field_validator("land_types")
+    @classmethod
+    def _known_land_types(cls, v: list[str]) -> list[str]:
+        unknown = [t for t in v if t not in LAND_TYPES]
+        if unknown:
+            raise ValueError(f"unknown land_types {unknown}; allowed: {list(LAND_TYPES)}")
+        return v
 
 
 class Requirement(BaseModel):
@@ -69,6 +113,7 @@ class Requirement(BaseModel):
     citation: Citation
     version: str | None = None  # version of the guide the record comes from
     applies_to: list[ProjectType] | None = None  # land uses the record covers (None = all)
+    exception: str | None = None  # the guide itself allows going beyond the value in this case: referred, not a violation
     condition: str | None = None  # the record's condition as written in the table (`when` / `value_expr`)
 
 
@@ -102,6 +147,12 @@ class AnalyzeRequest(BaseModel):
     unit_area_m2: float | None = None
     has_courtyard: bool | None = None
     floors: int | None = Field(None, gt=0, le=80)  # the building's floors (some setbacks depend on it)
+    building_type: BuildingType | None = None
+    activity: str | None = Field(None, max_length=60)
+    area_code: str | None = Field(None, max_length=60)  # the special area the user says the parcel is in
+    units_count: int | None = Field(None, gt=0, le=2000)
+    total_floor_area_m2: float | None = Field(None, gt=0, le=1_000_000)
+    activity_area_m2: float | None = Field(None, gt=0, le=1_000_000)
 
 
 # --- the user's project (what they intend to build) ------------------------------------------
@@ -149,6 +200,15 @@ class ProjectInput(BaseModel):
     avg_unit_area_m2: float | None = Field(None, description="متوسط مساحة الوحدة السكنية (م²)")
     ground_floor_level_m: float | None = Field(None, description="منسوب الدور الأرضي فوق الرصيف (م)")
     has_courtyard: bool | None = Field(None, description="وجود فناء داخلي")
+    building_type: BuildingType | None = Field(None, description="فيلا أو عمارة (للسكني)")
+    activity: str | None = Field(None, max_length=60, description="نوع النشاط (لغير السكني)")
+    activity_area_m2: float | None = Field(None, description="مساحة النشاط (م²)")
+    area_code: str | None = Field(None, max_length=60, description="المنطقة الخاصة التي يذكر المستخدم أن أرضه فيها")
+
+    @field_validator("activity_area_m2")
+    @classmethod
+    def _activity_area(cls, v: float | None) -> float | None:
+        return _check(v, "مساحة النشاط", high=LIMITS["area_m2"])
 
     @field_validator("street_width_m")
     @classmethod

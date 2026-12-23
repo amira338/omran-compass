@@ -24,3 +24,9 @@ Thumbs.db
 !.vscode/extensions.json
 data/guides/text/
 data/guides/extracted/
+
+# local server logs
+logs/
+
+# local backups of the guide lists
+data/guides/_backup_*/

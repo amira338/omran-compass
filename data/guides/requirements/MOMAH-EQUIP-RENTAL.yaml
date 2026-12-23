@@ -1,0 +1,19 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-EQUIP-RENTAL
+requirements:
+  - metric: activity_area_m2
+    value: 24
+    operator: ">="
+    when: "activity == 'equipment_light'"
+    note: "الفئة ب: معدات البناء الخفيفة"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 12, printed_page: 12}
+  - metric: activity_area_m2
+    value: 300
+    operator: ">="
+    when: "activity == 'equipment_heavy'"
+    note: "الفئة أ: معدات البناء الثقيلة"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 12, printed_page: 12}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع والمساحة", page: 11, printed_page: 11}

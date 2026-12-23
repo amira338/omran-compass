@@ -1,0 +1,17 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-GROUP-HOUSING
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "مدخل المبنى على طريق تجميعي أو شرياني، أو شارع محلي لا يقل عرضه عن 20م"
+    citation: {article: "3.1.2", page: 18, printed_page: 18}
+  - text: "يبعد 300م على الأقل عن المدارس والمستشفيات"
+    citation: {article: "3.1.2", page: 18, printed_page: 18}
+  - text: "موقف لكل 40 فرداً، ومواقف حافلات تتسع لنصف الأفراد"
+    citation: {article: "3.1.3", page: 19, printed_page: 19}
+  - text: "المجمعات السكنية للأفراد: مساحات مفتوحة 20% على الأقل من الموقع"
+    citation: {article: "3.2.3", page: 21, printed_page: 21}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1.3", page: 19, printed_page: 19}

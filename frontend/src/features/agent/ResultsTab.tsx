@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { AnalyzeReport, Requirement, CheckResponse } from '../../api'
 import SourceQuote from '../sources/SourceQuote'
 import {
-  UI_STATUS, countsOf, opWords, requiredText, shortArticle, withUnit,
+  UI_STATUS, countsOf, opWords, requiredOf, shortArticle, withUnit,
   type Conflict, type Row, type UiStatus,
 } from './model'
 
@@ -90,7 +90,7 @@ function RequirementRow({ x, onContact }: { x: Row; onContact?: () => void }) {
       <div className="o-rq" role="row">
         <div className="c1" role="cell"><b>{r.label}</b><div className="o-muted o-small">{x.why}</div></div>
         <div className="c2" role="cell">{r.project_value == null ? <span className="o-muted">غير مدخلة</span> : withUnit(r.project_value, r.unit)}</div>
-        <div className="c3" role="cell">{requiredText(r.operator, r.limit, r.unit)}</div>
+        <div className="c3" role="cell">{requiredOf(r)}</div>
         <div className="c4" role="cell"><Chip status={x.status} />
           {onContact && <button type="button" className="o-linkbtn o-small o-contact" onClick={onContact}>تواصل مع مختص</button>}</div>
         <div className="c5" role="cell">

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 
 /** Mirrors ProjectInput in backend/app/core/schemas.py. Kept in memory only, never stored. */
 export type LandUse = 'residential' | 'commercial' | 'mixed'
@@ -16,17 +16,26 @@ export interface ProjectInput {
   avg_unit_area_m2?: number | null
   ground_floor_level_m?: number | null
   has_courtyard?: boolean | null
+  /** residential only: the guides set different numbers for each */
+  building_type?: 'villa' | 'apartment' | null
+  /** commercial and mixed: key from /api/project-options */
+  activity?: string | null
+  activity_area_m2?: number | null
+  /** a special area with its own code and no map layer: what the user says, never inferred */
+  area_code?: string | null
 }
 
 export type NumField = 'building_height_m' | 'floors' | 'setback_front' | 'setback_side' | 'setback_rear'
   | 'built_footprint_m2' | 'total_floor_area_m2' | 'units_count' | 'parking_spaces'
-  | 'street_width_m' | 'avg_unit_area_m2' | 'ground_floor_level_m'
+  | 'street_width_m' | 'avg_unit_area_m2' | 'ground_floor_level_m' | 'activity_area_m2'
+export type BuildingType = '' | 'villa' | 'apartment'
 export type Courtyard = '' | 'yes' | 'no'
 /** fields the form can compute from the parcel (see buildable.ts) */
 export type AutoField = 'built_footprint_m2' | 'total_floor_area_m2'
 
 /** What the inputs hold: text as typed, so a half-typed number is not lost. */
-export type Draft = Record<NumField, string> & { land_use: LandUse; has_courtyard: Courtyard }
+export type Draft = Record<NumField, string> & { land_use: LandUse; has_courtyard: Courtyard
+  building_type: BuildingType; activity: string; area_code: string }
 
 // same limits and wording as the backend model; they only catch typing mistakes
 const RULES: Record<NumField, { label: string; max: number; zero?: boolean; int?: boolean; optional?: boolean }> = {
@@ -42,12 +51,13 @@ const RULES: Record<NumField, { label: string; max: number; zero?: boolean; int?
   street_width_m: { label: 'عرض الشارع', max: 200, optional: true },
   avg_unit_area_m2: { label: 'متوسط مساحة الوحدة', max: 10_000, optional: true },
   ground_floor_level_m: { label: 'منسوب الدور الأرضي', max: 5, zero: true, optional: true },
+  activity_area_m2: { label: 'مساحة النشاط', max: 1_000_000, optional: true },
 }
 
 const EMPTY: Draft = { land_use: 'residential', building_height_m: '', floors: '', setback_front: '',
   setback_side: '', setback_rear: '', built_footprint_m2: '', total_floor_area_m2: '',
   units_count: '', parking_spaces: '', street_width_m: '', avg_unit_area_m2: '', ground_floor_level_m: '',
-  has_courtyard: '' }
+  has_courtyard: '', building_type: '', activity: '', activity_area_m2: '', area_code: '' }
 
 /** Example values for the demo parcel P-002 (3,362 m²): a small residential block of 12 flats,
  *  editable, not a recommendation. */
@@ -78,8 +88,13 @@ export function useProjectInput(initial: Partial<Draft> = {}) {
   const [draft, setDraft] = useState<Draft>({ ...EMPTY, ...initial })
   const [touched, setTouched] = useState<Partial<Record<NumField, boolean>>>({})
   // the two areas follow the parcel and the setbacks until the user types one (or an example fills it)
-  const [manual, setManual] = useState<Record<AutoField, boolean>>(() => ({
+  const [manual, setManualState] = useState<Record<AutoField, boolean>>(() => ({
     built_footprint_m2: !!initial.built_footprint_m2, total_floor_area_m2: !!initial.total_floor_area_m2 }))
+  // read by setAuto: an example filled in the same commit must not be overwritten by the computed value
+  const manualNow = useRef(manual)
+  const setManual = useCallback((f: (m: Record<AutoField, boolean>) => Record<AutoField, boolean>) => {
+    manualNow.current = f(manualNow.current); setManualState(manualNow.current)
+  }, [])
 
   const set = useCallback(<K extends keyof Draft>(k: K, v: Draft[K]) => {
     setDraft((d) => ({ ...d, [k]: v }))
@@ -94,7 +109,7 @@ export function useProjectInput(initial: Partial<Draft> = {}) {
     }))
   }, [])
   /** writes a computed value without making the field the user's own */
-  const setAuto = useCallback((k: AutoField, v: string) => setDraft((d) => (d[k] === v ? d : { ...d, [k]: v })), [])
+  const setAuto = useCallback((k: AutoField, v: string) => !manualNow.current[k] && setDraft((d) => (d[k] === v ? d : { ...d, [k]: v })), [])
   const resetAuto = useCallback((k: AutoField) => setManual((m) => ({ ...m, [k]: false })), [])
 
   const errors = useMemo(() => {
@@ -124,6 +139,10 @@ export function useProjectInput(initial: Partial<Draft> = {}) {
       street_width_m: opt('street_width_m'), avg_unit_area_m2: opt('avg_unit_area_m2'),
       ground_floor_level_m: opt('ground_floor_level_m'),
       has_courtyard: draft.has_courtyard === '' ? null : draft.has_courtyard === 'yes',
+      building_type: draft.land_use === 'residential' ? draft.building_type || null : null,
+      activity: draft.land_use === 'residential' ? null : draft.activity || null,
+      activity_area_m2: draft.land_use === 'residential' ? null : opt('activity_area_m2'),
+      area_code: draft.area_code || null,
     }
   }, [draft, errors])
 
@@ -165,5 +184,7 @@ export function toDraft(p: ProjectInput): Draft {
     street_width_m: s(p.street_width_m), avg_unit_area_m2: s(p.avg_unit_area_m2),
     ground_floor_level_m: s(p.ground_floor_level_m),
     has_courtyard: p.has_courtyard == null ? '' : p.has_courtyard ? 'yes' : 'no',
+    building_type: p.building_type ?? '', activity: p.activity ?? '', activity_area_m2: s(p.activity_area_m2),
+    area_code: p.area_code ?? '',
   }
 }

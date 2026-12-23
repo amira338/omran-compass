@@ -5,18 +5,21 @@ requirements:
   - metric: coverage_ratio
     value: 65
     operator: "<="
+    when: "building_type == 'apartment'"
     applies_to: [residential, mixed]
     note: "نسبة البناء بالدور الأرضي - العمائر السكنية/السكنية التجارية"
     citation: {article: "البند 2-4 فقرة 1", page: 22, printed_page: 21}
   - metric: setback_front_m
     value_expr: "max(street_width_m / 5, 3)"
     operator: ">="
+    when: "building_type == 'apartment'"
     applies_to: [residential, mixed]
     note: "الارتداد الأمامي خُمس عرض الشارع ولا يقل عن 3م"
     citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
   - metric: parking_per_unit
     value: 1.5
     operator: ">="
+    when: "building_type == 'apartment'"
     applies_to: [residential, mixed]
     note: "1.5 موقف لكل وحدة سكنية (شقة)"
     citation: {article: "البند 2-4 فقرة 6", page: 22, printed_page: 21}
@@ -39,28 +42,107 @@ requirements:
   - metric: setback_side_m
     value: 2
     operator: ">="
-    when: "floors <= 5"
+    when: "building_type == 'apartment' and floors <= 5"
     applies_to: [residential, mixed]
     note: "الارتداد من المجاورين 2م للمباني خمسة أدوار فأقل"
     citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
   - metric: setback_side_m
     value: 3
     operator: ">="
-    when: "floors > 5"
+    when: "building_type == 'apartment' and floors > 5"
     applies_to: [residential, mixed]
     note: "الارتداد من المجاورين 3م للمباني أكثر من خمسة أدوار"
     citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
   - metric: setback_rear_m
     value: 2
     operator: ">="
-    when: "floors <= 5"
+    when: "building_type == 'apartment' and floors <= 5"
     applies_to: [residential, mixed]
     note: "الارتداد من المجاورين 2م للمباني خمسة أدوار فأقل"
     citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
   - metric: setback_rear_m
     value: 3
     operator: ">="
-    when: "floors > 5"
+    when: "building_type == 'apartment' and floors > 5"
     applies_to: [residential, mixed]
     note: "الارتداد من المجاورين 3م للمباني أكثر من خمسة أدوار"
     citation: {article: "البند 2-4 فقرة 4", page: 22, printed_page: 21}
+  # Villas (clause 1-4), and what clause 3 says a villa and a block of flats are.
+  - metric: coverage_ratio
+    value: 75
+    operator: "<="
+    when: "building_type == 'villa'"
+    applies_to: [residential]
+    note: "نسبة البناء بالدور الأرضي شاملة الملاحق الأرضية - الفلل السكنية"
+    citation: {article: "البند 1-4 فقرة 1", page: 18, printed_page: 17}
+  - metric: setback_front_m
+    value_expr: "6 if street_width_m >= 30 else max(street_width_m / 5, 3)"
+    operator: ">="
+    when: "building_type == 'villa'"
+    applies_to: [residential]
+    note: "الفلل: خُمس عرض الشارع ولا يقل عن 3م، و6م على الشوارع بعرض 30م فأكثر"
+    citation: {article: "البند 1-4 فقرة 4 و5", page: 18, printed_page: 17}
+  - metric: setback_side_m
+    value: 1.5
+    operator: ">="
+    when: "building_type == 'villa'"
+    applies_to: [residential]
+    note: "الفلل: الارتداد من المجاورين. الجانب المطل على شارع له حكم آخر (خُمس عرضه ولا يقل عن 2م)، والبناء على حد الجار يتطلب موافقة الأمانة"
+    citation: {article: "البند 1-4 فقرة 4", page: 18, printed_page: 17}
+  - metric: setback_rear_m
+    value: 1.5
+    operator: ">="
+    when: "building_type == 'villa'"
+    applies_to: [residential]
+    note: "الفلل: الارتداد من المجاورين. الخلفي المطل على شارع له حكم آخر (خُمس عرضه ولا يقل عن 2م)، والبناء على حد الجار يتطلب موافقة الأمانة"
+    citation: {article: "البند 1-4 فقرة 4", page: 18, printed_page: 17}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "building_type == 'villa' and parcel_area_m2 / units_count <= 400"
+    applies_to: [residential]
+    note: "موقف واحد لكل فيلا على أرض مساحتها 400م² أو أقل"
+    citation: {article: "البند 1-4 فقرة 14", page: 22, printed_page: 21}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    when: "building_type == 'villa' and parcel_area_m2 / units_count > 400"
+    applies_to: [residential]
+    note: "موقفان لكل فيلا على أرض مساحتها أكبر من 400م²"
+    citation: {article: "البند 1-4 فقرة 14", page: 22, printed_page: 21}
+  - metric: floors
+    value: 2
+    operator: "<="
+    when: "building_type == 'villa'"
+    applies_to: [residential]
+    note: "الفيلا دوران بحد أقصى، ويضاف ملحق علوي وقبو"
+    citation: {article: "البند 1-3", page: 14, printed_page: 13}
+  - metric: height_m
+    value: 14
+    operator: "<="
+    when: "building_type == 'villa'"
+    applies_to: [residential]
+    note: "أقصى ارتفاع للفيلا"
+    citation: {article: "البند 5-1-5 فقرة 3", page: 26, printed_page: 25}
+  - metric: height_m
+    value: 23
+    operator: "<="
+    when: "building_type == 'apartment'"
+    applies_to: [residential, mixed]
+    note: "حد ارتفاع العمائر السكنية في تصنيف الدليل، وما زاد عنه له تصنيف آخر"
+    citation: {article: "البند 2-3 و3-3 و4-3", page: 15, printed_page: 14}
+  - metric: parking_spaces
+    value_expr: "ceil(1.5 * units_count) + ceil(activity_area_m2 / 45)"
+    operator: ">="
+    applies_to: [mixed]
+    note: "العمائر السكنية التجارية: 1.5 موقف لكل شقة، وموقف لكل 45م² من المساحة التجارية (لا يقل عن موقف لكل محل)"
+    citation: {article: "البند 2-4 فقرة 5 و6", page: 22, printed_page: 21}
+other:
+  - text: "الفلل: نسبة بناء الدور الأول لا تزيد على 75%"
+    citation: {article: "البند 1-4 فقرة 2", page: 18, printed_page: 17}
+  - text: "الفلل: الملحق العلوي لا يزيد على 70% من مساحة الدور الذي تحته"
+    citation: {article: "البند 1-4 فقرة 3", page: 18, printed_page: 17}
+  - text: "الفلل: الارتداد من الساحات لا يقل عن 3م"
+    citation: {article: "البند 1-4 فقرة 4", page: 18, printed_page: 17}
+  - text: "العمائر: نسبة بناء الأدوار العلوية لا تزيد على 75%"
+    citation: {article: "البند 2-4 فقرة 2", page: 22, printed_page: 21}

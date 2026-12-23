@@ -121,7 +121,7 @@ export default function LandingPage({ theme, setTheme }: { theme: Theme; setThem
                 <b className="lp-card-h">الأدلة السارية</b>
                 <div className="lp-row"><span>اشتراطات المباني السكنية</span><small>1446هـ</small></div>
                 <div className="lp-row"><span>الكود العمراني · وادي حنيفة T5.2</span><small>2.0</small></div>
-                <div className="lp-card-note">استُبعدت نسخة ملغاة: T5.2 (1.0)</div>
+                <div className="lp-card-note">استُبعدت نسخة ملغاة: T5.2 (2.0)</div>
               </div>
               <div className="lp-card c2">
                 <b className="lp-card-h">أهم الأرقام</b>

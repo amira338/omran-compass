@@ -3,8 +3,8 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import type * as GeoJSON from 'geojson'
 import MapView, { type Basemap, type EnvelopeProps, type LngLat, type MapHandle } from '../features/map/MapView'
 import ProjectForm from '../features/project-form/ProjectForm'
-import { toDraft, toNumber, useProjectInput, type LandUse, type ProjectInput } from '../features/project-form/useProjectInput'
-import { getParcelInfo, getZones, type ParcelInfo, checkProject, type CheckResponse, type SiteConditions, analyzeParcel, type AnalyzeReport, getEnvelope, isParcel, type EnvelopeResponse, type GuideFeature, type Side, searchDistricts, healthOnce } from '../api'
+import { toDraft, toNumber, useProjectInput, type BuildingType, type LandUse, type ProjectInput } from '../features/project-form/useProjectInput'
+import { getParcelInfo, getProjectOptions, type ProjectOptions, getZones, type ParcelInfo, checkProject, type CheckResponse, type SiteConditions, analyzeParcel, type AnalyzeReport, getEnvelope, isParcel, type EnvelopeResponse, type GuideFeature, type Side, searchDistricts, healthOnce } from '../api'
 import { setReport, type ReportData } from '../features/report/reportStore'
 import { EXAMPLES, exampleById } from '../features/examples'
 import AgentPanel, { type Phase } from '../features/agent/AgentPanel'
@@ -96,7 +96,9 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
   const [query, setQuery] = useState('')
   const [hits, setHits] = useState<District[] | null>(null)
 
+  const [options, setOptions] = useState<ProjectOptions | null>(null)
   useEffect(() => {
+    getProjectOptions().then(setOptions).catch(() => setOptions(null)) // the form works without them
     healthOnce().then((h) => setOffline(Boolean(h?.offline)))
     // the city-wide zone is a synthetic rectangle: only the guide zones are drawn on the map
     getZones().then((fc) => setZones({ ...fc, features: fc.features.filter((f) => f.properties?.boundary !== 'city') }))
@@ -126,7 +128,10 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
     setCheckSkipped(!p); setCheckedProject(p); setRevealed(0); setT0(performance.now()); setNow(performance.now()); setT1(null)
     setScenario(null); setHidden({}); setDrawer(false); setSavedId(null)
     const street = p?.street_width_m ?? (mode === 'draw' ? toNumber(project.draft.street_width_m) : null)
-    const common = { project_type: landUse, floors: p?.floors ?? null, has_courtyard: p?.has_courtyard ?? null }
+    const common = { project_type: landUse, floors: p?.floors ?? null, has_courtyard: p?.has_courtyard ?? null,
+      building_type: landUse === 'residential' ? project.draft.building_type || null : null,
+      activity: landUse === 'residential' ? null : project.draft.activity || null, area_code: project.draft.area_code || null,
+      activity_area_m2: p?.activity_area_m2 ?? null, units_count: p?.units_count ?? null, total_floor_area_m2: p?.total_floor_area_m2 ?? null }
     try {
       const e = await getEnvelope(mode === 'sample' ? { ...common, parcel_id: sampleId }
         : { ...common, parcel_geometry: polygon, front_side: frontSide, street_width_m: street })
@@ -379,7 +384,8 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
             </div>
             {v ? (
               <div className="o-kvs">
-                <span className="o-kv">{LAND_USE[v.land_use]}</span>
+                <span className="o-kv">{v.building_type ? (v.building_type === 'villa' ? 'فيلا' : 'عمارة سكنية')
+                  : options?.activities.find((a) => a.key === v.activity)?.label ?? LAND_USE[v.land_use]}</span>
                 <span className="o-kv">أدوار <b>{fmt(v.floors)}</b></span>
                 <span className="o-kv">ارتفاع <b>{fmt(v.building_height_m)} م</b></span>
                 <span className="o-kv">ارتداد أمامي <b>{fmt(v.setbacks_m.front)} م</b></span>
@@ -484,6 +490,38 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
                   <label className="field">واجهة القطعة على الشارع
                     <select value={frontSide} onChange={(e) => setFrontSide(e.target.value as Side)}>
                       {SIDES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                    </select>
+                  </label>
+                )}
+              </div>
+              <div className="grid-2">
+                {project.draft.land_use === 'residential' ? (
+                  <label className="field">نوع المبنى
+                    <select value={project.draft.building_type} onChange={(e) => project.set('building_type', e.target.value as BuildingType)}>
+                      <option value="">غير محدد</option><option value="villa">فيلا</option><option value="apartment">عمارة سكنية</option>
+                    </select>
+                  </label>
+                ) : (options?.activities.length ?? 0) > 0 && (
+                  <label className="field">نوع النشاط
+                    <select value={project.draft.activity} onChange={(e) => project.set('activity', e.target.value)}>
+                      <option value="">غير محدد</option>
+                      {[...new Set(options!.activities.map((a) => a.group))].map((g) => (
+                        <optgroup key={g} label={g}>
+                          {options!.activities.filter((a) => a.group === g).map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                {(options?.areas.length ?? 0) > 0 && (
+                  <label className="field">أرضك في منطقة لها كود خاص؟
+                    <select value={project.draft.area_code} onChange={(e) => project.set('area_code', e.target.value)}>
+                      <option value="">لا، أو لا أعرف</option>
+                      {[...new Set(options!.areas.map((a) => a.group))].map((g) => (
+                        <optgroup key={g} label={g}>
+                          {options!.areas.filter((a) => a.group === g).map((a) => <option key={a.zone_id} value={a.zone_id}>{a.name}</option>)}
+                        </optgroup>
+                      ))}
                     </select>
                   </label>
                 )}

@@ -1,0 +1,63 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-TRANSPORT-CENTERS
+requirements:
+  - metric: parcel_area_m2
+    value: 600
+    operator: ">="
+    when: "activity in ('bus_transport', 'bus_depot', 'goods_transport')"
+    note: "على كامل مساحة الأرض"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: parcel_area_m2
+    value: 900
+    operator: ">="
+    when: "activity == 'truck_depot'"
+    note: "على كامل مساحة الأرض"
+    citation: {article: "3.2، جدول 2", page: 14, printed_page: 14}
+  - metric: street_width_m
+    value: 30
+    operator: ">="
+    when: "activity in ('bus_transport', 'bus_depot', 'goods_transport')"
+    note: "شارع تجاري، وواجهة الأرض عليه 30م على الأقل"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: coverage_ratio
+    value: 20
+    operator: "<="
+    when: "activity == 'bus_transport'"
+    note: "النقل بالحافلات"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: coverage_ratio
+    value: 30
+    operator: "<="
+    when: "activity in ('bus_depot', 'goods_transport')"
+    note: "مركز إيواء الحافلات ونقل البضائع"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: coverage_ratio
+    value: 30
+    operator: "<="
+    when: "activity == 'truck_depot'"
+    note: "مركز إيواء أو تأجير الشاحنات"
+    citation: {article: "3.2، جدول 2", page: 14, printed_page: 14}
+  - metric: parking_spaces
+    value_expr: "ceil(min(parcel_area_m2, 600) / 100 + max(parcel_area_m2 - 600, 0) / 200)"
+    operator: ">="
+    when: "activity in ('bus_transport', 'bus_depot', 'goods_transport')"
+    note: "مواقف السيارات: موقف لكل 100م² حتى 600م²، ثم موقف لكل 200م²"
+    exception: "الدليل لا يوضح هل تُحسب المواقف على مساحة الأرض أو البناء، وحُسبت هنا على الأرض"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - metric: parking_spaces
+    value_expr: "ceil(min(parcel_area_m2, 2000) / 100 + max(parcel_area_m2 - 2000, 0) / 200)"
+    operator: ">="
+    when: "activity == 'truck_depot'"
+    note: "مواقف السيارات: موقف لكل 100م² حتى 2000م²، ثم موقف لكل 200م²"
+    exception: "الدليل لا يوضح هل تُحسب المواقف على مساحة الأرض أو البناء، وحُسبت هنا على الأرض"
+    citation: {article: "3.2، جدول 2", page: 14, printed_page: 14}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "موقف حافلة لكل 100م² لمراكز الحافلات، وموقف شاحنة لكل 100م² لنقل البضائع"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+  - text: "دراسة مرورية على الموقع والطرق المحيطة"
+    citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.2، جدول 1", page: 13, printed_page: 13}

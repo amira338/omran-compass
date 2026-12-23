@@ -1,0 +1,36 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-TRAINING
+requirements:
+  - metric: activity_area_m2
+    value: 85
+    operator: ">="
+    when: "activity == 'training_center'"
+    note: "المراكز التدريبية ضمن مبنى قائم"
+    citation: {article: "3.1.1، جدول 3-1", page: 11, printed_page: 11}
+  - metric: activity_area_m2
+    value: 200
+    operator: ">="
+    when: "activity == 'training_institute'"
+    note: "المعاهد التدريبية ضمن مبنى قائم"
+    citation: {article: "3.1.1، جدول 3-1", page: 11, printed_page: 11}
+  - metric: activity_area_m2
+    value: 400
+    operator: ">="
+    when: "activity == 'training_higher'"
+    note: "معاهد التدريب العالي ضمن مبنى قائم"
+    citation: {article: "3.1.1، جدول 3-1", page: 11, printed_page: 11}
+  - metric: parcel_area_m2
+    value: 400
+    operator: ">="
+    note: "إذا كان المبنى في موقع مستقل"
+    citation: {article: "3.1.1، جدول 3-1", page: 11, printed_page: 11}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الأنشطة التدريبية الأخرى: 48م² على الأقل ضمن مبنى قائم"
+    citation: {article: "3.1.1، جدول 3-1", page: 11, printed_page: 11}
+  - text: "مدارس تعليم القيادة: ميدان لا يقل عن 70000م² للفئة أ، و55000م² للفئة ب، و30000م² للفئة ج، و40000م² للفئتين د وهـ، مع إضافة 10% للمباني"
+    citation: {article: "3.1.2، جدول 3-3", page: 12, printed_page: 12}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1.1، جدول 3-2", page: 11, printed_page: 11}

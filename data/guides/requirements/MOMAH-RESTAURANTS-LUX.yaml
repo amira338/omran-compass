@@ -1,0 +1,16 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-RESTAURANTS-LUX
+requirements:
+  - metric: activity_area_m2
+    value: 100
+    operator: ">="
+    note: "الحد الأدنى لمساحة الموقع"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 17, printed_page: 17}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المبنى المستقل المجاور للسكن: سور لا يقل عن 2.4م من جهة الجار السكني"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 17, printed_page: 17}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع والمساحة", page: 17, printed_page: 17}

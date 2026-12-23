@@ -4,7 +4,7 @@ import type { CheckResult, CheckStatus, SiteConditions, Side, WhatIfRequest } fr
 import type { ProjectInput } from '../project-form/useProjectInput'
 import { useWhatIf } from '../whatif/useWhatIf'
 import { Chip } from './ResultsTab'
-import { fmt, requiredText, shortArticle, withUnit, type UiStatus } from './model'
+import { breachWords, fmt, requiredText, shortArticle, withUnit, type UiStatus } from './model'
 
 type Key = 'floors' | 'building_height_m' | 'parking_spaces' | 'front' | 'side' | 'rear' | 'built_footprint_m2'
 interface Control { key: Key; label: string; unit: string; min: number; max: number; step: number; metric: string }
@@ -90,7 +90,7 @@ export default function WhatIfTab({ base, geometry, frontSide, conditions, parce
                     ? `${r.operator === '<=' ? 'الحد الأقصى' : 'المطلوب'} ${requiredText(r.operator, r.limit, r.unit)}${src ? ` · ${shortArticle(src.article)} ص${src.printed_page ?? src.page}` : ''}`
                     : 'لا يوجد اشتراط موثق لهذا البند'}</span>
                   {st && <Chip status={st}>{r && v !== was && uiOf(result?.base.results.find((b) => b.metric === c.metric)?.status ?? null) !== st
-                    ? (st === 'ok' ? 'صار متوافقًا' : st === 'bad' ? 'يتجاوز الحد' : 'يحتاج تفسير') : undefined}</Chip>}
+                    ? (st === 'ok' ? 'صار متوافقًا' : st === 'bad' ? (r ? breachWords(r.operator) : 'مخالف') : 'يحتاج تفسير') : undefined}</Chip>}
                 </div>
               </div>
             )

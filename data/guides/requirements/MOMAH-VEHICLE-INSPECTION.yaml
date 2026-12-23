@@ -1,0 +1,26 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-VEHICLE-INSPECTION
+requirements:
+  - metric: parcel_area_m2
+    value: 1250
+    operator: ">="
+    note: "أقل مساحة: من 1 إلى 2 مسار فحص للمركبات"
+    citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 250)"
+    operator: ">="
+    applies_to: [commercial]
+    note: "موقف سيارة لكل 250م² من مساحة البناء"
+    citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المساحة حسب المسارات: 2450م² لثلاثة أو أربعة مسارات للمركبات، و3800م² مع المقطورات، و3500 أو 6400م² لخمسة مسارات"
+    citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}
+  - text: "الواجهة: 35م لمحطات المركبات حتى 4 مسارات، و41م مع المقطورات، و45 أو 55م لخمسة مسارات"
+    citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}
+  - text: "موقف شاحنة أو حافلة لكل 600م² لفحص الشاحنات والمقطورات"
+    citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1، جدول 1", page: 12, printed_page: 12}

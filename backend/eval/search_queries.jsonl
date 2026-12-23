@@ -1,0 +1,12 @@
+{"q": "وين يوقف الزباين عند المحل؟", "expect": ["MOMAH-PARKING-2023", "MOMAH-PAID-PARKING", "MOMAH-VEHICLE-PARKING", "MOMAH-MALLS-2024", "MOMAH-GROCERY", "MOMAH-CLOSED-STORES", "MOMAH-RES-2024", "MOMAH-RES-2025-11", "MOMAH-OFFICES-2024", "MOMAH-PLANNING-STANDARDS", "SBD-T5.2-v1.3", "SBD-T5.3-v1.3", "SBD-T6-v1.3"], "answer": ["مواقف السيارات", "100"], "note": "planning standards and the Sports Boulevard codes added after reading their pages: they give parking per 100 m2 of shop floor"}
+{"q": "كم دور أقدر أبني في فلتي", "expect": ["MOMAH-RES-2024", "MOMAH-RES-2025-11", "RCRC-RUC-VILLA-A", "RCRC-RUC-VILLA-B", "RCRC-RUC-VILLA-C", "RCRC-RUC-VILLA-D", "DASC-NAJDI-VILLAS", "DASC-NAJDI-LOWRISE", "RCRC-WH-T3.1-2025", "RCRC-WH-T3.2-2025", "SBD-T3.1-v1.3", "SBD-T3.2-v1.3"]}
+{"q": "المسافة بين البيت والشارع", "expect": ["MOMAH-RES-2024", "MOMAH-RES-2025-11", "RCRC-RUC-VILLA-A", "RCRC-RUC-VILLA-B", "RCRC-RUC-VILLA-C", "RCRC-RUC-VILLA-D", "RCRC-WH-T3.1-2025", "RCRC-WH-T3.2-2025", "SBD-T3.1-v1.3", "SBD-T3.2-v1.3", "MOMAH-ROADS-BUILDINGS-LAW"], "answer": ["ارتداد"]}
+{"q": "شروط محطة بنزين", "expect": ["MOMAH-FUEL-STATIONS"]}
+{"q": "أبي أفتح مصنع", "expect": ["MOMAH-FACTORIES"]}
+{"q": "لوحة المحل كم مقاسها", "expect": ["MOMAH-SIGNS-RIYADH", "MOMAH-SIGNS-TABUK"]}
+{"q": "وش المطلوب عشان أفتح مطعم", "expect": ["MOMAH-RESTAURANTS", "MOMAH-RESTAURANTS-LUX"]}
+{"q": "نسبة البناء المسموحة في الأرض السكنية", "expect": ["MOMAH-RES-2024", "MOMAH-RES-2025-11", "RCRC-RUC-VILLA-A", "RCRC-RUC-VILLA-B", "RCRC-RUC-VILLA-C", "RCRC-RUC-VILLA-D", "RCRC-WH-T3.1-2025", "RCRC-WH-T3.2-2025", "RCRC-WH-T5.2-2024", "SBD-T3.1-v1.3", "SBD-T3.2-v1.3"], "answer": ["نسبة البناء", "%"]}
+{"q": "مستودع تخزين بضاعة", "expect": ["MOMAH-WAREHOUSES"]}
+{"q": "كم أقصى ارتفاع للبرج", "expect": ["MOMAH-TOWERS-2023"], "answer": ["ارتفاع", "90"]}
+{"q": "أبي أفتح بقالة", "expect": ["MOMAH-GROCERY"]}
+{"q": "مواقف ذوي الإعاقة", "expect": ["MOMAH-PARKING-2023", "RCRC-ACCESSIBILITY", "MOMAH-PAID-PARKING"], "answer": ["مواقف", "الإعاقة"]}

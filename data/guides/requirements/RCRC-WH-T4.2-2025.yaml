@@ -1,0 +1,270 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: RCRC-WH-T4.2-2025
+requirements:
+  - metric: coverage_ratio
+    value: 75
+    operator: "<="
+    when: "building_type == 'apartment' and has_courtyard"
+    applies_to: [residential, mixed]
+    note: "العمائر مع فناء داخلي لا يقل عن 6% من الأرض"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - العمائر - نسبة تغطية الأرض", page: 11, printed_page: 11}
+  - metric: coverage_ratio
+    value: 70
+    operator: "<="
+    when: "building_type == 'apartment' and not has_courtyard"
+    applies_to: [residential, mixed]
+    note: "العمائر مع حوش لا يقل عن 8% من الأرض"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - العمائر - نسبة تغطية الأرض", page: 11, printed_page: 11}
+  - metric: coverage_ratio
+    value: 75
+    operator: "<="
+    when: "building_type == 'villa' and units_count == 1"
+    applies_to: [residential]
+    note: "الفلل المنفصلة"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الفلل المنفصلة - نسبة تغطية الأرض", page: 69, printed_page: 73}
+  - metric: coverage_ratio
+    value: 75
+    operator: "<="
+    when: "building_type == 'villa' and units_count == 2"
+    applies_to: [residential]
+    note: "الوحدات المفروزة (من وحدتين إلى 6)"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الوحدات المفروزة - نسبة تغطية الأرض", page: 55, printed_page: 59}
+  - metric: coverage_ratio
+    value: 75
+    operator: "<="
+    when: "building_type == 'villa' and units_count >= 3 and has_courtyard"
+    applies_to: [residential]
+    note: "التاون هاوس مع فناء داخلي"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - التاون هاوس - نسبة تغطية الأرض", page: 37, printed_page: 41}
+  - metric: coverage_ratio
+    value: 70
+    operator: "<="
+    when: "building_type == 'villa' and units_count >= 3 and not has_courtyard"
+    applies_to: [residential]
+    note: "التاون هاوس مع حوش"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - التاون هاوس - نسبة تغطية الأرض", page: 37, printed_page: 41}
+  - metric: floors
+    value: 3
+    operator: "<="
+    applies_to: [residential, mixed]
+    note: "ثلاثة أدوار بحد أقصى في كل الأنماط، ويضاف ملحق علوي 10%"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - العمائر - عدد الأدوار", page: 11, printed_page: 11}
+  - metric: floors
+    value: 2
+    operator: ">="
+    applies_to: [residential, mixed]
+    note: "دوران بحد أدنى في كل الأنماط"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - العمائر - عدد الأدوار", page: 11, printed_page: 11}
+  - metric: setback_front_m
+    value: null
+    operator: ">="
+    when: "building_type == 'apartment'"
+    applies_to: [residential, mixed]
+    note: "العمائر: 60% على الأقل من واجهة الدور الأرضي ارتدادها بين 6 و8م، والباقي بدون شروط، فلا يُختصر في رقم واحد"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - العمائر - الارتدادات", page: 11, printed_page: 11}
+  - metric: setback_front_m
+    value: 6
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 1"
+    applies_to: [residential]
+    note: "الفلل المنفصلة: 60% على الأقل من الواجهة بين 6 و8م، والباقي 6م على الأقل"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الفلل المنفصلة - الارتدادات", page: 69, printed_page: 73}
+  - metric: setback_front_m
+    value: 6
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 2"
+    applies_to: [residential]
+    note: "الوحدات المفروزة: 60% على الأقل من الواجهة بين 6 و8م، والباقي 6م على الأقل"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الوحدات المفروزة - الارتدادات", page: 55, printed_page: 59}
+  - metric: setback_front_m
+    value: 6
+    operator: ">="
+    when: "building_type == 'villa' and units_count >= 3"
+    applies_to: [residential]
+    note: "التاون هاوس: 40% على الأقل من الواجهة بين 6 و8م، والباقي 6م على الأقل"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - التاون هاوس - الارتدادات", page: 37, printed_page: 41}
+  - metric: setback_rear_m
+    value: 2
+    operator: ">="
+    when: "building_type == 'apartment'"
+    applies_to: [residential, mixed]
+    note: "العمائر"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - العمائر - الارتدادات", page: 11, printed_page: 11}
+  - metric: setback_rear_m
+    value: 2
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 1"
+    applies_to: [residential]
+    note: "الفلل المنفصلة"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الفلل المنفصلة - الارتدادات", page: 69, printed_page: 73}
+  - metric: setback_rear_m
+    value: 2
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 2"
+    applies_to: [residential]
+    note: "الوحدات المفروزة"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الوحدات المفروزة - الارتدادات", page: 55, printed_page: 59}
+  - metric: setback_side_m
+    value: 2
+    operator: ">="
+    when: "building_type == 'apartment'"
+    applies_to: [residential, mixed]
+    note: "العمائر"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - العمائر - الارتدادات", page: 11, printed_page: 11}
+  - metric: setback_side_m
+    value: 2
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 1"
+    applies_to: [residential]
+    note: "الفلل المنفصلة"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الفلل المنفصلة - الارتدادات", page: 69, printed_page: 73}
+  - metric: setback_side_m
+    value: 2
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 2"
+    applies_to: [residential]
+    note: "الوحدات المفروزة"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الوحدات المفروزة - الارتدادات", page: 55, printed_page: 59}
+  - metric: setback_rear_m
+    value: 2
+    operator: ">="
+    when: "building_type == 'villa' and units_count >= 3"
+    applies_to: [residential]
+    note: "التاون هاوس: لقطعة الأرض كاملة. ومع ممر خلفي يُسمح بكراج في الدور الأرضي يصل إلى حد الملكية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - التاون هاوس - الارتدادات", page: 37, printed_page: 41}
+  - metric: setback_side_m
+    value: null
+    operator: ">="
+    when: "building_type == 'villa' and units_count >= 3"
+    applies_to: [residential]
+    note: "التاون هاوس يُبنى على الصامت من الجانبين، والوحدات المفروزة ترتد 2م، فيعتمد على النمط"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - التاون هاوس - الارتدادات", page: 37, printed_page: 41}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "building_type == 'apartment' and unit_area_m2 <= 130"
+    applies_to: [residential, mixed]
+    note: "شقة مساحتها 130م² أو أقل"
+    citation: {article: "الأحكام العامة - عدد مواقف السيارات للشقق السكنية", page: 26, printed_page: 26}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    when: "building_type == 'apartment' and unit_area_m2 > 130"
+    applies_to: [residential, mixed]
+    note: "شقة مساحتها أكبر من 130م²"
+    citation: {article: "الأحكام العامة - عدد مواقف السيارات للشقق السكنية", page: 26, printed_page: 26}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 1 and parcel_area_m2 <= 550"
+    applies_to: [residential]
+    note: "فيلا على أرض 550م² أو أقل"
+    citation: {article: "الأحكام العامة - مواقف السيارات (الفلل المنفصلة)", page: 79, printed_page: 83}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 1 and parcel_area_m2 > 550"
+    applies_to: [residential]
+    note: "فيلا على أرض أكبر من 550م²"
+    citation: {article: "الأحكام العامة - مواقف السيارات (الفلل المنفصلة)", page: 79, printed_page: 83}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 2 and unit_area_m2 <= 130"
+    applies_to: [residential]
+    note: "وحدة مساحتها 130م² أو أقل"
+    citation: {article: "الأحكام العامة - عدد مواقف السيارات للوحدات المفروزة", page: 63, printed_page: 67}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 2 and unit_area_m2 > 130"
+    applies_to: [residential]
+    note: "وحدة مساحتها أكبر من 130م²"
+    citation: {article: "الأحكام العامة - عدد مواقف السيارات للوحدات المفروزة", page: 63, printed_page: 67}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "building_type == 'villa' and units_count >= 3"
+    applies_to: [residential]
+    note: "موقف لكل وحدة تاون هاوس"
+    citation: {article: "الأحكام العامة - متطلبات المواقف (التاون هاوس)", page: 47, printed_page: 51}
+  - metric: ground_floor_level_m
+    value: 0.6
+    operator: ">="
+    when: "building_type == 'apartment'"
+    applies_to: [residential]
+    note: "من 0.60 إلى 1م عن منسوب الرصيف"
+    citation: {article: "الارتفاعات - العمائر ذات الاستعمال السكني", page: 17, printed_page: 17}
+  - metric: ground_floor_level_m
+    value: 1
+    operator: "<="
+    when: "building_type == 'apartment'"
+    applies_to: [residential]
+    note: "من 0.60 إلى 1م عن منسوب الرصيف"
+    citation: {article: "الارتفاعات - العمائر ذات الاستعمال السكني", page: 17, printed_page: 17}
+  - metric: ground_floor_level_m
+    value: 0.15
+    operator: "<="
+    applies_to: [mixed]
+    note: "العمائر المختلطة، عن منسوب الرصيف"
+    citation: {article: "الارتفاعات - العمائر ذات الاستعمال المختلط", page: 17, printed_page: 17}
+  - metric: ground_floor_level_m
+    value: 0.6
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 1"
+    applies_to: [residential]
+    note: "من 0.60 إلى 1م عن منسوب الرصيف"
+    citation: {article: "الارتفاعات - الفلل المنفصلة", page: 73, printed_page: 77}
+  - metric: ground_floor_level_m
+    value: 1
+    operator: "<="
+    when: "building_type == 'villa' and units_count == 1"
+    applies_to: [residential]
+    note: "من 0.60 إلى 1م عن منسوب الرصيف"
+    citation: {article: "الارتفاعات - الفلل المنفصلة", page: 73, printed_page: 77}
+  - metric: ground_floor_level_m
+    value: 0.6
+    operator: ">="
+    when: "building_type == 'villa' and units_count >= 3"
+    applies_to: [residential]
+    note: "التاون هاوس: من 0.60 إلى 1.80م"
+    citation: {article: "الارتفاعات - التاون هاوس", page: 43, printed_page: 47}
+  - metric: ground_floor_level_m
+    value: 1.8
+    operator: "<="
+    when: "building_type == 'villa' and units_count >= 3"
+    applies_to: [residential]
+    note: "التاون هاوس: من 0.60 إلى 1.80م"
+    citation: {article: "الارتفاعات - التاون هاوس", page: 43, printed_page: 47}
+  - metric: parcel_area_m2
+    value: 400
+    operator: ">="
+    when: "building_type == 'apartment'"
+    applies_to: [residential, mixed]
+    note: "العمائر"
+    exception: "الدليل يستثني قطع الأراضي المعتمدة قبل تطبيقه من شروط المساحة والأبعاد"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - metric: parcel_area_m2
+    value: 400
+    operator: ">="
+    when: "building_type == 'villa' and units_count == 1"
+    applies_to: [residential]
+    note: "الفلل المنفصلة"
+    exception: "الدليل يستثني قطع الأراضي المعتمدة قبل تطبيقه من شروط المساحة والأبعاد"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "عرض الأرض: من 20 إلى 65م للعمائر، ومن 20 إلى 35م للفلل المنفصلة والوحدات المفروزة، ومن 6 إلى 10م لوحدة التاون هاوس"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "مساحة أرض وحدة التاون هاوس لا تقل عن 130م²، وعدد الوحدات من 3 إلى 8"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "العمائر: 3 وحدات على الأقل، ومساحة الشقة لا تقل عن 100م²"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "الأنشطة الخدمية (مدارس، رياض أطفال، مستوصفات، مراكز صحية) تقتصر على دورين"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "يُمنع سكن العمالة ومحطات الوقود"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "ارتفاع الدور: 4م بحد أقصى، والأرضي في العمائر المختلطة من 3.25 إلى 5م"
+    citation: {article: "الارتفاعات", page: 17, printed_page: 17}
+  - text: "العمائر السكنية بالكامل: يُسمح بمتر إضافي ليصبح الارتداد الأمامي 3م إذا كان الحوش على الواجهة الأمامية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - العمائر - الارتدادات", page: 11, printed_page: 11}

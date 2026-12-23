@@ -1,0 +1,9 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: RCRC-TRAFFIC
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الدراسة المرورية الأولية تبدأ من: 1500م² مبنية للمراكز التجارية والأسواق وقصور الأفراح، و750م² للسوبرماركت والبنوك، و1000م² لمحلات العرض ومحطات الوقود"
+    citation: {article: "جدول 1", page: 10, printed_page: 6}
+  - text: "وتبدأ من 2250م² للمكاتب العامة، و3750م² للمستشفيات، و1250م² للمستوصفات، و150 طالباً للمدارس، و100 وحدة للسكن، و50 غرفة للفنادق. الأرقام استرشادية"
+    citation: {article: "جدول 1", page: 10, printed_page: 6}

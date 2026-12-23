@@ -100,6 +100,7 @@ def metered_structured(provider, purpose: str, system: str, prompt: str, schema,
     t0 = time.perf_counter()
     name, model = getattr(provider, "name", "llm"), getattr(provider, "model", None)
     provider.last_usage = None
+    provider.last_model = None
     try:
         out = provider.generate_structured(system, prompt, schema, **kw)
     except Exception:
@@ -107,6 +108,7 @@ def metered_structured(provider, purpose: str, system: str, prompt: str, schema,
                      ok=False)
         raise
     u = getattr(provider, "last_usage", None) or {}
+    model = getattr(provider, "last_model", None) or model  # the fallback model, when that one answered
     meter.record(provider=name, model=model, purpose=purpose, input_tokens=u.get("input_tokens"),
                  output_tokens=u.get("output_tokens"), latency_ms=(time.perf_counter() - t0) * 1000,
                  ok=out is not None)

@@ -70,7 +70,7 @@ WADI_PAGE = """الكود العمراني لمنطقة وادي حنيفة | ر
 def index(tmp_path_factory):
     idx = GuideIndex(tmp_path_factory.mktemp("chroma_ask"), "fake")
     chunks = (chunk_page(MOMAH_PAGE, guide_id="MOMAH-RES-2024", version="2024", page=22, url="https://m/r.pdf")
-              + chunk_page(WADI_PAGE, guide_id="RCRC-T5.2-v2.0", version="2.0", page=9, url="https://r/t52.pdf"))
+              + chunk_page(WADI_PAGE, guide_id="RCRC-WH-T5.2-2024", version="2.3 (2024)", page=9, url="https://r/t52.pdf"))
     idx.add(chunks, FakeEmbedder().embed_passages([c.text for c in chunks]))
     return idx
 
@@ -110,7 +110,7 @@ def test_question_the_guides_do_not_answer_is_not_found_and_not_guessed(index):
 
 def test_model_saying_not_found_gives_not_found(index):
     llm = FakeProvider(_LLMAnswer(found=False, sentences=[]))
-    r = run("ما نسبة البناء بالدور الأرضي للعمائر السكنية؟", index, provider=llm, scope_guide_ids=["RCRC-T5.2-v2.0"])
+    r = run("ما نسبة البناء بالدور الأرضي للعمائر السكنية؟", index, provider=llm, scope_guide_ids=["RCRC-WH-T5.2-2024"])
     assert llm.calls == 1 and r["status"] == "not_found" and not r["citations"]
 
 
@@ -177,7 +177,7 @@ def test_conflict_between_guides_is_shown_side_by_side_and_referred(index):
     [c] = r["conflicts"]
     assert c["metric"] == "setback_front_m" and c["status"] == "يحتاج تفسير من الجهة المختصة"
     guides = {i["guide_id"] for i in c["items"]}
-    assert guides == {"MOMAH-RES-2024", "RCRC-T5.2-v2.0"}
+    assert guides == {"MOMAH-RES-2024", "RCRC-WH-T5.2-2024"}
     assert all(i["clause"] and i["page"] for i in c["items"])
     assert "للجهة المختصة" in c["note"] and "للجهة المختصة" in r["answer_md"]
 
@@ -250,9 +250,9 @@ def test_endpoint_rate_limit(api, monkeypatch):
 
 def test_question_facts_for_table_conditions():
     from app.rag.ask import question_inputs
-    assert question_inputs("كم الارتداد الجانبي لفيلا من دورين؟") == {"floors": 2}
+    assert question_inputs("كم الارتداد الجانبي لفيلا من دورين؟") == {"floors": 2, "building_type": "villa"}
     assert question_inputs("للمباني التي تزيد على خمسة أدوار")["floors"] == 6
-    assert question_inputs("عمارة 4 أدوار على شارع عرضه 20 م") == {"floors": 4, "street_width_m": 20.0}
+    assert question_inputs("عمارة 4 أدوار على شارع عرضه 20 م") == {"floors": 4, "street_width_m": 20.0, "building_type": "apartment"}
     assert question_inputs("ما نسبة البناء؟") == {}
 
 
@@ -260,23 +260,64 @@ def test_conflict_only_when_applicable_values_differ():
     from app.ingest.versioning import load_registry
     from app.rag.ask import conflicts_for
     guides = {g.guide_id: g for g in load_registry()}
-    both = ["MOMAH-RES-2024", "RCRC-T5.2-v2.0"]
+    both = ["MOMAH-RES-2024", "RCRC-WH-T5.2-2024"]
     # side setback: the ministry guide says 2 m (≤5 floors) or 3 m (>5), the Wadi Hanifa code 2 m
     assert conflicts_for(["setback_side_m"], both, guides, {"floors": 2}) == []  # both 2 m: no conflict
     assert conflicts_for(["setback_side_m"], both, guides, {}) == []  # floors not given: 2 m is common
-    [c] = conflicts_for(["setback_side_m"], both, guides, {"floors": 7})  # 3 m vs 2 m
+    [c] = conflicts_for(["setback_side_m"], both, guides, {"floors": 7, "building_type": "apartment"})  # 3 m vs 2 m
     assert {i["value"] for i in c["items"]} == {"لا يقل عن 3 م", "لا يقل عن 2 م"}
-    assert all(i["condition"] != "floors <= 5" for i in c["items"])  # the record ruled out is not shown
+    assert all("floors <= 5" not in (i["condition"] or "") for i in c["items"])  # the record ruled out is not shown
     # coverage 65% vs 60/75%: no value in common, a conflict even with the courtyard unknown
-    assert conflicts_for(["coverage_ratio"], both, guides, {})
+    assert conflicts_for(["coverage_ratio"], both, guides, {"building_type": "apartment"})
     # front setback on a 20 m street: max(20/5, 3) = 4 m vs 6 m, evaluated
-    [f] = conflicts_for(["setback_front_m"], both, guides, {"street_width_m": 20})
+    [f] = conflicts_for(["setback_front_m"], both, guides, {"street_width_m": 20, "building_type": "apartment"})
     assert "لا يقل عن 4 م" in {i["value"] for i in f["items"]}
 
 
-def test_villa_question_gets_no_conflict_box_for_agreeing_values(index):
+def test_villa_question_uses_the_villa_clause(index):
     r = run("كم الارتداد الجانبي لفيلا من دورين؟", index)
-    assert r["conflicts"] == []
+    [c] = r["conflicts"]  # 1.5 m for villas in the ministry guide, 2 m in the Wadi Hanifa code: shown, not settled
+    assert {(i["guide_id"], i["value"]) for i in c["items"]} == {
+        ("MOMAH-RES-2024", "لا يقل عن 1.5 م"), ("RCRC-WH-T5.2-2024", "لا يقل عن 2 م")}
+
+
+def test_special_and_activity_tables_enter_only_when_relevant():
+    from app.ingest.versioning import load_registry
+    from app.rag.ask import tables_for
+    guides = {g.guide_id: g for g in load_registry()}
+    ids = ["MOMAH-RES-2024", "RCRC-WH-T3.1-2025", "RCRC-WH-T3.2-2025", "SBD-T3.1-v1.3", "RCRC-RUC-VILLA-A"]
+    assert tables_for("كم نسبة البناء للفيلا؟", ids, guides, set()) == ["MOMAH-RES-2024"]
+    assert tables_for("كم نسبة البناء في وادي حنيفة؟", ids, guides, {"SBD-T3.1-v1.3"}) == ids[:3]
+    assert tables_for("كم نسبة البناء في المسار الرياضي T3.1؟", ids, guides, set()) == [ids[0], ids[3]]
+    assert tables_for("كم نسبة البناء في T3.1؟", ids, guides, set()) == [ids[0], ids[1], ids[3]]
+    villas = ["RCRC-RUC-VILLA-A", "RCRC-RUC-VILLA-B"]
+    assert tables_for("كم نسبة البناء في فيلا نموذج B؟", villas, guides, set(villas)) == [villas[1]]
+
+
+def test_a_question_on_one_activity_is_not_compared_with_other_activities():
+    from app.ingest.versioning import load_registry
+    from app.rag.ask import tables_for
+    guides = {g.guide_id: g for g in load_registry()}
+    ids = ["MOMAH-RES-2024", "SBD-T4.2-v1.3", "MOMAH-SPARE-PARTS", "MOMAH-VEHICLE-SHOWROOMS", "MOMAH-SPORTS"]
+    found = {"SBD-T4.2-v1.3", "MOMAH-SPARE-PARTS"}
+    q = "كم مساحة محل قطع غيار سيارات"
+    assert tables_for(q, ids, guides, found, ["MOMAH-SPARE-PARTS"]) == ["MOMAH-SPARE-PARTS"]
+    assert tables_for(f"{q} في T4.2", ids, guides, found, ["MOMAH-SPARE-PARTS"]) == ids[1:3]
+
+
+def test_table_records_on_the_asked_words_come_first():
+    from app.ingest.versioning import load_registry
+    from app.rag.ask import table_passages
+    guides = {g.guide_id: g for g in load_registry()}
+    q = "كم موقف للسوبر ماركت في T4.2"
+    top = table_passages(["parking_spaces"], ["SBD-T4.2-v1.3"], guides, {}, [], q)[0]
+    assert "السوبر ماركت" in top["text"]
+
+
+def test_another_platform_in_the_question_is_not_a_question_about_this_one():
+    from app.rag.ask import platform_answer
+    assert platform_answer("هل أستأجر من البلدية موقع لفعالية غير معلن في المنصة؟") is None
+    assert platform_answer("وش هي منصة بوصلة العمران؟")["id"] == "what"
 
 
 def test_answer_does_not_generalize_a_clause_to_another_building_category(index):
@@ -294,6 +335,6 @@ def test_answer_does_not_generalize_a_clause_to_another_building_category(index)
     assert coverage_note("كم الارتداد للعمائر؟", passages) is None
 
 
-def test_villa_answer_carries_the_coverage_note(index):
+def test_villa_answer_cites_the_villa_clause(index):
     r = run("كم الارتداد من المجاورين لفيلا من دورين؟", index, scope_guide_ids=["MOMAH-RES-2024"])
-    assert r["status"] == "answered" and "الفلل" in r["answer_md"] and "تنبيه" in r["answer_md"]
+    assert r["status"] == "answered" and "الفلل" in r["answer_md"] and "1.5 م" in r["answer_md"]

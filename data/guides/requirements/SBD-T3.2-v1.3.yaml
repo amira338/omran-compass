@@ -1,0 +1,77 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: SBD-T3.2-v1.3
+requirements:
+  - metric: floors
+    value: 3
+    operator: "<="
+    applies_to: [residential]
+    note: "الحد الأقصى ثلاثة أدوار، ارتفاع الدور 4م"
+    citation: {article: "الارتفاعات", page: 6, printed_page: 6}
+  - metric: coverage_ratio
+    value: 70
+    operator: "<="
+    when: "not has_courtyard"
+    applies_to: [residential]
+    note: "بدون فناء داخلي"
+    citation: {article: "الارتدادات - نسبة تغطية البناء في قطعة الأرض", page: 7, printed_page: 7}
+  - metric: coverage_ratio
+    value: 75
+    operator: "<="
+    when: "has_courtyard"
+    applies_to: [residential]
+    note: "مع فناء داخلي"
+    citation: {article: "الارتدادات - نسبة تغطية البناء في قطعة الأرض", page: 7, printed_page: 7}
+  - metric: coverage_ratio
+    value: 35
+    operator: ">="
+    applies_to: [residential]
+    note: "الحد الأدنى لنسبة التغطية"
+    citation: {article: "الارتدادات - نسبة تغطية البناء في قطعة الأرض", page: 7, printed_page: 7}
+  - metric: setback_front_m
+    value: null
+    operator: ">="
+    applies_to: [residential]
+    note: "صفر لجزء من 35% إلى 65% من طول الواجهة و2م للباقي، فلا يُختصر في رقم واحد"
+    citation: {article: "الارتدادات - الدور الأرضي والأول", page: 7, printed_page: 7}
+  - metric: setback_side_m
+    value: null
+    operator: ">="
+    applies_to: [residential]
+    note: "صفر من جهة الجنوب أو الغرب، و2م من جهة الشمال أو الشرق"
+    citation: {article: "الارتدادات - الدور الأرضي والأول", page: 7, printed_page: 7}
+  - metric: setback_rear_m
+    value: 2
+    operator: ">="
+    applies_to: [residential]
+    citation: {article: "الارتدادات - الدور الأرضي والأول", page: 7, printed_page: 7}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "units_count == 1 and parcel_area_m2 <= 400"
+    applies_to: [residential]
+    note: "وحدة واحدة على أرض 400م² أو أقل"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_per_unit
+    value: 2
+    operator: ">="
+    when: "units_count == 1 and parcel_area_m2 > 400"
+    applies_to: [residential]
+    note: "وحدة واحدة على أرض أكبر من 400م²"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+  - metric: parking_per_unit
+    value: 1
+    operator: ">="
+    when: "units_count >= 2"
+    applies_to: [residential]
+    note: "وحدتان متلاصقتان: موقف لكل وحدة"
+    citation: {article: "مواقف السيارات - اشتراطات مواقف السيارات", page: 11, printed_page: 11}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الحد الأدنى للارتفاع دوران، ويستثنى المنزل الكبير"
+    citation: {article: "الارتفاعات", page: 6, printed_page: 6}
+  - text: "المنزل الكبير: عرض الأرض لا يقل عن 30م. وحدتان متلاصقتان: عرض الوحدة لا يقل عن 10م"
+    citation: {article: "أنماط التطوير", page: 6, printed_page: 6}
+  - text: "الفراغات المفتوحة لا تقل عن 40% من الأرض"
+    citation: {article: "الارتدادات - اشتراطات الفراغات المفتوحة", page: 7, printed_page: 7}
+  - text: "الدور الثاني: لا يزيد على 50% من نسبة تغطية البناء، ويرتد 4م على الأقل من الشارع الرئيسي"
+    citation: {article: "الارتدادات - الدور الثاني", page: 7, printed_page: 7}

@@ -1,0 +1,44 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-PRO-WORKSHOPS
+requirements:
+  - metric: activity_area_m2
+    value: 100
+    operator: ">="
+    when: "activity == 'workshop_light'"
+    note: "الموقع المستقل أو المناطق الصناعية"
+    exception: "الدليل يكتفي بـ 24م² للورشة الخفيفة على شارع تجاري كجزء من مبنى"
+    citation: {article: "3.2، جدول 2", page: 12, printed_page: 12}
+  - metric: activity_area_m2
+    value: 24
+    operator: ">="
+    when: "activity == 'workshop_light'"
+    note: "على شارع تجاري كجزء من مبنى"
+    citation: {article: "3.2، جدول 2", page: 12, printed_page: 12}
+  - metric: activity_area_m2
+    value: 100
+    operator: ">="
+    when: "activity == 'workshop_industrial'"
+    note: "100م² لكل نشاط في المناطق الصناعية"
+    citation: {article: "3.2، جدول 2", page: 12, printed_page: 12}
+  - metric: setback_front_m
+    value: 6
+    operator: ">="
+    when: "activity == 'workshop_industrial'"
+    note: "مناطق الورش والمناطق الصناعية. الجانبي والخلفي لا ينطبقان"
+    citation: {article: "3.2، جدول 3", page: 13, printed_page: 13}
+  - metric: height_m
+    value: null
+    operator: "<="
+    when: "activity == 'workshop_industrial'"
+    note: "الدليل يكتب الحد الأعلى كمدى من 7.5 إلى 30م، فلا يُختصر في رقم واحد"
+    citation: {article: "3.2، جدول 3", page: 13, printed_page: 13}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الورش الخفيفة في مناطق الورش والمناطق الصناعية: ارتداد أمامي 6م، والحد الأعلى للارتفاع من 7.5 إلى 30م"
+    citation: {article: "3.2، جدول 3", page: 13, printed_page: 13}
+  - text: "الورش الخفيفة على الشوارع التجارية: ارتفاع من 4 إلى 9م، والارتدادات حسب نظام المنطقة، فإن لم يوجد فالأمامي 6م والجانبي والخلفي 3م"
+    citation: {article: "3.2، جدول 3", page: 13, printed_page: 13}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك نسبة البناء والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.2، جدول 3", page: 13, printed_page: 13}

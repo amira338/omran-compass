@@ -21,9 +21,25 @@ export const opWords = (op: string | null | undefined) =>
   (op === '<=' ? 'لا يزيد على' : op === '>=' ? 'لا يقل عن' : 'يساوي')
 const opShort = (op: string | null | undefined) => (op === '<=' ? 'كحد أقصى' : op === '>=' ? 'على الأقل' : '')
 
+/** How a failing value misses its limit, in the limit's own direction: a minimum is fallen short of,
+ *  a maximum is exceeded. «أقل من الحد الأدنى» / «يتجاوز الحد الأقصى» / «يختلف عن المطلوب» */
+export const breachWords = (op: string | null | undefined) =>
+  (op === '>=' ? 'أقل من الحد الأدنى' : op === '<=' ? 'يتجاوز الحد الأقصى' : 'يختلف عن المطلوب')
+
 /** «6 م على الأقل» */
 export const requiredText = (op: string | null | undefined, v: number | null | undefined, unit: string) =>
   (v == null ? 'مشروط' : `${withUnit(v, unit)} ${opShort(op)}`.trim())
+
+/** The strictest source on one side of a result («<=»: the lowest maximum, «>=»: the highest minimum). */
+export const strictest = (r: CheckResult, op: '<=' | '>='): CheckSource | null =>
+  r.sources.filter((s) => s.value != null && (s.operator === op || s.operator === '='))
+    .sort((a, b) => (op === '<=' ? a.value! - b.value! : b.value! - a.value!))[0] ?? null
+
+/** «50 إلى 75 %» when the guides set both a minimum and a maximum, else the binding limit alone */
+export const requiredOf = (r: CheckResult) => {
+  const lo = strictest(r, '>='), hi = strictest(r, '<=')
+  return lo && hi && lo.value! < hi.value! ? `${fmt(lo.value)} إلى ${withUnit(hi.value, r.unit)}` : requiredText(r.operator, r.limit, r.unit)
+}
 
 /** The last part of a long article title: «اشتراطات التطوير - الارتدادات» → «الارتدادات» */
 export const shortArticle = (a: string) => {
@@ -57,7 +73,7 @@ export function conflictsOf(report: AnalyzeReport | null, check: CheckResponse |
       b = reqs.find((r) => r.citation.guide_id !== a!.citation.guide_id) ?? reqs[1] ?? reqs[0]
     }
     const special = reqs.find((r) => r.scope === 'special')
-    const unit = check?.results.find((r) => r.metric === f.metric)?.unit ?? (f.metric.endsWith('_m') ? 'م' : '')
+    const unit = check?.results.find((r) => r.metric === f.metric)?.unit ?? (f.metric.endsWith('_m2') ? 'م²' : f.metric.endsWith('_m') ? 'م' : '')
     return { finding: f, a: a!, b: b!, infeasible, authority: special?.issuing_authority ?? DEFAULT_AUTHORITY, unit }
   })
 }
@@ -91,7 +107,7 @@ export function rowsOf(check: CheckResponse | null, conflicts: Conflict[]): Row[
         (other ? ` — ${name(other)}: ${withUnit(other.value, r.unit)}` : '')
     } else if (guides.length > 1) why = 'الأدلة متفقة'
     else why = binding ? name(binding) : ''
-    if (status === 'bad' && r.margin != null && r.margin < 0) why = `تجاوز الحد بـ ${withUnit(-r.margin, r.unit)} · ${why}`
+    if (status === 'bad' && r.margin != null && r.margin < 0) why = `${breachWords(r.operator)} بـ ${withUnit(-r.margin, r.unit)} · ${why}`
     const cite = binding ? `${name(binding)} · ${shortArticle(binding.article)} · ص${binding.printed_page ?? binding.page}` : null
     return { r, status, why, binding, cite }
   }).sort((x, y) => order.indexOf(x.status) - order.indexOf(y.status))

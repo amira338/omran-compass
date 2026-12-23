@@ -22,7 +22,7 @@ def ids(parcel, pt=ProjectType.residential):
 
 def test_wadi_hanifa_parcel_gets_special_and_general_latest_version():
     got = ids("P-001")
-    assert {"MOMAH-RES-2024", "RCRC-T5.2-v2.0"} <= got
+    assert {"MOMAH-RES-2024", "RCRC-WH-T5.2-2024"} <= got
     assert "RCRC-T5.2-v1.0" not in got  # superseded by v2.0
     assert "RCRC-T2.1-v1.0" not in got and "RCRC-T4.1-v1.0" not in got  # other segments
 
@@ -32,7 +32,7 @@ def test_parcel_outside_wadi_gets_general_only():
 
 
 def test_commercial_project_excludes_residential_guide():
-    assert ids("P-001", ProjectType.commercial) == {"RCRC-T5.2-v2.0"}
+    assert ids("P-001", ProjectType.commercial) == {"RCRC-WH-T5.2-2024"}
 
 
 # ----------------------------------------------------------------------
@@ -56,7 +56,7 @@ def test_drawn_parcel_in_wadi_hanifa_zone_gets_special_guide_and_district():
     assert rep["parcel"]["source"] == "مرسومة من المستخدم"
     assert rep["parcel"]["district"]["source"] == "OpenStreetMap"
     ids = {g["guide_id"] for g in rep["guides"]}
-    assert "RCRC-T5.2-v2.0" in ids and "MOMAH-RES-2024" in ids
+    assert "RCRC-WH-T5.2-2024" in ids and "MOMAH-RES-2024" in ids
 
 
 def test_drawn_parcel_envelope():
@@ -114,7 +114,7 @@ def test_parcel_inside_one_wadi_zone():
     t52 = zone(b, "Z-WH-T5.2")
     assert t52["overlap_pct"] == 100.0 and t52["overlap_m2"] == pytest.approx(b["area_m2"], abs=0.2)
     assert t52["data_quality"] == "approximate"
-    assert "RCRC-T5.2-v2.0" in {g["guide_id"] for g in t52["guides"]}
+    assert "RCRC-WH-T5.2-2024" in {g["guide_id"] for g in t52["guides"]}
     city = zone(b, "Z-RIYADH")
     assert city["data_quality"] == "synthetic" and "MOMAH-RES-2024" in {g["guide_id"] for g in city["guides"]}
     assert b["on_boundary"] is False
@@ -178,7 +178,8 @@ def test_envelope_height_from_floors_and_coverage_note():
 
 
 def test_parcel_envelopes_end_to_end():
-    fc = build_envelopes(AnalyzeRequest(parcel_id="P-001", project_type="residential", has_courtyard=False))
+    fc = build_envelopes(AnalyzeRequest(parcel_id="P-001", project_type="residential", has_courtyard=False,
+                                        building_type="apartment"))
     kinds = [f["properties"]["kind"] for f in fc["features"]]
     assert kinds.count("guide") == 2 and "combined" in kinds and "parcel" in kinds
     combined = next(f["properties"] for f in fc["features"] if f["properties"]["kind"] == "combined")

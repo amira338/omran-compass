@@ -1,0 +1,16 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-TAILORING
+requirements:
+  - metric: activity_area_m2
+    value: 24
+    operator: ">="
+    note: "الحد الأدنى للمساحة"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 11, printed_page: 11}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "منطقة الخياطة لا تزيد على 50% من المحل، ولا على 200م²"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 11, printed_page: 11}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع والمساحة", page: 11, printed_page: 11}

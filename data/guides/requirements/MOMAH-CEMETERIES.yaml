@@ -1,0 +1,9 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-CEMETERIES
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المقبرة تبعد 100م على الأقل عن الطرق الرئيسية والمجاري المائية والآبار"
+    citation: {article: "4-4 - البند 6", page: 15, printed_page: 14}
+  - text: "50 موقفاً على الأقل خارج المقبرة"
+    citation: {article: "4-5 - البند 2", page: 15, printed_page: 14}

@@ -1,0 +1,14 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-EVENT-HALLS
+requirements:
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 25)"
+    operator: ">="
+    applies_to: [commercial]
+    note: "موقف لكل 25م² من إجمالي مساحة البناء، مع دراسة مرورية"
+    exception: "هذا الاشتراط للموقع المستقل، ولا ينطبق على النشاط الذي هو جزء من مبنى قائم"
+    citation: {article: "3.1، جدول 2", page: 12, printed_page: 12}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1، جدول 1", page: 11, printed_page: 11}

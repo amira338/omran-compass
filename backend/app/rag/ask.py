@@ -88,12 +88,14 @@ def platform_answer(question: str) -> dict | None:
     Chosen when the question carries enough of an entry's words, and either names the platform or has no
     urban-planning word (so «هل الارتداد ملزم؟» still goes to the guides)."""
     toks = set(tokens(question))
-    if not (toks & PLATFORM_MARKERS or not has_domain_word(question)):
+    domain = has_domain_word(question)
+    if domain and not toks & PLATFORM_MARKERS:
         return None
     best, best_hits = None, 0
     for e in _faq():
         hits = sum(1 for k in e["keywords"] if k in toks or (len(k) >= 4 and any(k in t for t in toks)))
-        if hits >= e.get("min", 1) and hits > best_hits:
+        need = e.get("min_with_domain", e.get("min", 1)) if domain else e.get("min", 1)
+        if hits >= need and hits > best_hits:
             best, best_hits = e, hits
     return best
 
@@ -137,15 +139,20 @@ def numbers(text: str) -> set[float]:
 # metric -> (Arabic topic, stems that name it: every group must have one word of the question)
 TOPICS = {
     "coverage_ratio": ("نسبة البناء (التغطية)", [("تغطي", "نسبه", "مساحه بناء"), ("بناء", "تغطي", "مبن")]),
-    "setback_front_m": ("الارتداد الأمامي", [("ارتداد", "ارتدا"), ("امام", "شارع", "واجه")]),
+    "setback_front_m": ("الارتداد الأمامي", [("ارتداد", "ارتدا", "ابعد", "مسافه"), ("امام", "شارع", "واجه")]),
     "setback_side_m": ("الارتداد الجانبي / من المجاورين", [("ارتداد", "ارتدا"), ("جانب", "مجاور", "جار", "جيران")]),
     "setback_rear_m": ("الارتداد الخلفي", [("ارتداد", "ارتدا"), ("خلف",)]),
     "parking_per_unit": ("عدد مواقف السيارات لكل وحدة", [("موقف", "مواقف", "يوقف", "باركن", "وقوف")]),
+    "parking_spaces": ("إجمالي مواقف السيارات", [("موقف", "مواقف", "يوقف", "باركن", "وقوف")]),
     "floors": ("عدد الأدوار", [("دور", "ادوار", "طابق", "طوابق")]),
-    "ground_floor_level_m": ("منسوب أرضية الدور الأرضي", [("منسوب", "ارضيه"), ("ارض", "منسوب", "رصيف")]),
+    "height_m": ("ارتفاع المبنى", [("ارتفاع",), ("مبن", "فيل", "فلل", "عمار", "عمائر", "بناء")]),
+    "parcel_area_m2": ("الحد الأدنى لمساحة الأرض", [("مساحه",), ("ارض", "قطعه", "موقع")]),
+    "activity_area_m2": ("الحد الأدنى لمساحة النشاط", [("مساحه",), ("محل", "نشاط", "صاله", "مركز", "معرض")]),
+    "ground_floor_level_m": ("منسوب أرضية الدور الأرضي", [("منسوب", "ارضيه", "ارتفاع", "يرتفع"), ("ارض", "منسوب", "رصيف"), ("ارضيه", "منسوب", "رصيف")]),
 }
 UNITS = {"coverage_ratio": "٪", "setback_front_m": " م", "setback_side_m": " م", "setback_rear_m": " م",
-         "parking_per_unit": " موقف", "floors": " دور", "ground_floor_level_m": " م"}
+         "parking_per_unit": " موقف", "parking_spaces": " موقف", "floors": " دور", "ground_floor_level_m": " م", "height_m": " م",
+         "parcel_area_m2": " م²", "activity_area_m2": " م²"}
 OPS = {"<=": "لا يزيد عن", ">=": "لا يقل عن", "==": ""}
 
 
@@ -184,8 +191,8 @@ _FLOOR_WORDS = {"دور": 1, "دورين": 2, "دوران": 2, "ثلاث": 3, "�
 
 def question_inputs(question: str) -> dict:
     """The project facts a question states, for the `when` conditions of the requirement tables:
-    floors («فيلا من دورين»، «5 أدوار»، «أكثر من خمسة أدوار»), a courtyard, a unit area, a street width.
-    Only what is written in the question; nothing is guessed."""
+    floors («فيلا من دورين»، «5 أدوار»، «أكثر من خمسة أدوار»), a courtyard, a unit area, a street width, a villa or a
+    block of flats. Only what is written in the question; nothing is guessed."""
     t = " ".join(tokens(question.translate(_DIGITS)))
     out: dict = {}
     m = re.search(r"(اكثر من|اكبر من|يزيد عن|يزيد علي|تزيد علي|تزيد عن|فوق)?\s*(\d+|" + "|".join(_FLOOR_WORDS) + r")\s*(ادوار|دور|طوابق|طابق)", t)
@@ -194,6 +201,9 @@ def question_inputs(question: str) -> dict:
         out["floors"] = n + 1 if m.group(1) else n
     elif re.search(r"\bدورين\b|\bدوران\b", t):
         out["floors"] = 2
+    named = categories(question)
+    if ("الفلل" in named) != bool(named & {"العمائر"} or "شقه" in t or "شقق" in t):
+        out["building_type"] = "villa" if "الفلل" in named else "apartment"
     if "فناء" in t or "حوش" in t:
         out["has_courtyard"] = not re.search(r"(بدون|بلا|ما فيه|ليس به) (فناء|حوش)", t)
     m = re.search(r"(\d+(?:\.\d+)?)\s*(م2|متر مربع|م٢)", question.translate(_DIGITS))
@@ -214,6 +224,67 @@ def _applies(rec: dict, inputs: dict) -> bool | None:
         return bool(evaluate(rec["when"], inputs))
     except MissingInput:
         return None
+
+
+_AREA_COMMON = {"مخططات", "برنامج", "منطقه", "الرياض", "مدينه", "محاور", "العام", "الطرق", "الرئيسيه", "الطراز"}
+
+
+# words of the activity names that say nothing about which activity it is
+_ACTIVITY_COMMON = {"مركز", "مكان", "موقع", "منطقه", "مواد", "خدمات", "خدمه", "محطه", "مجمع", "عامه", "تجاري", "تجاريه", "مناسبات",
+                    "بناء", "مساند", "مسانده", "معتمد", "مخطط", "مياه", "يوميه", "يوم", "واحد", "متوسط", "متوسطه", "عاليه", "خاصه",
+                    "ذوي", "فقط", "غير", "نادي", "مكتب", "محل"}
+
+
+_HOUSING = ("سكن", "شقه", "شقق", "فيل", "فلل", "عمار", "عمائر", "بيت")
+
+
+def tables_for(question: str, guide_ids: list[str], guides: dict, found: set[str], best: list[str] = ()) -> list[str]:
+    """The guides whose tables may answer a question that names no guide. General guides always. A special code
+    only when the question names its area («وادي حنيفة»، T3.1), or, with no area named, when the search itself
+    found it. A guide of one activity only when the question names the activity or the search found it.
+    `best`: the guides of the best results. When one of them governs an activity that the question names, guides
+    of other activities and of housing are about something else: a shop's least area is not in conflict
+    with a restaurant's. A special code then takes part only when its area is named."""
+    from app.ingest.activities import labels
+    names = labels()
+    folded = " ".join(tokens(question))
+    codes = {c.upper() for c in re.findall(r"[Tt]\d(?:\.\d)?", question)}
+    model = re.search(r"نموذج\s*([A-Da-d])(?![A-Za-z])", question)  # the villa models of the Riyadh code
+
+    def in_area(g) -> bool:
+        words = [w for w in tokens(g.area or "") if len(w) >= 4 and w not in _AREA_COMMON]
+        return bool(words) and all(w.removeprefix("ال") in folded for w in words)
+
+    special = [guides[i] for i in guide_ids if i in guides and guides[i].scope.value == "special"]
+    chosen = [g for g in special if in_area(g)]
+    if codes:
+        chosen = [g for g in chosen or special
+                  if any(re.search(re.escape(c) + r"(?![.\d])", g.guide_id.upper()) for c in codes)]
+    if model:
+        chosen = [g for g in chosen or special if g.guide_id.upper().endswith(f"-{model.group(1).upper()}")] or chosen
+    chosen = {g.guide_id for g in chosen}
+
+    def named(g) -> bool:
+        words = [w.removeprefix("ال") for label in (names[k] for k in g.activities) for w in tokens(label)
+                 if len(w) >= 4 and w.removeprefix("ال") not in _ACTIVITY_COMMON]
+        return any(w in folded for w in words)
+
+    only = next((set(guides[i].activities) for i in best if i in guides and guides[i].activities and named(guides[i])), None)
+    housing = any(w in folded for w in _HOUSING)
+    out = []
+    for i in guide_ids:
+        g = guides.get(i)
+        if g is None:
+            continue
+        if g.activities:
+            keep = bool(only & set(g.activities)) if only else i in found or named(g)
+        elif g.scope.value == "special":
+            keep = i in chosen if chosen else i in found and not only
+        else:
+            keep = housing or not only
+        if keep:
+            out.append(i)
+    return out
 
 
 def conflicts_for(metrics: list[str], guide_ids: list[str], guides: dict, inputs: dict | None = None) -> list[dict]:
@@ -237,7 +308,9 @@ def conflicts_for(metrics: list[str], guide_ids: list[str], guides: dict, inputs
                 if applies is False:
                     continue
                 open_condition |= applies is None
-                if "value" in rec:
+                if "value" in rec and rec["value"] is None:
+                    value, key = rec.get("note") or "", rec.get("note")
+                elif "value" in rec:
                     value = f"{OPS.get(rec.get('operator', ''), '')} {_fmt(rec['value'])}{UNITS.get(metric, '')}".strip()
                     key = f"{rec.get('operator')}{rec['value']}"
                 else:
@@ -274,10 +347,15 @@ LAND = {"residential": "سكني", "commercial": "تجاري", "mixed": "مخت�
 TABLE_PASSAGES = 3
 
 
-def table_passages(metrics: list[str], guide_ids: list[str], guides: dict, inputs: dict | None = None) -> list[dict]:
+def table_passages(metrics: list[str], guide_ids: list[str], guides: dict, inputs: dict | None = None,
+                   hits: list[dict] | None = None, question: str = "") -> list[dict]:
     """The verified requirement records (data/guides/requirements) of the asked metric, as passages: read from
     the guide page by page, with clause and page, so they are cited like any passage. Often the only readable
-    source, when the PDF page itself has a broken text layer (MOMAH-RES-2024)."""
+    source, when the PDF page itself has a broken text layer (MOMAH-RES-2024).
+    Records on the pages the search ranked first (`hits`) come first; on one page, the records whose own words
+    carry more of the question («السوبر ماركت» before «الفنادق»)."""
+    asked = _content(question)
+    order = {(h["guide_id"], h["page"]): n for n, h in enumerate(hits or [])}
     out = []
     for gid in guide_ids:
         g = guides.get(gid)
@@ -285,7 +363,7 @@ def table_passages(metrics: list[str], guide_ids: list[str], guides: dict, input
             if rec.get("metric") not in metrics or _applies(rec, inputs or {}) is False:
                 continue
             c = rec.get("citation", {})
-            if "value" in rec:
+            if rec.get("value") is not None:
                 value = f"{OPS.get(rec.get('operator', ''), '')} {_fmt(rec['value'])}{UNITS.get(rec['metric'], '')}"
             else:
                 value = ""
@@ -298,6 +376,7 @@ def table_passages(metrics: list[str], guide_ids: list[str], guides: dict, input
                         "area": g.area if g else None, "clause": c.get("article"), "page": c.get("page"),
                         "printed_page": c.get("printed_page"), "text": text, "kind": "table",
                         "support": 1.0, "score": 1.0, "text_quality": "ok"})
+    out.sort(key=lambda p: (order.get((p["guide_id"], p["page"]), len(order)), -support(asked, p["text"])))
     return out[:TABLE_PASSAGES * max(1, len(metrics))]
 
 
@@ -371,7 +450,7 @@ def coverage_note(question: str, passages: list[dict]) -> str | None:
     asked = categories(question)
     if not asked or not passages:
         return None
-    found = set().union(*(categories(p["text"]) for p in passages))
+    found = set().union(*(categories(f"{p['text']} {p['guide_title']}") for p in passages))
     missing = asked - found
     if not missing:
         return None
@@ -505,12 +584,11 @@ def answer(question: str, scope_guide_ids: list[str] | None = None, history: lis
         terms = _content(query)
         steps.append("سؤال متابعة: أُضيف السؤال السابق إلى كلمات البحث.")
 
-    hits, seen = [], set()
-    for h in search(query, scope or None, k=SEARCH_K, index=idx, embedder=embedder):
-        key = (h["guide_id"], h["page"])
-        if key in seen or is_toc(h["text"]):
+    hits = []
+    all_hits = search(query, scope or None, k=SEARCH_K, index=idx, embedder=embedder)
+    for h in all_hits:
+        if h["kind"] == "table" or is_toc(h["text"]):  # a page known only from a table comes in with the tables below
             continue
-        seen.add(key)
         g = guides.get(h["guide_id"])
         h["guide_title"] = (g.short_name or g.name) if g else h["guide_id"]
         h["scope"], h["area"] = (g.scope.value, g.area) if g else (None, None)
@@ -530,11 +608,17 @@ def answer(question: str, scope_guide_ids: list[str] | None = None, history: lis
 
     metrics = topics_of(query)
     current_tables = [g for g in scope if info.get(g, {}).get("in_use")]
+    if not scope_guide_ids:
+        # «found»: the guide of the best result, and special codes whose own text matched. A guide of another
+        # activity further down the results (a fuel station, for a question on flats) is not about the question.
+        found = {h["guide_id"] for h in all_hits[:1]} | {
+            h["guide_id"] for h in hits if h["scope"] == "special" and (h["bm25_rank"] or h["dense_rank"])}
+        current_tables = tables_for(query, current_tables, guides, found, [h["guide_id"] for h in all_hits[:3]])
     facts = question_inputs(query)
     if facts:
         steps.append("معطيات من السؤال لشروط الجداول: " + "، ".join(f"{k}={v}" for k, v in facts.items()) + ".")
     conflicts = conflicts_for(metrics, current_tables, guides, facts) if metrics else []
-    tables = table_passages(metrics, current_tables, guides, facts) if metrics else []
+    tables = table_passages(metrics, current_tables, guides, facts, all_hits, query) if metrics else []
     if tables:
         for t in tables:
             t["superseded"] = bool(info.get(t["guide_id"], {}).get("superseded"))

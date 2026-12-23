@@ -20,7 +20,7 @@ from pathlib import Path
 
 from app.core.config import settings
 from app.ingest.versioning import load_registry
-from app.rag.chunking import chunk_page, page_status
+from app.rag.chunking import chunk_page, embedding_text, page_status
 
 MANIFEST = settings.chroma_dir.parent / "build_manifest.json"
 
@@ -121,7 +121,7 @@ def main(argv=None) -> int:
         index.delete_guide(g.guide_id)
         for i in range(0, len(chunks), 64):
             batch = chunks[i:i + 64]
-            index.add(batch, embedder.embed_passages([c.text for c in batch]))
+            index.add(batch, embedder.embed_passages([embedding_text(g.short_name or g.name, c.text) for c in batch]))
         secs = round(time.time() - tg, 1)
         manifest[g.guide_id] = {"signature": sig, "version": g.version, "pages": len(pages), "chunks": len(chunks),
                                 "empty_pages": empty, "garbled_pages": garbled, "text_source": "text file" if reused else "pdf",
@@ -130,6 +130,11 @@ def main(argv=None) -> int:
         print(f"+ {g.guide_id}: {len(pages)} pages, {len(chunks)} chunks, {len(empty)} without text, "
               f"{len(garbled)} garbled, {secs}s, peak RAM {peak_ram_mb()} MB")
 
+    from app.rag.letters import write_fixes
+    from app.rag.tables import embed_records
+    ids, docs, metas = index.all()
+    print(f"reversed-letter repairs: {write_fixes([(m['guide_id'], d) for d, m in zip(docs, metas)])} words")
+    print(f"requirement records embedded: {embed_records(embedder)}")
     from app.rag.versions import version_info
     print(f"version fields updated on {index.set_version_fields(version_info())} chunks")
     total = round(time.time() - t0, 1)

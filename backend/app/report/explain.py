@@ -12,6 +12,7 @@ or is too long, it is thrown away and the template is used.
 from __future__ import annotations
 
 import json
+import math
 import re
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
@@ -23,8 +24,12 @@ from app.llm.usage import cache_key, explanation_cache, metered_structured, mete
 SOURCE_TEMPLATE, SOURCE_LLM = "template", "llm"
 SOURCE_AR = {SOURCE_TEMPLATE: "شرح من قالب", SOURCE_LLM: "شرح آلي"}
 MAX_CHARS = 420
-LLM_TIMEOUT_S = 25
+LLM_TIMEOUT_S = 40  # the main model may answer 503/504 after ~15 s; the lite fallback then needs time too
 CLAUSE_CHARS = 600
+
+# what may stand before a verdict word without it stating a verdict: a negation («لا يتجاوز»), or a
+# purpose or condition («حتى يحقق الحد»، «لكي يستوفي»، «يجب ألا يتجاوز») as in advice
+_NOT_A_VERDICT = "".join(f"(?<!{w} )" for w in ("لا", "ألا", "غير", "حتى", "لكي", "كي", "أن", "لم"))
 
 # words that would state a different verdict than the one the rules gave
 _CONTRADICTS = {
@@ -67,7 +72,8 @@ def template(r: dict) -> str:
     if r["status"] == "compliant":
         return f"{rule} قيمة مشروعك {fmt(v)}{u} تحقق ذلك بهامش {fmt(r['margin'])}{u}. لا يلزم أي إجراء في هذا البند."
     if r["status"] == "conflict":
-        return (f"{rule} قيمة مشروعك {fmt(v)}{u} خارج هذا الحد بفارق {fmt(abs(r['margin'] or 0))}{u}. "
+        gap = {">=": "أقل من الحد الأدنى", "<=": "أعلى من الحد الأقصى"}.get(r["operator"] or "", "خارج هذا الحد")
+        return (f"{rule} قيمة مشروعك {fmt(v)}{u} {gap} بفارق {fmt(abs(r['margin'] or 0))}{u}. "
                 f"عدّل {label} في التصميم، أو راجع {_authorities(r)} إن كان لديك استثناء.")
     # uncertain
     if v is None:
@@ -98,12 +104,31 @@ class _Answer(BaseModel):
     items: list[_Item]
 
 
-def llm_facts(r: dict, quote: dict | None) -> dict:
-    """Exactly what the LLM may see about one result. Nothing about the parcel or the user."""
+# results about the parcel itself: worded by the templates only, the model never sees them
+_PARCEL = {"parcel_area_m2"}
+
+# the project's own entries a result is computed from (the LLM may mention them: «8 مواقف لـ6 وحدات»)
+_INPUTS = {"parking_per_unit": {"parking_spaces": "عدد المواقف", "units_count": "عدد الوحدات"}}
+
+
+def project_inputs(metric: str, project) -> dict | None:
+    """The entries of `project` (ProjectInput or dict) that `metric` is computed from, or None."""
+    keys = _INPUTS.get(metric)
+    if not keys or project is None:
+        return None
+    get = project.get if isinstance(project, dict) else lambda k: getattr(project, k, None)
+    vals = {k: get(k) for k in keys}
+    return vals if all(v is not None for v in vals.values()) else None
+
+
+def llm_facts(r: dict, quote: dict | None, inputs: dict | None = None) -> dict:
+    """Exactly what the LLM may see about one result. Nothing about the parcel or the user's identity:
+    only the project's own numbers this result is about."""
     clause = None
     if quote and quote.get("text_quality", "ok") == "ok":
         clause = quote["text"][:CLAUSE_CHARS]
-    return {
+    extra = {"project_inputs": inputs} if inputs else {}
+    return {**extra,
         "metric": r["metric"], "label": r["label"], "unit": r["unit"],
         "status": r["status_ar"], "project_value": r["project_value"], "limit": r["limit"],
         "operator": r["operator"], "margin": r["margin"],
@@ -126,6 +151,37 @@ def _numbers(text: str) -> set[str]:
     return out
 
 
+def _variants(v: float) -> set[str]:
+    """The ways a writer may put one computed number: as is, rounded to 0-2 decimals, or a ratio as a percent."""
+    v = abs(float(v))
+    out = {f"{round(v, d):g}" for d in (0, 1, 2)}
+    if v <= 1:  # 0.11 -> «11%»
+        out |= {f"{round(100 * v, d):g}" for d in (0, 1)}
+    return out
+
+
+def allowed_numbers(r: dict, facts: dict) -> set[str]:
+    """Every number a correct explanation may contain: those in the facts as given, plus what follows from
+    them by plain arithmetic (the project value rounded, the difference, the difference as a share of the
+    limit, and for counts the total the limit asks for and the shortfall). The guide's limit is taken only
+    as written, never rounded («1.5» must not become «2»), so a guide value not in the facts stays refused."""
+    allowed = _numbers(json.dumps(facts, ensure_ascii=False))
+    v, lim, m = r.get("project_value"), r.get("limit"), r.get("margin")
+    nums = [x for x in (v, m) if x is not None]
+    if v is not None and lim is not None:
+        nums.append(v - lim)
+        if lim:
+            nums.append((v - lim) / lim)  # «أقل بنسبة 11%»
+    inputs = facts.get("project_inputs") or {}
+    units, spaces = inputs.get("units_count"), inputs.get("parking_spaces")
+    if units and spaces is not None and lim is not None:  # 1.5 x 6 units = 9 spaces, 1 short
+        need = lim * units
+        nums += [need, math.ceil(need) - spaces, need - spaces]
+    for x in nums:
+        allowed |= _variants(x)
+    return allowed
+
+
 def check_llm_text(text: str, r: dict, facts: dict) -> str | None:
     """None when the text is acceptable, else why it was rejected."""
     t = text.strip()
@@ -135,14 +191,10 @@ def check_llm_text(text: str, r: dict, facts: dict) -> str | None:
         return "أطول من المسموح"
     for w in _CONTRADICTS.get(r["status"], []):
         # a negated word says the same as the verdict («لا يتجاوز» in a compliant item, «غير مطابق» in a conflict)
-        neg = "" if w.startswith(("لا ", "غير ")) else r"(?<!لا )(?<!غير )"
+        neg = "" if w.startswith(("لا ", "غير ")) else _NOT_A_VERDICT
         if re.search(neg + r"(?<![\u0600-\u06FF])" + re.escape(w), t):  # whole word start: «ليحقق» is not «يحقق»
             return f"يناقض الحكم («{w}»)"
-    allowed = _numbers(json.dumps(facts, ensure_ascii=False))
-    for v in (r["margin"],):
-        if v is not None:
-            allowed.add(fmt(abs(v)))
-    extra = _numbers(t) - allowed
+    extra = _numbers(t) - allowed_numbers(r, facts)
     if extra:
         return f"أرقام ليست في المدخلات: {sorted(extra)}"
     return None
@@ -166,14 +218,16 @@ def _ask(provider, facts: list[dict]) -> dict[str, str]:
 
 
 def explain(results: list[dict], quotes: dict[str, dict | None], provider=None,
-            timeout_s: float = LLM_TIMEOUT_S) -> tuple[dict[str, dict], list[str]]:
+            timeout_s: float = LLM_TIMEOUT_S, project=None) -> tuple[dict[str, dict], list[str]]:
     """{metric: {"text", "source", "source_ar"}} for every result, and audit lines.
-    `provider` None or unavailable: templates only."""
+    `provider` None or unavailable: templates only. `project` (ProjectInput or dict) adds the entries a
+    result is computed from, so the explanation may name them."""
     out = {r["metric"]: {"text": template(r), "source": SOURCE_TEMPLATE, "source_ar": SOURCE_AR[SOURCE_TEMPLATE]}
            for r in results}
     if provider is None:
         return out, ["الشرح: قوالب ثابتة (لا يوجد مزوّد ذكاء اصطناعي متاح)."]
-    facts = {r["metric"]: llm_facts(r, quotes.get(r["metric"])) for r in results}
+    facts = {r["metric"]: llm_facts(r, quotes.get(r["metric"]), project_inputs(r["metric"], project))
+             for r in results if r["metric"] not in _PARCEL}
     cached = explanation_cache.get(_key(provider, _prompt(list(facts.values()))))
     if cached is not None:
         got = cached
@@ -193,6 +247,8 @@ def explain(results: list[dict], quotes: dict[str, dict | None], provider=None,
     audit, used = [], 0
     for r in results:
         m = r["metric"]
+        if m not in facts:
+            continue
         text = got.get(m)
         if text is None:
             audit.append(f"{r['label']}: لم يُرجع النموذج شرحًا، فاستُخدم القالب.")
@@ -200,6 +256,7 @@ def explain(results: list[dict], quotes: dict[str, dict | None], provider=None,
         why = check_llm_text(text, r, facts[m])
         if why:
             audit.append(f"{r['label']}: رُفض الشرح الآلي ({why})، فاستُخدم القالب.")
+            print(f"explain: {m} rejected: {why}", flush=True)  # the reason only, into logs/backend.log
             continue
         out[m] = {"text": text.strip(), "source": SOURCE_LLM, "source_ar": SOURCE_AR[SOURCE_LLM]}
         used += 1

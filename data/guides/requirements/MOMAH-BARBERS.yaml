@@ -1,0 +1,25 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-BARBERS
+requirements:
+  - metric: activity_area_m2
+    value: 40
+    operator: ">="
+    note: "40م² للموقع المستقل"
+    exception: "الدليل يكتفي بـ 16م² إذا كان النشاط جزءاً من مبنى قائم"
+    citation: {article: "3.1 متطلبات الموقع", page: 11, printed_page: 11}
+  - metric: activity_area_m2
+    value: 16
+    operator: ">="
+    note: "16م² إذا كان النشاط جزءاً من مبنى قائم"
+    citation: {article: "3.1 متطلبات الموقع", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 25)"
+    operator: ">="
+    applies_to: [commercial]
+    note: "موقف لكل 25م² في الموقع المستقل"
+    exception: "هذا الاشتراط للموقع المستقل، ولا ينطبق على النشاط الذي هو جزء من مبنى قائم"
+    citation: {article: "3.1 متطلبات الموقع", page: 11, printed_page: 11}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع", page: 11, printed_page: 11}

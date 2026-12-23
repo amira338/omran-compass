@@ -1,0 +1,19 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-SPORTS
+requirements:
+  - metric: parking_spaces
+    value_expr: "ceil(3 * total_floor_area_m2 / 100)"
+    operator: ">="
+    applies_to: [commercial]
+    note: "نوادي اللياقة وألعاب القوى وفنون القتال: 3 مواقف لكل 100م²"
+    citation: {article: "3.4 متطلبات مواقف السيارات", page: 14, printed_page: 14}
+  - metric: parking_spaces
+    value_expr: "ceil(3 * activity_area_m2 / 100)"
+    operator: ">="
+    applies_to: [mixed]
+    note: "نوادي اللياقة وألعاب القوى وفنون القتال: 3 مواقف لكل 100م²، محسوبة على مساحة النشاط"
+    citation: {article: "3.4 متطلبات مواقف السيارات", page: 14, printed_page: 14}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الملاعب: مواقف بعدد المشاركين الأقصى مع زيادة 20% للصالات و40% للنوادي والأكاديميات. مثلاً كرة القدم 27 أو 31 موقفاً للملعب"
+    citation: {article: "3.4 متطلبات مواقف السيارات", page: 14, printed_page: 14}

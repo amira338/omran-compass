@@ -1,0 +1,54 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-VEHICLE-RENTAL
+requirements:
+  - metric: activity_area_m2
+    value: 18
+    operator: ">="
+    when: "activity == 'vehicle_rental'"
+    note: "مكتب داخل مبنى تجاري"
+    exception: "الدليل يكتفي بـ 7م² داخل حاضنات الأعمال، و6م² للكاونتر في مباني المرافق"
+    citation: {article: "3.1/أ مكتب تأجير وسائل النقل", page: 11, printed_page: 11}
+  - metric: parcel_area_m2
+    value: 250
+    operator: ">="
+    when: "activity == 'vehicle_rental_lot'"
+    note: "مكتب التأجير بملحق مواقف خاصة"
+    citation: {article: "3.1/أ مكتب تأجير وسائل النقل", page: 11, printed_page: 11}
+  - metric: street_width_m
+    value: 20
+    operator: ">="
+    when: "activity == 'vehicle_rental_lot'"
+    note: "شارع مخصص للاستخدام التجاري"
+    citation: {article: "3.1/أ مكتب تأجير وسائل النقل", page: 11, printed_page: 11}
+  - metric: coverage_ratio
+    value_expr: "min(10, 2400 / parcel_area_m2)"
+    operator: "<="
+    when: "activity == 'vehicle_rental_lot'"
+    note: "10% من الأرض أو 24م²، أيهما أقل"
+    citation: {article: "3.1/أ مكتب تأجير وسائل النقل", page: 11, printed_page: 11}
+  - metric: floors
+    value: 2
+    operator: "<="
+    when: "activity == 'vehicle_rental_lot'"
+    note: "دور أرضي وأول"
+    citation: {article: "3.1/أ مكتب تأجير وسائل النقل", page: 11, printed_page: 11}
+  - metric: parcel_area_m2
+    value: 250
+    operator: ">="
+    when: "activity == 'vehicle_depot'"
+    note: "مركز إيواء السيارات والدراجات الآلية"
+    citation: {article: "3.1/ب مركز إيواء السيارات والدراجات الآلية", page: 13, printed_page: 13}
+  - metric: coverage_ratio
+    value: 10
+    operator: "<="
+    when: "activity == 'vehicle_depot'"
+    note: "الحد الأعلى"
+    citation: {article: "3.1/ب مركز إيواء السيارات والدراجات الآلية", page: 13, printed_page: 13}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المواقف: 15م² لكل سيارة، أو عقد مع مركز إيواء للمكتب داخل مبنى قائم"
+    citation: {article: "3.1/أ مكتب تأجير وسائل النقل", page: 11, printed_page: 11}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1/أ مكتب تأجير وسائل النقل", page: 11, printed_page: 11}

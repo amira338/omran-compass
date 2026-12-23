@@ -1,0 +1,11 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-AVIATION-SCHOOLS
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "مساحة المواقف لا تقل عن 30% من مساحة الموقع المستقل"
+    citation: {article: "4.1", page: 12, printed_page: 12}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "4.1", page: 12, printed_page: 12}

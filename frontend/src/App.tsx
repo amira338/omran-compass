@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import LandingPage from './pages/LandingPage'
 import GuidesPage from './pages/GuidesPage'
+import GuideDetailPage from './pages/GuideDetailPage'
 import ReportPage from './pages/ReportPage'
 import { systemTheme, type Theme } from './components/brand'
 import Sidebar from './components/Sidebar'
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/analyze" element={null} />
           <Route path="/envelope" element={<Navigate to="/analyze" replace />} />
           <Route path="/guides" element={<GuidesPage />} />
+          <Route path="/guides/:guideId" element={<GuideDetailPage />} />
           <Route path="/report" element={<ReportPage />} />
           <Route path="/about" element={<Navigate to="/trust" replace />} />
           <Route path="/map" element={<Suspense fallback={<div className="o-loading">جاري التحميل…</div>}><MapPage /></Suspense>} />

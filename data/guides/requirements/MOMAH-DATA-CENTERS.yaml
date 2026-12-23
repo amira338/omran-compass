@@ -1,0 +1,13 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-DATA-CENTERS
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "4 مواقف لكل 100م² من مساحة المكاتب، داخل حدود الملكية وخارج الارتدادات"
+    citation: {article: "1.3، جدول 3-1", page: 11, printed_page: 11}
+  - text: "الموقع على شارعين أحدهما تجاري"
+    citation: {article: "1.3، جدول 3-1", page: 11, printed_page: 11}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "1.3، جدول 3-1", page: 11, printed_page: 11}

@@ -1,0 +1,83 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-FUEL-STATIONS
+requirements:
+  - metric: parcel_area_m2
+    value: 500
+    operator: ">="
+    when: "activity == 'fuel_b'"
+    note: "فئة (ب) بمضختين فقط، بدون خدمات إضافية. كل خدمة مضافة تزيد المساحة"
+    citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}
+  - metric: parcel_area_m2
+    value: 400
+    operator: ">="
+    when: "activity == 'fuel_c'"
+    note: "فئة (ج) المدمجة"
+    citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}
+  - metric: coverage_ratio
+    value: 30
+    operator: "<="
+    when: "activity == 'fuel_b'"
+    note: "فئة (ب) داخل النطاق العمراني"
+    citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}
+  - metric: coverage_ratio
+    value: 40
+    operator: "<="
+    when: "activity == 'fuel_a'"
+    note: "فئة (أ) خارج النطاق العمراني"
+    citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}
+  - metric: street_width_m
+    value: 30
+    operator: ">="
+    when: "activity == 'fuel_b'"
+    note: "على شارعين، أحدهما لا يقل عن 30م والفرعي أو الممر لا يقل عن 10م"
+    citation: {article: "3.1.3.1/ب", page: 30, printed_page: 28}
+  - metric: street_width_m
+    value: 30
+    operator: ">="
+    when: "activity == 'fuel_c'"
+    note: "فئة (ج) داخل النطاق العمراني يطبق عليها ما يطبق على مواقع الفئة (ب)"
+    exception: "هذا داخل النطاق العمراني. خارجه تُطبق مواقع الفئة (أ)"
+    citation: {article: "3.1.4.1/ج", page: 33, printed_page: 31}
+  - metric: setback_front_m
+    value: 100
+    operator: ">="
+    when: "activity == 'fuel_a'"
+    note: "المناطق المفتوحة والمنبسطة"
+    exception: "الدليل يكتفي بـ 30م في المناطق الجبلية"
+    citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}
+  - metric: setback_front_m
+    value: 30
+    operator: ">="
+    when: "activity == 'fuel_a'"
+    note: "المناطق الجبلية"
+    citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}
+  - metric: setback_side_m
+    value: 3
+    operator: ">="
+    when: "activity == 'fuel_a'"
+    note: "عند وجود مجاور"
+    exception: "الارتداد مطلوب عند وجود مجاور فقط"
+    citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}
+  - metric: setback_rear_m
+    value: 3
+    operator: ">="
+    when: "activity == 'fuel_a'"
+    note: "عند وجود مجاور"
+    exception: "الارتداد مطلوب عند وجود مجاور فقط"
+    citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "طول الواجهة: 60م للفئة (أ)، و25م للفئة (ب)، و20م للفئة (ج)"
+    citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}
+  - text: "المواقف للفئتين (أ) و(ب): موقف لكل وحدة صيانة، وموقف لكل 50م² من التجاري والإداري، وموقف لكل جهاز ماء وهواء، ومواقف للمسجد أو المصلى"
+    citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}
+  - text: "داخل النطاق العمراني: 1 كم على الأقل بين المحطة والتي تليها"
+    citation: {article: "3.1.3.1/أ", page: 30, printed_page: 28}
+  - text: "100م على الأقل عن حد الدوار الخارجي"
+    citation: {article: "3.1.3.1/د", page: 30, printed_page: 28}
+  - text: "مراكز توزيع المحطات المتحركة (د): شارع تجاري لا يقل عن 30م، وواجهة لا تقل عن 50م"
+    citation: {article: "3.1.5.1", page: 33, printed_page: 31}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك ارتدادات الفئتين (ب) و(ج) لأنظمة البناء في المنطقة"
+  citation: {article: "3.2، جدول 3-1", page: 35, printed_page: 33}

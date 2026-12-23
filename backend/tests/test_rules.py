@@ -137,7 +137,8 @@ def test_compliant_project_city_wide_guide():
     assert m["setback_front_m"]["limit"] == 4  # one fifth of a 20 m street, at least 3 m
     assert b["disclaimer"] == "تقرير استرشادي وليس قرارًا رسميًا. لا يحسم التعارض بين الأدلة بل يحيله للجهة المختصة، ولا تُحفظ أي بيانات."
     assert b["summary"]["total"] == len(b["results"])
-    assert {x["metric"] for x in b["not_covered"]} >= {"height_m", "far"}  # no guide sets them yet
+    assert {x["metric"] for x in b["not_covered"]} == {"floors", "far"}  # no guide sets them for a block of flats
+    assert m["height_m"]["limit"] == 23
 
 
 def test_coverage_conflict():
@@ -167,9 +168,9 @@ def test_two_guides_disagree_reports_both_and_picks_neither():
     # C1b: on a 40 m street the ministry guide asks 8 m, the Wadi Hanifa code 6 m. The project gives 7 m.
     f = by_metric(run(INSIDE_T52, project(setbacks={"front": 7}), street_width_m=40))["setback_front_m"]
     assert f["status"] == "uncertain"
-    assert ids(f) == {"MOMAH-RES-2024", "RCRC-T5.2-v2.0"}
+    assert ids(f) == {"MOMAH-RES-2024", "RCRC-WH-T5.2-2024"}
     assert {(s["guide_id"], s["value"], s["passes"]) for s in f["sources"]} == {
-        ("MOMAH-RES-2024", 8, False), ("RCRC-T5.2-v2.0", 6, True)}
+        ("MOMAH-RES-2024", 8, False), ("RCRC-WH-T5.2-2024", 6, True)}
     assert "تختلف في الحد" in f["audit"] and "يُحال للجهة المختصة" in f["audit"]
 
 
@@ -183,7 +184,7 @@ def test_breaking_a_zone_guide_with_approximate_boundary_is_uncertain():
 def test_breaking_city_wide_and_zone_guide_is_conflict():
     # 1 m side setback: below 2 m in the ministry guide (applies city-wide) and in T5.2 (approximate zone)
     side = by_metric(run(INSIDE_T52, project(setbacks={"side": 1})))["setback_side_m"]
-    assert side["status"] == "conflict" and ids(side) == {"MOMAH-RES-2024", "RCRC-T5.2-v2.0"}
+    assert side["status"] == "conflict" and ids(side) == {"MOMAH-RES-2024", "RCRC-WH-T5.2-2024"}
 
 
 def test_boundary_parcel_is_uncertain():
@@ -193,7 +194,7 @@ def test_boundary_parcel_is_uncertain():
     assert fl["status"] == "uncertain" and "على حدود" in fl["sources"][0]["applicability_note"]
 
 
-def test_newer_unextracted_version_is_named():
+def test_newer_unextracted_version_is_named(newest_t52_not_extracted):
     assert any("RCRC-WH-T5.2-2024" in n for n in run(INSIDE_T52)["notes"])
 
 
@@ -332,7 +333,7 @@ def test_case(case):
 def test_report_quotes_precedence_clause_without_applying_it():
     report = graph.invoke({"request": {"parcel_id": "P-001", "project_type": "residential"}, "audit": []})["report"]
     [clause] = report["precedence_clauses"]
-    assert clause["guide_id"] == "RCRC-T5.2-v2.0" and clause["page"] == 3
+    assert clause["guide_id"] == "RCRC-WH-T5.2-2024" and clause["page"] == 3
     level = next(f for f in report["findings"] if f["metric"] == "ground_floor_level_m")
     assert level["verdict"] == "متعارض"  # still referred, not resolved by the clause
 
@@ -381,7 +382,7 @@ def test_unknown_floors_is_referred_in_the_guide_comparison():
 
 def momah_envelope(floors):
     fc = build_envelopes(AnalyzeRequest(parcel_geometry=OUTSIDE_WADI, front_side="S", project_type="residential",
-                                        street_width_m=20, floors=floors))
+                                        street_width_m=20, floors=floors, building_type="apartment"))
     return next(f["properties"] for f in fc["features"] if f["properties"].get("guide_id") == "MOMAH-RES-2024")
 
 

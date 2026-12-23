@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     claude_model: str = "claude-opus-5-5"
     gemini_api_key: str | None = None
     gemini_model: str = "gemini-3.8-flash"  # stable Flash with a free tier (Google AI Studio, Dec 2026)
+    # tried once when gemini_model is overloaded or out of quota (Google 429/5xx); empty = no fallback
+    gemini_fallback_model: str | None = "gemini-3.1-flash-lite"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:1.5b"
 

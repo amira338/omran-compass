@@ -13,6 +13,10 @@ metrics:
   parking_per_unit:  {kind: min, label: "المواقف لكل وحدة",  unit: "موقف"}
   ground_floor_level_m: {kind: max, label: "منسوب الدور الأرضي عن الرصيف", unit: "م"}
   far:               {kind: max, label: "معامل البناء",      unit: ""}
+  parking_spaces:    {kind: min, label: "إجمالي المواقف",    unit: "موقف"}
+  parcel_area_m2:    {kind: min, label: "مساحة الأرض",       unit: "م²"}
+  street_width_m:    {kind: min, label: "عرض الشارع",        unit: "م"}
+  activity_area_m2:  {kind: min, label: "مساحة النشاط",      unit: "م²"}
 
 # Classification policy (applied in order, per metric, across the guides in force):
 # 1. any value missing or flagged ambiguous            -> يحتاج تفسير من الجهة المختصة

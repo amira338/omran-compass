@@ -23,7 +23,10 @@ FULL_OVERLAP_PCT = 99.9
 
 # order of the cards; FAR appears only when a guide sets it
 METRICS = ("height_m", "floors", "setback_front_m", "setback_side_m", "setback_rear_m",
-           "coverage_ratio", "far", "parking_per_unit", "ground_floor_level_m")
+           "coverage_ratio", "far", "parking_per_unit", "parking_spaces", "ground_floor_level_m",
+           "parcel_area_m2", "street_width_m", "activity_area_m2")
+# set by some guides only: not listed as «not checked» when no guide sets them
+OCCASIONAL = {"ground_floor_level_m", "parking_spaces", "parcel_area_m2", "street_width_m", "activity_area_m2"}
 
 
 @dataclass
@@ -72,6 +75,10 @@ def project_values(project: ProjectInput, parcel_area_m2: float | None) -> dict[
         "far": project.total_floor_area_m2 / area if area else None,
         "parking_per_unit": project.parking_per_unit,
         "ground_floor_level_m": project.ground_floor_level_m,
+        "parking_spaces": project.parking_spaces,
+        "parcel_area_m2": area,
+        "street_width_m": project.street_width_m,
+        "activity_area_m2": project.activity_area_m2,
     }
 
 
@@ -84,6 +91,8 @@ def applicability(guide: Guide | None, parcel_info: dict) -> tuple[bool, str | N
     zones = [z for z in parcel_info.get("zones", []) if z["zone_id"] in guide.zone_ids]
     if not zones:
         return False, f"القطعة لا تقع في نطاق {guide.short_name or guide.name}"
+    if any(z.get("data_quality") == "declared" for z in zones):
+        return True, None  # the user said the parcel is in this area; the notes say the result rests on that
     z = max(zones, key=lambda z: z["overlap_pct"])
     if z["overlap_pct"] < FULL_OVERLAP_PCT:
         return False, f"القطعة على حدود نطاق «{z['name']}» ({_fmt(z['overlap_pct'])}٪ منها داخله)"
@@ -136,6 +145,8 @@ def check_metric(metric: str, value: float | None, reqs: list[Requirement],
         g = guides.get(r.citation.guide_id)
         certain, why = applicability(g, parcel_info)
         ok = None if (value is None or r.value is None or r.ambiguous) else _passes(value, r, kind, tol)
+        if ok is False and r.exception and certain:
+            certain, why = False, r.exception
         rows.append((r, _source(r, g, certain, why, ok, kind)))
     sources = [s for _, s in rows]
 
@@ -171,7 +182,7 @@ def check_metric(metric: str, value: float | None, reqs: list[Requirement],
                            audit=audit, sources=sources)
 
     if value is None:
-        need = "مساحة القطعة" if metric in ("coverage_ratio", "far") else label
+        need = "مساحة القطعة" if metric in ("coverage_ratio", "far", "parcel_area_m2") else label
         return result("uncertain", f"لا يمكن الفحص: {need} غير متوفر في بيانات المشروع. "
                                    f"الاشتراطات السارية: " + "، ".join(
                                        f"{_limit_words(s['operator'], s['value'], unit) if s['value'] is not None else 'قيمة مشروطة'} "
@@ -244,7 +255,7 @@ def not_covered(results: list[CheckResult]) -> list[dict]:
     labels = load_rules()["metrics"]
     done = {r.metric for r in results}
     return [{"metric": m, "label": labels[m]["label"]} for m in METRICS
-            if m not in done and m != "ground_floor_level_m"]
+            if m not in done and m not in OCCASIONAL]
 
 
 # --- what-if: the same check on two versions of a project ------------------------------------

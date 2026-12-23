@@ -1,0 +1,8 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-SPARE-PARTS
+requirements:
+  - metric: activity_area_m2
+    value: 24
+    operator: ">="
+    note: "قطع غيار وسائل النقل وقطع الزينة وقطع غيار الأجهزة والمعدات"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 11, printed_page: 11}

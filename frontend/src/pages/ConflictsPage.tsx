@@ -26,7 +26,7 @@ interface Diff {
 }
 
 const unitOf = (metric: string) => (metric === 'coverage_ratio' ? '٪' : metric === 'floors' ? 'دور'
-  : metric.startsWith('parking') ? 'موقف لكل وحدة' : metric.endsWith('_m') ? 'م' : '')
+  : metric === 'parking_spaces' ? 'موقف' : metric.startsWith('parking') ? 'موقف لكل وحدة' : metric.endsWith('_m2') ? 'م²' : metric.endsWith('_m') ? 'م' : '')
 
 function classify(f: Finding): Cls | null {
   if (f.verdict === 'متعارض') return 'ref'

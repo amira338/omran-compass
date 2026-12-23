@@ -1,0 +1,7 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: RCRC-WH-FENCES
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "السور الخارجي للمزرعة لا يزيد ارتفاعه على 3م"
+    citation: {article: "المواصفات - البند 6", page: 3, printed_page: 3}

@@ -1,0 +1,18 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-ALT-MEDICINE
+requirements:
+  - metric: activity_area_m2
+    value: 60
+    operator: ">="
+    note: "العيادة الواحدة"
+    citation: {article: "3.4 أنشطة الطب البديل والتكميلي", page: 13, printed_page: 13}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المركز 80م² والمجمع 120م² على الأقل، وفيهما عيادتان على الأقل"
+    citation: {article: "3.4 أنشطة الطب البديل والتكميلي", page: 13, printed_page: 13}
+  - text: "موقف لكل عيادة"
+    citation: {article: "3.4 أنشطة الطب البديل والتكميلي", page: 13, printed_page: 13}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1", page: 11, printed_page: 11}

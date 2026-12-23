@@ -1,0 +1,69 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: RCRC-WH-T2.2-2025
+requirements:
+  - metric: coverage_ratio
+    value: 10
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "للسكن الخاص بمالك المزرعة وللمنتجع الريفي"
+    exception: "الدليل يسمح بأن تصل إلى 15% إذا استُبدل السور بسياج نافذ"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - ضوابط نسبة تغطية الأرض", page: 9, printed_page: 9}
+  - metric: coverage_ratio
+    value: 15
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "أعلى حد، عند استبدال السور بسياج نافذ"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - ضوابط نسبة تغطية الأرض", page: 9, printed_page: 9}
+  - metric: floors
+    value: 2
+    operator: "<="
+    applies_to: [residential, commercial, mixed]
+    note: "للمباني الرئيسية، ودور واحد للملاحق والمنشآت الإضافية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - عدد الأدوار المسموح بها", page: 9, printed_page: 9}
+  - metric: setback_front_m
+    value: 10
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "الواجهات غير المطلة على المجاورين"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات للمبنى الرئيسي", page: 9, printed_page: 9}
+  - metric: setback_side_m
+    value: 5
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "من جهة المجاورين، و10م للواجهات الأخرى"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات للمبنى الرئيسي", page: 9, printed_page: 9}
+  - metric: setback_rear_m
+    value: 5
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "من جهة المجاورين، و10م للواجهات الأخرى"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الارتدادات للمبنى الرئيسي", page: 9, printed_page: 9}
+  - metric: parcel_area_m2
+    value: 10000
+    operator: ">="
+    applies_to: [residential, commercial, mixed]
+    note: "الحد الأدنى لمساحة الأرض"
+    exception: "الدليل يستثني قطع الأراضي المعتمدة قبل تطبيقه من شروط المساحة والأبعاد"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "عرض الأرض على الشارع الرئيسي لا يقل عن 40م"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}
+  - text: "السكن الخاص: مبنى رئيسي واحد لكل 5,000م² من الأرض"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الكثافة البنائية", page: 9, printed_page: 9}
+  - text: "الشاليه في المنتجع: من 100 إلى 250م²"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - المساحة البنائية للشاليه", page: 9, printed_page: 9}
+  - text: "يُمنع بناء القبو"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - السكن الخاص والمنتجع الريفي", page: 9, printed_page: 9}
+  - text: "السور: مبني بارتفاع 0.50م وفوقه سياج نافذ 1.70م، والإجمالي 2.20م بحد أقصى"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - التسوير للمزارع", page: 9, printed_page: 9}
+  - text: "ارتفاع الدور 4م بحد أقصى"
+    citation: {article: "الارتفاعات", page: 13, printed_page: 13}
+  - text: "تربية المواشي: تغطية 5% وبحد 500م²، وارتداد 20م من كل الجهات، و5 مواشي لكل هكتار"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الاستخدامات الخدمية المساندة والتجارية", page: 10, printed_page: 10}
+  - text: "المطعم: مساحة بناء 150م² بحد أقصى وارتداد 10م من الشارع وموقف لكل 4 مقاعد خارجية"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الاستخدامات الخدمية المساندة والتجارية", page: 10, printed_page: 10}
+  - text: "منفذ البيع: 40م² بحد أقصى و3 مواقف على الأقل"
+    citation: {article: "اشتراطات التطوير وضوابط البناء - الاستخدامات الخدمية المساندة والتجارية", page: 10, printed_page: 10}
+  - text: "المشاريع التجارية الأكبر من 50,000م² تُراجع فيها الهيئة الملكية لمدينة الرياض"
+    citation: {article: "أنماط التطوير المتاحة", page: 7, printed_page: 7}

@@ -1,0 +1,29 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-GROCERY
+requirements:
+  - metric: activity_area_m2
+    value: 24
+    operator: ">="
+    when: "activity == 'grocery'"
+    note: "البقالة"
+    citation: {article: "3.3 متطلبات المساحة", page: 15, printed_page: 15}
+  - metric: activity_area_m2
+    value: 100
+    operator: ">="
+    when: "activity == 'supermarket'"
+    note: "التموينات"
+    citation: {article: "3.3 متطلبات المساحة", page: 15, printed_page: 15}
+  - metric: activity_area_m2
+    value: 500
+    operator: ">="
+    when: "activity == 'hypermarket'"
+    note: "الأسواق المركزية"
+    citation: {article: "3.3 متطلبات المساحة", page: 15, printed_page: 15}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "الأكشاك: 4م² على الأقل داخل المجمعات والمباني، و10م² في الأراضي التجارية أو المختلطة، ولا يزيد ارتفاعها على 4م"
+    citation: {article: "3.2 متطلبات الموقع للأكشاك", page: 14, printed_page: 14}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات والمواقف لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع للبقالات والتموينات والأسواق المركزية", page: 13, printed_page: 13}

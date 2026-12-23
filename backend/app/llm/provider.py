@@ -12,6 +12,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import time
 from typing import Protocol, TypeVar
 
 import httpx
@@ -144,8 +145,14 @@ class GeminiProvider:
     name = "gemini"
     last_usage: dict | None = None
 
-    def __init__(self, model: str | None = None, api_key: str | None = None, client=None, timeout_s: float = 20):
+    # Google answers these when a model is overloaded or the free quota of that model is used up
+    RETRY_ON = {429, 500, 503, 504}
+
+    def __init__(self, model: str | None = None, api_key: str | None = None, client=None, timeout_s: float = 20,
+                 fallback_model: str | None = ...):
         self.model = model or settings.gemini_model
+        self.fallback_model = settings.gemini_fallback_model if fallback_model is ... else fallback_model
+        self.last_model: str | None = None  # the model that answered the last call (the fallback, if it was used)
         self._key = api_key if api_key is not None else settings.gemini_api_key
         self._client = client
         self.timeout_ms = int(timeout_s * 1000)
@@ -168,29 +175,49 @@ class GeminiProvider:
         # Gemini 3.6+ ignores temperature (and warns), so it is not sent
         return types.GenerateContentConfig(system_instruction=system, max_output_tokens=max_tokens, **extra)
 
+    # model -> time.monotonic() until which it is skipped: after a busy answer the next calls go straight to
+    # the fallback for a while instead of waiting ~20 s for the same 503/504 again (shared by all instances)
+    BUSY_FOR_S = 600
+    _busy_until: dict[str, float] = {}
+
+    def _models(self) -> list[str]:
+        models = [self.model] + ([self.fallback_model] if self.fallback_model and self.fallback_model != self.model else [])
+        if len(models) > 1 and self._busy_until.get(self.model, 0) > time.monotonic():
+            models.reverse()  # still tried after the fallback, if that one is busy too
+        return models
+
+    def _generate(self, contents, config):
+        """generate_content on the configured model; once on the fallback model when Google says the first
+        is overloaded or out of quota (and for the next BUSY_FOR_S seconds the fallback is tried first).
+        Any other failure (bad key, bad request) is not retried."""
+        models = self._models()
+        for i, model in enumerate(models):
+            try:
+                r = self.client.models.generate_content(model=model, contents=contents, config=config)
+                self.last_model = model
+                if model == self.model:
+                    self._busy_until.pop(model, None)
+                return r
+            except LLMUnavailable:
+                raise
+            except Exception as e:
+                busy = getattr(e, "code", None) in self.RETRY_ON
+                if busy:
+                    self._busy_until[model] = time.monotonic() + self.BUSY_FOR_S
+                if i + 1 < len(models) and busy:
+                    continue
+                raise LLMUnavailable(f"Gemini did not answer: {type(e).__name__} {getattr(e, 'code', '') or ''}".strip()) from e
+
     def generate(self, system, prompt, *, max_tokens=1024, temperature=0.0):
-        try:
-            r = self.client.models.generate_content(model=self.model, contents=prompt,
-                                                    config=self._config(system, max_tokens))
-        except LLMUnavailable:
-            raise
-        except Exception as e:
-            raise LLMUnavailable(f"Gemini did not answer: {type(e).__name__}") from e
+        r = self._generate(prompt, self._config(system, max_tokens))
         self.last_usage = _usage(getattr(r, "usage_metadata", None), "prompt_token_count", "candidates_token_count")
         return r.text or ""
 
     def generate_structured(self, system, prompt, schema, *, images=None, max_tokens=1024):
         from google.genai import types
         contents = [types.Part.from_bytes(data=img, mime_type="image/png") for img in images or []] + [prompt]
-        try:
-            r = self.client.models.generate_content(
-                model=self.model, contents=contents,
-                config=self._config(system, max_tokens, response_mime_type="application/json",
-                                    response_schema=schema))
-        except LLMUnavailable:
-            raise
-        except Exception as e:
-            raise LLMUnavailable(f"Gemini did not answer: {type(e).__name__}") from e
+        r = self._generate(contents, self._config(system, max_tokens, response_mime_type="application/json",
+                                                  response_schema=schema))
         self.last_usage = _usage(getattr(r, "usage_metadata", None), "prompt_token_count", "candidates_token_count")
         try:
             return schema.model_validate(json.loads(r.text or ""))

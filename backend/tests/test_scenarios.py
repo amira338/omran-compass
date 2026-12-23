@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEMO = {"land_use": "residential", "building_height_m": 8, "floors": 2,
         "setbacks_m": {"front": 8, "side": 1, "rear": 3}, "built_footprint_m2": 1500, "total_floor_area_m2": 3000,
         "units_count": 12, "parking_spaces": 24, "avg_unit_area_m2": 150, "ground_floor_level_m": 0.5,
-        "has_courtyard": False}
+        "has_courtyard": False, "building_type": "apartment"}
 
 
 @pytest.fixture(scope="module")
@@ -43,10 +43,11 @@ def body(p002):
 
 def test_demo_shows_all_three_statuses(body):
     m = {r["metric"]: r for r in body["results"]}
-    assert body["summary"] == {"compliant": 5, "conflict": 1, "uncertain": 1, "total": 7}
+    assert body["summary"] == {"compliant": 7, "conflict": 1, "uncertain": 1, "total": 9}
     assert m["setback_side_m"]["status"] == "conflict" and m["setback_side_m"]["margin"] == -1
     assert m["ground_floor_level_m"]["status"] == "uncertain"
-    for k in ("floors", "setback_front_m", "setback_rear_m", "coverage_ratio", "parking_per_unit"):
+    for k in ("floors", "height_m", "setback_front_m", "setback_rear_m", "coverage_ratio", "parking_per_unit",
+              "parcel_area_m2"):
         assert m[k]["status"] == "compliant", (k, m[k]["audit"])
 
 
@@ -54,7 +55,7 @@ def test_demo_sources_explanations_and_trail(body):
     m = {r["metric"]: r for r in body["results"]}
     side = {(s["guide_id"], s["page"], s["article"]) for s in m["setback_side_m"]["sources"]}
     assert ("MOMAH-RES-2024", 22, "البند 2-4 فقرة 4") in side
-    assert any(g == "RCRC-T5.2-v2.0" for g, _, _ in side)
+    assert any(g == "RCRC-WH-T5.2-2024" for g, _, _ in side)
     for r in body["results"]:
         assert r["sources"] and all(s["url"].startswith("https://") for s in r["sources"])
         assert r["explanation"]["source"] == "template" and r["explanation"]["text"]

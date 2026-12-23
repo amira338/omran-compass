@@ -1,0 +1,7 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-ROADS-BUILDINGS-LAW
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "لا تُقام مساكن في منطقة جديدة على أرض تقل عن 175 ذراعاً مربعاً، ولا تقل واجهتها عن 9 أمتار (12 ذراعاً) ولا عن ثلث طول القطعة. نص قديم بالذراع، ولسلطة المباني أن تستثني منه"
+    citation: {article: "المادة 28", page: 10, printed_page: 10}

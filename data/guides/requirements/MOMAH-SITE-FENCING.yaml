@@ -1,0 +1,11 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-SITE-FENCING
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "السور المؤقت على شارع تجاري أعرض من 40م: من 2 إلى 7م"
+    citation: {article: "ثانياً - البند 3", page: 11, printed_page: 10}
+  - text: "السور المؤقت على شارع تجاري عرضه 40م فأقل: من 2 إلى 3م"
+    citation: {article: "ثانياً - البند 4", page: 11, printed_page: 10}
+  - text: "السور المؤقت على شارع سكني: 1.5م على الأقل"
+    citation: {article: "رابعاً - البند 1", page: 17, printed_page: 16}

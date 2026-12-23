@@ -1,0 +1,18 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-FOOD-LABS
+requirements:
+  - metric: activity_area_m2
+    value: 100
+    operator: ">="
+    note: "الحد الأدنى للمساحة"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 11, printed_page: 11}
+  - metric: parking_spaces
+    value_expr: "ceil(parcel_area_m2 / 25)"
+    operator: ">="
+    note: "موقف لكل 25م² من مساحة الموقع"
+    exception: "هذا الاشتراط للموقع المستقل، ولا ينطبق على النشاط الذي هو جزء من مبنى قائم"
+    citation: {article: "3.1 متطلبات الموقع والمساحة", page: 11, printed_page: 11}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع والمساحة", page: 11, printed_page: 11}

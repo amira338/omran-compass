@@ -1,0 +1,7 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-EV-CHARGING
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "من يضيف الشحن الكهربائي يخصص له 5% من إجمالي المواقف، في الأماكن التي يحددها الدليل"
+    citation: {article: "2.1 - البند 9", page: 8, printed_page: 8}

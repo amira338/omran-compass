@@ -46,7 +46,7 @@ const reqLine = (r: Requirement, unit: string) =>
 const srcLine = (s: CheckSource, unit: string) =>
   `- ${s.guide_name} (${s.article}، ص${s.printed_page ?? s.page}): ` +
   `${s.value == null ? 'بلا رقم محدد' : `${opWords(s.operator)} ${withUnit(s.value, unit)}`}` +
-  `${s.condition ? ` — بشرط: ${s.condition}` : ''}${s.applicability_note ? ` — ${s.applicability_note}` : ''}`
+  `${s.note ? ` — ${s.note}` : ''}${s.applicability_note ? ` — ${s.applicability_note}` : ''}`
 
 /** Two guides that cannot be met together. */
 export function fromConflict(c: Conflict, p: ParcelFacts): SpecialistDraft {

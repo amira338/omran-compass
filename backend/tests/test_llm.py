@@ -181,7 +181,18 @@ def test_health_reports_provider_without_calling_it(monkeypatch):
     client = TestClient(main.app)
     for path in ("/api/health", "/health"):
         assert client.get(path).json() == {"status": "ok", "llm_provider": "claude", "llm_available": False,
-                                           "offline": False}
+                                           "offline": False, "started_at": main.STARTED_AT}
+
+
+def test_health_says_when_the_code_was_loaded():
+    """A server left running from before a change shows an old started_at (the cause of the
+    'HTTP 500' of Dec 16-17: a stale or stopped backend), so start.ps1 and a person can tell."""
+    from datetime import datetime
+    from fastapi.testclient import TestClient
+    import app.main as main
+
+    started = TestClient(main.app).get("/api/health").json()["started_at"]
+    assert abs((datetime.now() - datetime.fromisoformat(started)).total_seconds()) < 24 * 3600
 
 
 def test_health_pings_ollama_with_short_timeout(monkeypatch):
@@ -240,6 +251,89 @@ def test_gemini_errors_become_unavailable():
     p, _ = gemini(error=TimeoutError("slow"))
     with pytest.raises(LLMUnavailable):
         p.generate("s", "p")
+
+
+@pytest.fixture(autouse=True)
+def no_busy_memory():
+    """GeminiProvider remembers a busy model across instances; every test starts without that memory."""
+    GeminiProvider._busy_until.clear()
+    yield
+    GeminiProvider._busy_until.clear()
+
+
+class GoogleError(Exception):
+    """Stands in for google.genai.errors.APIError: it carries the HTTP status as `code`."""
+    def __init__(self, code):
+        super().__init__(f"{code}")
+        self.code = code
+
+
+class BusyThenOk:
+    """The first model is overloaded (503), any other answers."""
+    def __init__(self, busy="gemini-3.8-flash", code=503):
+        self.busy, self.code, self.calls = busy, code, []
+
+    def generate_content(self, *, model, contents, config):
+        self.calls.append(model)
+        if model == self.busy:
+            raise GoogleError(self.code)
+        return SimpleNamespace(text=json.dumps({"value": 1, "note": "ok"}), usage_metadata=None)
+
+
+def test_gemini_overloaded_model_falls_back_once_and_says_which_answered():
+    """Dec 17: gemini-3.8-flash answered 503 «high demand» / 504 for every call while 3.1-flash-lite answered."""
+    from app.llm.usage import meter, metered_structured
+    for code in (429, 503, 504):
+        GeminiProvider._busy_until.clear()
+        models = BusyThenOk(code=code)
+        p = GeminiProvider(model="gemini-3.8-flash", api_key="test", client=SimpleNamespace(models=models),
+                           fallback_model="gemini-3.1-flash-lite")
+        assert metered_structured(p, "explain", "s", "p", Answer) == Answer(value=1, note="ok")
+        assert models.calls == ["gemini-3.8-flash", "gemini-3.1-flash-lite"] and p.last_model == "gemini-3.1-flash-lite"
+        assert meter.summary(last=1)["last"][-1]["model"] == "gemini-3.1-flash-lite"
+
+
+def test_gemini_after_a_busy_answer_goes_to_the_fallback_first(monkeypatch):
+    """Ami's run, Dec 17: the main model was busy, so each check waited ~20 s for its 503/504 before the
+    lite model answered, close to the explanation time limit. After one busy answer the next calls skip it."""
+    clock = [1000.0]
+    monkeypatch.setattr(prov.time, "monotonic", lambda: clock[0])
+    models = BusyThenOk()
+    mk = lambda: GeminiProvider(model="gemini-3.8-flash", api_key="test", client=SimpleNamespace(models=models),
+                                fallback_model="gemini-3.1-flash-lite")
+    mk().generate("s", "p")
+    assert models.calls == ["gemini-3.8-flash", "gemini-3.1-flash-lite"]
+    models.calls.clear()
+    mk().generate("s", "p")  # a new instance (every request makes one) remembers it too
+    assert models.calls == ["gemini-3.1-flash-lite"]
+    models.calls.clear()
+    clock[0] += GeminiProvider.BUSY_FOR_S + 1  # after the pause the main model is tried first again
+    models.busy = None
+    mk().generate("s", "p")
+    assert models.calls == ["gemini-3.8-flash"] and not GeminiProvider._busy_until
+
+
+def test_gemini_busy_fallback_still_tries_the_main_model():
+    models = BusyThenOk(busy="gemini-3.1-flash-lite")  # the lite model is the busy one now
+    GeminiProvider._busy_until["gemini-3.8-flash"] = prov.time.monotonic() + 600
+    p = GeminiProvider(model="gemini-3.8-flash", api_key="test", client=SimpleNamespace(models=models),
+                       fallback_model="gemini-3.1-flash-lite")
+    p.generate("s", "p")
+    assert models.calls == ["gemini-3.1-flash-lite", "gemini-3.8-flash"] and p.last_model == "gemini-3.8-flash"
+
+
+def test_gemini_does_not_retry_a_bad_key_or_without_fallback():
+    models = BusyThenOk(code=403)  # bad key / no permission: another model would fail the same way
+    p = GeminiProvider(model="gemini-3.8-flash", api_key="test", client=SimpleNamespace(models=models),
+                       fallback_model="gemini-3.1-flash-lite")
+    with pytest.raises(LLMUnavailable):
+        p.generate("s", "p")
+    assert models.calls == ["gemini-3.8-flash"]
+    models = BusyThenOk()
+    p = GeminiProvider(model="gemini-3.8-flash", api_key="test", client=SimpleNamespace(models=models), fallback_model=None)
+    with pytest.raises(LLMUnavailable, match="503"):
+        p.generate("s", "p")
+    assert models.calls == ["gemini-3.8-flash"]
 
 
 def test_gemini_without_key_is_unavailable(monkeypatch):
@@ -407,6 +501,63 @@ def test_llm_output_with_invented_numbers_is_rejected():
     assert ex.check_llm_text("x" * 500, r, facts) == "أطول من المسموح"
 
 
+PARKING = {"metric": "parking_per_unit", "label": "المواقف لكل وحدة", "unit": "موقف", "project_value": 1.33,
+           "limit": 1.5, "operator": ">=", "margin": -0.17, "status": "conflict", "status_ar": "متعارض",
+           "sources": [{"guide_name": "دليل الوزارة للمباني السكنية 2024", "article": "البند 2-4 فقرة 6", "page": 22,
+                        "printed_page": 21, "value": 1.5, "operator": ">=", "applies_certainly": True,
+                        "issuing_authority": "وزارة البلديات والإسكان"}]}
+
+
+@pytest.mark.parametrize("text", [
+    "يشترط الدليل 1.5 موقف لكل وحدة على الأقل، ومشروعك 1.33 فقط، أي أقل بـ 0.17.",
+    "مشروعك فيه نحو 1.3 موقف لكل وحدة، أقل من الحد الأدنى 1.5.",  # rounded
+    "لديك 8 مواقف لـ6 وحدات، والمطلوب 9 مواقف، فينقصك موقف 1.",  # the entries, the total, the shortfall
+    "مشروعك أقل من المطلوب بنحو 11% (البند 2-4 فقرة 6، ص21).",  # the difference as a share of the limit
+    "زد عدد المواقف حتى يحقق المشروع الحد الأدنى، أو لكي يستوفي الاشتراط راجع الوزارة.",  # advice, not a verdict
+])
+def test_parking_explanation_with_computed_numbers_is_accepted(text):
+    """Ami's run, Dec 17: Gemini answered, but the parking card fell back to the template because the check
+    refused numbers it computed correctly (8 spaces, 6 units, 9 needed, 1.3, 11%)."""
+    facts = ex.llm_facts(PARKING, None, ex.project_inputs("parking_per_unit", {"parking_spaces": 8, "units_count": 6}))
+    assert facts["project_inputs"] == {"parking_spaces": 8, "units_count": 6}
+    assert ex.check_llm_text(text, PARKING, facts) is None
+
+
+@pytest.mark.parametrize("text, why", [
+    ("يشترط الدليل 1.75 موقف لكل وحدة، ومشروعك 1.33.", "أرقام"),  # an invented guide value
+    ("يشترط الدليل 3 مواقف لكل وحدة.", "أرقام"),
+    ("الحد الأدنى 1.25 موقف ومشروعك 1.33.", "أرقام"),
+    ("لديك 8 مواقف والمطلوب 12 موقفًا.", "أرقام"),  # a wrong total
+    ("مشروعك يحقق الحد الأدنى للمواقف.", "يناقض"),  # states the opposite verdict
+    ("المشروع مطابق للاشتراط.", "يناقض"),
+])
+def test_parking_explanation_that_invents_or_flips_is_still_refused(text, why):
+    facts = ex.llm_facts(PARKING, None, ex.project_inputs("parking_per_unit", {"parking_spaces": 8, "units_count": 6}))
+    assert why in ex.check_llm_text(text, PARKING, facts)
+
+
+def test_project_inputs_only_for_metrics_computed_from_them():
+    assert ex.project_inputs("floors", {"parking_spaces": 8, "units_count": 6}) is None
+    assert ex.project_inputs("parking_per_unit", None) is None
+    assert "project_inputs" not in ex.llm_facts(PARKING, None, None)  # unchanged when there is nothing to add
+
+
+def test_template_says_which_way_a_limit_is_missed():
+    assert "أقل من الحد الأدنى بفارق 0.17" in ex.template(PARKING)
+    over = {**PARKING, "metric": "floors", "label": "عدد الأدوار", "unit": "دور", "project_value": 4, "limit": 3,
+            "operator": "<=", "margin": -1, "sources": [{**PARKING["sources"][0], "value": 3, "operator": "<="}]}
+    assert "أعلى من الحد الأقصى بفارق 1" in ex.template(over)
+
+
+def test_check_sends_the_parking_entries_to_the_explanation(provider):
+    seen = []
+    provider(FakeProvider(write=lambda f: seen.append(f) or plain_text(f)))
+    run(OUTSIDE_WADI, project(units_count=6, parking_spaces=8), street_width_m=20)
+    park = [f for f in seen if f["metric"] == "parking_per_unit"]
+    assert park and park[0]["project_inputs"] == {"parking_spaces": 8, "units_count": 6}
+    assert all("project_inputs" not in f for f in seen if f["metric"] != "parking_per_unit")
+
+
 @pytest.mark.parametrize("p", [FakeProvider(available=False), FakeProvider(error=TimeoutError("slow")),
                                FakeProvider(error=RuntimeError("quota"))])
 def test_provider_unavailable_or_failing_falls_back_to_templates(provider, p):
@@ -416,14 +567,19 @@ def test_provider_unavailable_or_failing_falls_back_to_templates(provider, p):
 
 
 def test_llm_timeout_falls_back():
+    import threading
     import time
+    release = threading.Event()
 
     class Slow(FakeProvider):
         def generate_structured(self, *a, **k):
-            time.sleep(1)
+            release.wait(5)
     r = {"metric": "floors", "label": "عدد الأدوار", "unit": "دور", "project_value": 3, "limit": 2, "operator": "<=",
          "margin": -1, "status": "conflict", "status_ar": "متعارض", "sources": []}
     out, audit = ex.explain([r], {}, Slow(), timeout_s=0.1)
+    # let the abandoned call end now, so its usage record lands in this test and not in a later one
+    release.set()
+    time.sleep(0.2)
     assert out["floors"]["source"] == "template" and "تجاوز" in audit[0]
 
 

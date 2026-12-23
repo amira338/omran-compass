@@ -1,0 +1,14 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-CLOSED-STORES
+requirements:
+  - metric: parking_spaces
+    value_expr: "ceil(total_floor_area_m2 / 70)"
+    operator: ">="
+    applies_to: [commercial]
+    note: "موقف لكل 70م² في الموقع المستقل. الدليل لا يحدد أي مساحة، فحُسبت على إجمالي المسطحات"
+    exception: "هذا الاشتراط للموقع المستقل، ولا ينطبق على النشاط الذي هو جزء من مبنى قائم"
+    citation: {article: "3.1", page: 9, printed_page: 8}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1", page: 9, printed_page: 8}

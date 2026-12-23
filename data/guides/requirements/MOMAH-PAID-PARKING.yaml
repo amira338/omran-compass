@@ -1,0 +1,12 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-PAID-PARKING
+requirements:
+  - metric: parcel_area_m2
+    value: 500
+    operator: ">="
+    note: "المواقف المستقلة السطحية والآلية ومتعددة الأدوار"
+    citation: {article: "المادة الثالثة - ثانياً", page: 9, printed_page: 8}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المواقف المستقلة والآلية تكون في أراضٍ على شارع تجاري"
+    citation: {article: "المادة الثالثة - ثانياً", page: 9, printed_page: 8}

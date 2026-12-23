@@ -1,0 +1,9 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-VACANT-FENCING
+requirements: []
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "سور الأرض الفضاء: من 1.20م إلى 2.0م"
+    citation: {article: "3.1.1 - البند 1", page: 10, printed_page: 10}
+  - text: "بوابة السور عرضها 2.4م على الأقل"
+    citation: {article: "3.1.1 - البند 2", page: 10, printed_page: 10}

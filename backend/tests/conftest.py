@@ -13,3 +13,19 @@ def _fresh_llm_usage():
     explanation_cache.clear()
     meter.reset()
     yield
+
+
+@pytest.fixture
+def newest_t52_not_extracted(tmp_path, monkeypatch):
+    """The registry as it is while the newest T5.2 guide is only collected: the older version is the verified one."""
+    import json
+
+    from app.core.config import settings
+    src = settings.guides_registry
+    data = json.loads(src.read_text(encoding="utf-8"))
+    for g in data:
+        if g["guide_id"] == "RCRC-WH-T5.2-2024":
+            g["status"] = "collected"
+    (tmp_path / "registry.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    (tmp_path / "activities.json").write_bytes((src.parent / "activities.json").read_bytes())
+    monkeypatch.setattr(settings, "guides_registry", tmp_path / "registry.json")

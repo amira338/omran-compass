@@ -1,0 +1,20 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-CULTURAL
+requirements:
+  - metric: activity_area_m2
+    value: 100
+    operator: ">="
+    note: "المتحف الصغير. والمتحف الكبير 1000م² على الأقل"
+    citation: {article: "3.2", page: 13, printed_page: 13}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المتحف المستقل: موقف لكل 10م² من مساحة جلوس الزوار"
+    citation: {article: "3.2", page: 13, printed_page: 13}
+  - text: "المسارح ودور السينما المستقلة: موقف لكل 3 موظفين، وموقف لكل 3 مقاعد أو لكل 3.5م² من مساحة الجلوس"
+    citation: {article: "3.2", page: 13, printed_page: 13}
+  - text: "المكتبات العامة المستقلة: موقف لكل 3 مقاعد"
+    citation: {article: "3.2", page: 14, printed_page: 14}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.2", page: 13, printed_page: 13}

@@ -6,6 +6,7 @@ import re
 from dataclasses import asdict, dataclass
 
 from app.ingest.normalize import garbled_ratio, normalize
+from app.rag.letters import repair
 
 MIN_CHARS, MAX_CHARS, OVERLAP = 150, 800, 120
 TARGET = 650  # window size when a page has no clause headings
@@ -122,6 +123,29 @@ def chunk_page(raw: str, *, guide_id: str, version: str, page: int, url: str | N
                   text=body, n=i, text_quality=status, url=url) for i, (clause, body) in enumerate(pieces)]
 
 
+def embedding_text(title: str, text: str) -> str:
+    """What is embedded for a passage: its guide's title first, so a rule that never repeats the activity
+    («المساحة لا تقل عن 24 م2») is still near a question naming it, then the text with reversed letters repaired."""
+    return f"{title}\n{repair(text)}"
+
+
+# --- table of contents ------------------------------------------------------------------------
+_LEADER = re.compile(r"[\ufffd.…·_\u0640-]{4,}")  # dot leaders (or the unreadable glyphs some PDFs give for them)
+_TOC_WORDS = ("المحتويات", "الفهرس", "فهرس")
+
+
+def is_toc(text: str) -> bool:
+    """A table-of-contents chunk: several dot-leader runs, or a contents heading over mostly page-number lines.
+    Such chunks name every topic in the guide, so they match many queries without answering any."""
+    if len(_LEADER.findall(text)) >= 3:
+        return True
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    if not lines or not any(w in text for w in _TOC_WORDS):
+        return False
+    numeric = sum(1 for l in lines if re.fullmatch(r"[\d\s.\-]{1,8}", l) or re.search(r"\s\d{1,3}$", l))
+    return numeric / len(lines) >= 0.4
+
+
 # --- words for BM25 --------------------------------------------------------------------------
 
 _DIACRITICS = re.compile(r"[ً-ْٰ]")
@@ -130,9 +154,11 @@ _STOP = {"في", "من", "على", "إلى", "الى", "عن", "أن", "ان", "
 
 
 def tokens(text: str) -> list[str]:
-    """Normalized word forms: no diacritics, unified alef/ya/ta marbuta, the article «ال» and «و» stripped."""
-    t = _DIACRITICS.sub("", normalize(text))
+    """Normalized word forms: reversed ligatures repaired (letters.py), no diacritics, unified alef/ya/ta marbuta, the article «ال» and «و» stripped."""
+    t = repair(_DIACRITICS.sub("", normalize(text)))
     t = re.sub("[إأآٱ]", "ا", t).replace("ى", "ي").replace("ة", "ه")
+    t = re.sub("[\u060C\u061B\u061F\u066A-\u066D\u06D4]", " ", t)  # Arabic comma, semicolon, question mark, etc.:
+    # they sit inside the Arabic block, so without this «المحل؟» would be the word «محل؟»
     out = []
     for w in re.findall(r"[؀-ۿ]+|\d+(?:\.\d+)?|[A-Za-z]+\d*(?:\.\d+)?", t.lower()):
         if w in _STOP:

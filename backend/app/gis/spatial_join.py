@@ -106,12 +106,13 @@ BOUNDARY_TOLERANCE_PCT = 0.1  # a zone covering less than 99.9 % of the parcel s
 
 def _zone_guides(zone_id: str, boundary: str | None) -> list[dict]:
     """Latest verified version of each guide that applies to this zone (any project type).
+    Guides of one activity (schools, warehouses, ...) are left out: they apply to the project, not to the place.
     The city zone carries the city-wide guides (those with no zone of their own)."""
     from app.ingest.versioning import load_registry
     from app.core.schemas import GuideStatus
     guides = [g for g in load_registry() if g.status == GuideStatus.verified]
     superseded = {g.supersedes for g in guides if g.supersedes}
-    hit = [g for g in guides if g.guide_id not in superseded
+    hit = [g for g in guides if g.guide_id not in superseded and not g.activities
            and (zone_id in g.zone_ids if boundary != "city" else not g.zone_ids)]
     return [{"guide_id": g.guide_id, "name": g.short_name or g.name, "version": g.version,
              "effective_date": g.effective_date.isoformat() if g.effective_date else None} for g in hit]

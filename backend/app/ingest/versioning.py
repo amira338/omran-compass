@@ -16,17 +16,27 @@ def save_registry(guides: list[Guide]) -> None:
     settings.guides_registry.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def active_guides(zone_ids: list[str], project_type: ProjectType, on: date | None = None) -> list[Guide]:
+def for_project(g: Guide, project_type: ProjectType, activity: str | None = None) -> bool:
+    """An activity guide (schools, warehouses, ...) counts only when the project is that activity; the others by
+    land use."""
+    if g.activities:
+        return project_type != ProjectType.residential and activity in g.activities
+    return project_type in g.applies_to
+
+
+def active_guides(zone_ids: list[str], project_type: ProjectType, on: date | None = None,
+                  activity: str | None = None) -> list[Guide]:
     """Latest approved version per guide lineage, effective on the given date.
-    Only verified guides (requirements extracted and checked) take part in the analysis."""
+    Only verified guides (requirements extracted and checked) take part in the analysis. A guide that does not
+    state its date (effective_date None) is used, and the audit says the date is not stated."""
     on = on or date.today()
     guides = [g for g in load_registry() if g.status == GuideStatus.verified
-              and g.effective_date is not None and g.effective_date <= on]
+              and (g.effective_date is None or g.effective_date <= on)]
     superseded = {g.supersedes for g in guides if g.supersedes}
     return [
         g for g in guides
         if g.guide_id not in superseded
-        and project_type in g.applies_to
+        and for_project(g, project_type, activity)
         and (not g.zone_ids or set(g.zone_ids) & set(zone_ids))
     ]
 

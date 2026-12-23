@@ -1,0 +1,64 @@
+# Verified by reading the rendered PDF pages. article = section heading when the guide has no article numbers.
+guide_id: MOMAH-PRIVATE-HEALTH
+requirements:
+  - metric: activity_area_m2
+    value: 300
+    operator: ">="
+    when: "activity == 'medical_complex'"
+    note: "المجمعات الطبية العامة"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 17, printed_page: 17}
+  - metric: activity_area_m2
+    value: 150
+    operator: ">="
+    when: "activity == 'medical_special'"
+    note: "المجمعات الطبية المتخصصة"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 17, printed_page: 17}
+  - metric: activity_area_m2
+    value: 50
+    operator: ">="
+    when: "activity == 'clinic_single'"
+    note: "العيادات الطبية"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 17, printed_page: 17}
+  - metric: activity_area_m2
+    value: 150
+    operator: ">="
+    when: "activity == 'medical_lab'"
+    note: "المختبرات الطبية ومراكز الأشعة"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 17, printed_page: 17}
+  - metric: activity_area_m2
+    value: 500
+    operator: ">="
+    when: "activity == 'day_surgery'"
+    note: "مركز جراحة اليوم الواحد المستقل"
+    exception: "الدليل يكتفي بـ 300م² إذا كان المركز ملحقاً بمجمع طبي"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 17, printed_page: 17}
+  - metric: activity_area_m2
+    value: 300
+    operator: ">="
+    when: "activity == 'day_surgery'"
+    note: "مركز جراحة اليوم الواحد الملحق بمجمع طبي"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 17, printed_page: 17}
+  - metric: parking_spaces
+    value_expr: "ceil(2 * total_floor_area_m2 / 50)"
+    operator: ">="
+    when: "activity == 'medical_lab'"
+    applies_to: [commercial]
+    note: "المختبرات الطبية ومراكز الأشعة: موقفان لكل 50م²"
+    exception: "المواقف للموقع المستقل. والنشاط داخل مبنى قائم يتبع نظام البناء في المنطقة"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 17, printed_page: 17}
+# Requirements of the guide that the project form cannot be compared with; shown on the guide page only.
+other:
+  - text: "المواقف: موقفان لكل عيادة في المجمعات والعيادات ومراكز جراحة اليوم الواحد"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 17, printed_page: 17}
+  - text: "المستشفيات: 180م² وموقفان لكل سرير، مع دراسة مرورية"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 17, printed_page: 17}
+  - text: "مستشفيات الرعاية الممتدة والنقاهة: 140م² و1.5 موقف لكل سرير للتأهيل الطبي، و120م² وموقف لكل سرير للإقامة الطويلة"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 17, printed_page: 17}
+  - text: "الرعاية العاجلة 145م²، والتأهيل الطبي 240م²، والعلاج الوظيفي 120م²، والعلاج الطبيعي 120م² كموقع مستقل: موقفان لكل عيادة"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 18, printed_page: 18}
+  - text: "الغسيل الكلوي: 50م² لكل كرسي (36م² إذا كانت 30 كرسياً فأكثر) وموقفان لكل كرسي"
+    citation: {article: "3.4 متطلبات مباني الرعاية الطبية", page: 18, printed_page: 18}
+# What the guide itself leaves to the building rules of the area.
+refers:
+  text: "يترك الارتدادات ونسبة البناء والارتفاعات لنظام البناء المعتمد في المنطقة"
+  citation: {article: "3.1 متطلبات الموقع والمساحة", page: 14, printed_page: 14}

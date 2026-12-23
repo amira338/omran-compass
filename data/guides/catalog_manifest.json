@@ -1,0 +1,2585 @@
+{
+ "_about": "Full catalogue of official guides (Balady/MOMAH, RCRC, Sports Boulevard, DASC, Amana, DGDA). URLs only; PDFs are downloaded locally into data/guides/raw/ and not redistributed. shelf=land: used for parcel/activity applicability; shelf=reference: official references shown in the library, not used in parcel analysis. Built 2026-12-16 from the official listings (balady.gov.sa/ar/about-balady/rules and each authority's site).",
+ "guides": [
+  {
+   "guide_id": "MOMAH-SIGNS-RIYADH",
+   "name": "الدليل التنظيمي للوحات التجارية لمدينة الرياض",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2026-10/aldlyl%20altnzymy%20llwhat%20altjaryt%20lmdynt%20alryad_0.pdf",
+   "area": "مدينة الرياض",
+   "published": "2026-10",
+   "file": "MOMAH-SIGNS-RIYADH.pdf"
+  },
+  {
+   "guide_id": "MOMAH-NONFOOD-OUTLETS",
+   "name": "اشتراطات منافذ البيع للمواد الغير غذائية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20mnafdh%20alby%60%20llmwad%20alghyr%20ghdhay%27yt.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-NONFOOD-OUTLETS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CARSHADE-2025",
+   "name": "الدليل الفني لمظلات السيارات داخل حد الملكية (تحديث)",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "residential",
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/aldlyl%20alfny%20lmzlat%20alsyarat%20dakhl%20hd%20almlkyt%20.pdf",
+   "supersedes": "AMANA-CARSHADE-2024",
+   "published": "2025-11",
+   "file": "MOMAH-CARSHADE-2025.pdf"
+  },
+  {
+   "guide_id": "MOMAH-RESTAURANTS-LUX",
+   "name": "اشتراطات المطاعم الفاخرة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20almta%60m%20alfakhrt.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-RESTAURANTS-LUX.pdf"
+  },
+  {
+   "guide_id": "MOMAH-ZOO",
+   "name": "اشتراطات حدائق الحيوان",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "recreation"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20hdayq%20alhywan.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-ZOO.pdf"
+  },
+  {
+   "guide_id": "MOMAH-TRAINING",
+   "name": "اشتراطات المراكز التدريبية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "education"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/almrakz%20altdrybyt.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-TRAINING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-NURSERIES",
+   "name": "اشتراطات محلات بيع الشتلات ونباتات الزينة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "agricultural"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20mhlat%20by%60%20alshtlat%20wnbatat%20alzynt.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-NURSERIES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-WATER-SERVICES",
+   "name": "اشتراطات التخطيط المكاني لأنشطة تقديم خدمات المياه",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20altkhtyt%20almkany%20lanshtt%20tqdym%20khdmat%20almyah.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-WATER-SERVICES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-VEHICLE-RENTAL",
+   "name": "اشتراطات مكاتب تأجير وسائل النقل",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20mkatb%20ta%27jyr%20wsay%27l%20alnql.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-VEHICLE-RENTAL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-RESTAURANTS",
+   "name": "اشتراطات المطاعم",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20almta%60m.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-RESTAURANTS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-FOOD-LABS",
+   "name": "اشتراطات المختبرات الغذائية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/alashtratat%20albldyt%20llmkhtbrat%20ghyr%20tbyt%20alghdhayytV10%20%282%29.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-FOOD-LABS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SCRAPYARDS",
+   "name": "اشتراطات مراكز ومنافذ البيع للمركبات الملغى تسجيلها (التشاليح)",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "industrial",
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20mrakz%20wmnafdh%20alby%60%20llmrkbat%20almlghy%20tsjylha.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-SCRAPYARDS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-FACTORIES",
+   "name": "الاشتراطات البلدية للمصانع",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/alashtratat%20albldyt%20%20llmsan%60%2001.07.2025.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-FACTORIES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-TOBACCO-SHOPS",
+   "name": "اشتراطات محلات بيع التبغ",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20mhlat%20by%60%20altbgh.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-TOBACCO-SHOPS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-VEHICLE-REPAIR",
+   "name": "اشتراطات ورش إصلاح وسائل النقل",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "industrial",
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20wrsh%20aslah%20wsayl%20alnql%20%20.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-VEHICLE-REPAIR.pdf"
+  },
+  {
+   "guide_id": "MOMAH-BILLBOARDS",
+   "name": "اشتراطات اللوحات الدعائية والإعلانية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-08/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B9%D8%A7%D8%A6%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A91_1.pdf",
+   "published": "2025-08",
+   "file": "MOMAH-BILLBOARDS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PRIVATE-HEALTH",
+   "name": "اشتراطات أنشطة الرعاية الطبية الصحية الأهلية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "health"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-07/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9%20-%20v17%20%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF.pdf",
+   "supersedes": "MOMAH-HEALTH-SOCIAL-2022",
+   "published": "2025-07",
+   "file": "MOMAH-PRIVATE-HEALTH.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HOME-DELIVERY",
+   "name": "اشتراطات التوصيل المنزلي",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-02/alashtratat%20albldyt%20lkhdmt%20altwsyl%20almnzly.pdf",
+   "published": "2025-02",
+   "file": "MOMAH-HOME-DELIVERY.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SELF-SERVICE",
+   "name": "اشتراطات مكائن الخدمة الذاتية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/ashtratat%20mkayn%20alkhdmamt%20aldhatyt.pdf",
+   "supersedes": "MOMAH-SELF-SERVICE-2024",
+   "published": "2025-01",
+   "file": "MOMAH-SELF-SERVICE.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SELF-SERVICE-2024",
+   "name": "دليل اشتراطات مكائن الخدمة الذاتية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/dlyl%20ashtratat%20mkay%27n%20alkhdmt%20aldhatyt%20.pdf",
+   "version_note": "إصدار أسبق",
+   "published": "2024-12",
+   "file": "MOMAH-SELF-SERVICE-2024.pdf"
+  },
+  {
+   "guide_id": "MOMAH-VEHICLE-SHOWROOMS",
+   "name": "اشتراطات معارض وسائل النقل",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/ashtratat%20m%60ard%20wsayl%20alnql.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-VEHICLE-SHOWROOMS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-VEHICLE-PARKING",
+   "name": "اشتراطات ركن المركبات",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "mixed",
+    "vehicles",
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-02/a%60tmad%20ashtratat%20rkn%20almrkbat_0.pdf",
+   "published": "2025-02",
+   "file": "MOMAH-VEHICLE-PARKING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PRO-WORKSHOPS",
+   "name": "الاشتراطات البلدية للورش المهنية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/a%60tmad%20alashtrtat%20albldyt%20llwrsh%20almhnyt.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-PRO-WORKSHOPS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CULTURAL",
+   "name": "اشتراطات المباني الثقافية ودور العرض",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "recreation"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/ashtratat%20almbany%20althqafyt%20wdwr%20al%60rd.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-CULTURAL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-LAUNDRIES",
+   "name": "اشتراطات مغاسل الملابس والمفروشات",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/ashtratat%20mghasl%20almlabs%20walmfrwshat_0_0.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-LAUNDRIES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SOCIAL-SERVICES",
+   "name": "اشتراطات الخدمات الاجتماعية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "health"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-02/ashtratat%20alkhdmat%20alajtma%60yt.pdf",
+   "supersedes": "MOMAH-SOCIAL-BUILDINGS-2024",
+   "published": "2025-02",
+   "file": "MOMAH-SOCIAL-SERVICES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-BIKE-RENTAL",
+   "name": "اشتراطات تأجير الدراجات والسكوترات",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "recreation"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%AC%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B3%D9%83%D9%88%D8%AA%D8%B1%D8%A7%D8%AA.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-BIKE-RENTAL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-RECREATION",
+   "name": "اشتراطات المرافق الترفيهية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "recreation"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/ashtratat%20almrafq%20altrfyhyt.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-RECREATION.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SOLAR",
+   "name": "دليل اشتراطات تركيب ألواح الطاقة الشمسية بالمباني",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "residential",
+    "commercial",
+    "mixed",
+    "industrial",
+    "utilities"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/ashtratat24_trkyb_a%27lwah_altaqt_alshmsyt_balmbany_walmnshat_mswdt_nskht_alakhyr1.3.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-SOLAR.pdf"
+  },
+  {
+   "guide_id": "MOMAH-WAREHOUSES",
+   "name": "اشتراطات المستودعات والمخازن",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "warehouses"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20almstwd%60at%20walmkhazn.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-WAREHOUSES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-TRANSPORT-CENTERS",
+   "name": "الاشتراطات البلدية لمراكز خدمات النقل",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/alashtratat%20albldyt%20lmrakz%20khdmat%20alnql_0.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-TRANSPORT-CENTERS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-EVENT-HALLS",
+   "name": "اشتراطات قاعات المناسبات والمعارض",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "events"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20qa%60at%20almnasbat%20walm%60ard.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-EVENT-HALLS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SPARE-PARTS",
+   "name": "اشتراطات محلات بيع قطع الغيار",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20mhlat%20by%60%20qt%60%20alghyar.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-SPARE-PARTS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-GROCERY",
+   "name": "اشتراطات البقالات والتموينات والأسواق المركزية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "residential",
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/_ashtratat%20albqalat%20waltmwynat%20wala%27swaq%20almrkzyt%20.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-GROCERY.pdf"
+  },
+  {
+   "guide_id": "MOMAH-TAILORING",
+   "name": "اشتراطات محلات الخياطة المعتمدة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/ashtratat%20mhlat%20alkhyatt%20alm%60tmdt.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-TAILORING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-BUILDING-MATERIALS",
+   "name": "اشتراطات محلات بيع مواد البناء",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/ashtratat%20mhlat%20by%60%20mwad%20albna.pdf",
+   "supersedes": "MOMAH-BUILDING-MATERIALS-2021",
+   "published": "2024-12",
+   "file": "MOMAH-BUILDING-MATERIALS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-BUILDING-MATERIALS-2021",
+   "name": "اشتراطات محلات بيع مواد البناء",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://momah.gov.sa/sites/default/files/2021-06/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A8%D9%8A%D8%B9%20%D9%85%D9%88%D8%A7%D8%AF%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1.pdf",
+   "version_note": "إصدار أسبق",
+   "published": "2021-06",
+   "file": "MOMAH-BUILDING-MATERIALS-2021.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SPORTS",
+   "name": "اشتراطات المباني الرياضية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "recreation"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-SPORTS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PAID-PARKING",
+   "name": "اشتراطات مواقف السيارات المدفوعة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "mixed",
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D9%88%D8%A7%D9%82%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AF%D9%81%D9%88%D8%B9%D8%A9_0.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PAID-PARKING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-TOBACCO-SERVING",
+   "name": "اشتراطات تقديم منتجات التبغ",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/ashtratat%20tqdym%20mntjat%20altbgh.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-TOBACCO-SERVING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-EQUIP-LABS",
+   "name": "اشتراطات مختبرات فحص الأجهزة والمعدات والآليات",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D8%AE%D8%AA%D8%A8%D8%B1%D8%A7%D8%AA%20%D9%81%D8%AD%D8%B5%20%D8%A7%D9%84%D8%A7%D8%AC%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%AF%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A7%D9%84%D9%8A%D8%A7%D8%AA.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-EQUIP-LABS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-MATERIAL-LABS",
+   "name": "اشتراطات مختبرات المواد العامة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D8%AE%D8%AA%D8%A8%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AF%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-MATERIAL-LABS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-COSMETIC-LABS",
+   "name": "اشتراطات مختبرات المنتجات التجميلية والطبية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D8%AE%D8%AA%D8%A8%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-COSMETIC-LABS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SOCIAL-BUILDINGS-2024",
+   "name": "اشتراطات مباني الخدمات الاجتماعية الأهلية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "health"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9.pdf",
+   "supersedes": null,
+   "published": "2024-12",
+   "file": "MOMAH-SOCIAL-BUILDINGS-2024.pdf"
+  },
+  {
+   "guide_id": "MOMAH-EV-CHARGING",
+   "name": "الاشتراطات الفنية لشحن المركبات الكهربائية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "residential",
+    "commercial",
+    "mixed",
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2026-10/alashtratat%20alfnyt%20lshhn%20almrkbat%20alkhrbayyt%20balnmwdhj%20aljdyd%20%28002%29%20%281%29.pdf",
+   "published": "2026-10",
+   "file": "MOMAH-EV-CHARGING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HOSPITALITY",
+   "name": "اشتراطات مرافق الضيافة السياحي",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "tourism"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20mrafq%20aldyaft%20alsyahy%20m%60tmd.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-HOSPITALITY.pdf"
+  },
+  {
+   "guide_id": "MOMAH-ALT-MEDICINE",
+   "name": "اشتراطات أنشطة الطب البديل والتكميلي",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "health"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%20%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%85%D9%8A%D9%84%D9%8A%20%D8%A8%D8%A7%D9%84%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D9%85%D9%88%D8%AD%D8%AF.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-ALT-MEDICINE.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SPA",
+   "name": "اشتراطات مراكز الاسترخاء والعناية بالجسم",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/ashtratat%20mrakz%20alastrkha%20wal%60nayt%20baljsm%20bqrar%20ala%60tmad.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-SPA.pdf"
+  },
+  {
+   "guide_id": "MOMAH-VEHICLE-INSPECTION",
+   "name": "اشتراطات منشآت الفحص الفني الدوري للمركبات",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/ashtratat%20mnshat%20alfhs%20alfny%20aldwry%20llmrkbat.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-VEHICLE-INSPECTION.pdf"
+  },
+  {
+   "guide_id": "MOMAH-AVIATION-SCHOOLS",
+   "name": "اشتراطات مدارس ومعاهد الطيران",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "education"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D8%AF%D8%A7%D8%B1%D8%B3%20%D9%88%D9%85%D8%B9%D8%A7%D9%87%D8%AF%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%861.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-AVIATION-SCHOOLS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PLANNING-STANDARDS",
+   "name": "المعايير التخطيطية للخدمات العامة والإقليمية والمحلية ومستوياتها المختلفة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "education",
+    "health",
+    "religious",
+    "government",
+    "recreation",
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B7%D9%8A%D8%B7%D9%8A%D8%A9%20%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D9%88%D8%A7%D9%84%D8%A7%D9%82%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9%20%D9%88%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA%D9%87%D8%A7%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PLANNING-STANDARDS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-DISTINGUISHED-PROJECTS",
+   "name": "اشتراطات المشاريع المميزة للمدن المتوسطة والصغرى التي ليست لها مخطط إرشادي",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9%20%D8%A7%D9%84%D9%85%D9%85%D9%8A%D8%B2%D8%A9%20%D9%84%D9%84%D9%85%D8%AF%D9%86%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3%D8%B7%D8%A9%20%D9%88%D8%A7%D9%84%D8%B5%D8%BA%D8%B1%D9%89%20%D8%A7%D9%84%D8%AA%D9%8A%20%D9%84%D9%8A%D8%B3%D8%AA%20%D9%84%D9%87%D8%A7%20%D9%85%D8%AE%D8%B7%D8%B7%20%D8%A5%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%20%28%D9%85%D8%AD%D9%84%D9%8A%20%D8%AA%D9%81%D8%B5%D9%8A%D9%84%D9%8A%29%20%281%29.pdf",
+   "note": "خاص بالمدن المتوسطة والصغرى، لا ينطبق على الرياض. يُعرض للمرجع.",
+   "published": "2024-12",
+   "file": "MOMAH-DISTINGUISHED-PROJECTS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-GROUP-HOUSING",
+   "name": "دليل الشروط الصحية والفنية والسلامة اللازم توافرها في المساكن الجماعية للأفراد",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "residential"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/dlyl%20alshrwt%20alshyt%20walfnyt%20walslamt%20v3%2009.01.25.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-GROUP-HOUSING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-TEMP-EVENTS",
+   "name": "اشتراطات مواقع الفعاليات والأسواق الموسمية المؤقتة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "events"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D9%88%D8%A7%D9%82%D8%B9%20%D8%A7%D9%84%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%A4%D9%82%D8%AA%D8%A9.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-TEMP-EVENTS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CONCRETE-UNIT",
+   "name": "متطلبات البلدية لإقامة وحدة خلط الخرسانة الجاهزة داخل المشاريع الإنشائية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "industrial",
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%A7%D9%84%D9%85%D8%AA%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D9%84%D8%A5%D9%82%D8%A7%D9%85%D8%A9%20%D9%88%D8%AD%D8%AF%D8%A9%20%D8%AE%D9%84%D8%B7%20%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9%20%D8%A7%D9%84%D8%A7%D9%86%D8%B4%D8%A7%D8%A6%D9%8A%D8%A9%20-%D9%86%D9%87%D8%A7%D8%A6%D9%8A.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-CONCRETE-UNIT.pdf"
+  },
+  {
+   "guide_id": "MOMAH-FUEL-STATIONS",
+   "name": "اشتراطات محطات الوقود",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "fuel"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/ashtratat-mhtat-alwqwd-1445h-.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-FUEL-STATIONS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-DEMOLITION-WASTE",
+   "name": "اشتراطات التخلص من نفايات البناء والهدم والترميم",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/mshrw-ashtratat-altkhls-mn-nfayat-albna-walhdm-waltrmym-.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-DEMOLITION-WASTE.pdf"
+  },
+  {
+   "guide_id": "MOMAH-BALCONIES",
+   "name": "دليل المحددات التصميمية لتغطية الشرفات",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "residential",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D9%81%D8%A7%D8%AA.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-BALCONIES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CEMETERIES",
+   "name": "الدليل الفني لإنشاء وترميم المقابر",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "religious"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%81%D9%86%D9%8A%20%D9%84%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D9%88%D8%AA%D8%B1%D9%85%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D8%B1%2021%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%202024.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-CEMETERIES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CHIMNEYS",
+   "name": "دليل المداخن للأنشطة التجارية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9%20%D9%84%D8%AF%D9%84%D9%8A%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%84%20%D8%A7%D9%84%D9%85%D8%AF%D8%A7%D8%AE%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%80%D9%86%20%D9%84%D9%84%D8%A5%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9%2017%20%D9%8A%D9%86%D8%A7%D9%8A%D8%B1%202024.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-CHIMNEYS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-VENDOR-HUBS",
+   "name": "اشتراطات الحاضنات البلدية للباعة الجائلين",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B6%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D9%84%D9%84%D8%A8%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AC%D8%A7%D8%A6%D9%84%D9%8A%D9%86.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-VENDOR-HUBS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CLOSED-STORES",
+   "name": "اشتراطات المتاجر المغلقة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AC%D8%B1%20%D8%A7%D9%84%D9%85%D8%BA%D9%84%D9%82%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-CLOSED-STORES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-AUCTIONS",
+   "name": "اشتراطات مزادات السيارات والمعدات",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D8%B2%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%AF%D8%A7%D8%AA.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-AUCTIONS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-VETERINARY",
+   "name": "الاشتراطات البلدية للرعاية البيطرية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "agricultural"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/alashtratat%20albldyt%20llr%60ayt%20albytryt.pdf",
+   "supersedes": "MOMAH-VET-HOSPITALS-2021",
+   "published": "2025-11",
+   "file": "MOMAH-VETERINARY.pdf"
+  },
+  {
+   "guide_id": "MOMAH-VET-HOSPITALS-2021",
+   "name": "اشتراطات المستشفيات البيطرية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "agricultural"
+   ],
+   "shelf": "land",
+   "url": "https://momah.gov.sa/sites/default/files/2021-12/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B7%D8%B1%D9%8A%D8%A9%20%D9%85%D8%B9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1.pdf",
+   "version_note": "إصدار أسبق",
+   "published": "2021-12",
+   "file": "MOMAH-VET-HOSPITALS-2021.pdf"
+  },
+  {
+   "guide_id": "MOMAH-EQUIP-RENTAL",
+   "name": "اشتراطات محلات بيع وتأجير معدات البناء",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/ashtratat%20mhlat%20by%60%20wta%27jyr%20m%60dat%20albna.pdf",
+   "supersedes": "MOMAH-EQUIP-RENTAL-2021",
+   "published": "2025-01",
+   "file": "MOMAH-EQUIP-RENTAL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-EQUIP-RENTAL-2021",
+   "name": "اشتراطات محلات بيع وتأجير معدات البناء",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "industrial"
+   ],
+   "shelf": "land",
+   "url": "https://momah.gov.sa/sites/default/files/2021-06/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A8%D9%8A%D8%B9%20%D9%88%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1%20%D9%85%D8%B9%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1.pdf",
+   "version_note": "إصدار أسبق",
+   "published": "2021-06",
+   "file": "MOMAH-EQUIP-RENTAL-2021.pdf"
+  },
+  {
+   "guide_id": "MOMAH-VACANT-FENCING",
+   "name": "دليل تسوير الأراضي الفضاء",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D8%B3%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A%20%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1%20%D8%A8%D8%A7%D9%84%D9%86%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D9%85%D9%88%D8%AD%D8%AF.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-VACANT-FENCING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SITE-FENCING",
+   "name": "دليل تسوير مواقع الأعمال الإنشائية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D8%B3%D9%88%D9%8A%D8%B1%20%D9%85%D9%88%D8%A7%D9%82%D8%B9%20%D8%A7%D9%84%D8%A7%D9%94%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D8%A7%D9%95%D9%86%D8%B4%D8%A7%D9%8A%D9%94%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-SITE-FENCING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-UNDER-CONSTRUCTION-COVER",
+   "name": "دليل تغطية المباني تحت الإنشاء",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D8%AA%D8%AD%D8%AA%20%D8%A7%D9%84%D8%A5%D9%86%D8%B4%D8%A7%D8%A1.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-UNDER-CONSTRUCTION-COVER.pdf"
+  },
+  {
+   "guide_id": "MOMAH-COMPLIANCE-CERT",
+   "name": "دليل إجراءات شهادة امتثال المباني",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%B4%D9%87%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%85%D8%AA%D8%AB%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20-%20%D9%86%D9%87%D8%A7%D8%A6%D9%8A.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-COMPLIANCE-CERT.pdf"
+  },
+  {
+   "guide_id": "MOMAH-ELEVATORS",
+   "name": "دليل تصميم المصاعد والسلالم الكهربائية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "residential",
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%B9%D8%AF%20%D9%88%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%84%D9%85%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D9%8A%D9%94%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-ELEVATORS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-BUILDING-INSPECTOR",
+   "name": "دليل المفتش الفني للمباني",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%81%D8%AA%D8%B4%20%D8%A7%D9%84%D9%81%D9%86%D9%8A%20%D9%84%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-BUILDING-INSPECTOR.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PRIVATE-SCHOOLS",
+   "name": "اشتراطات المدارس الأهلية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "education"
+   ],
+   "shelf": "land",
+   "url": "https://momah.gov.sa/sites/default/files/2022-02/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AF%D8%A7%D8%B1%D8%B3%20%D8%A7%D9%84%D8%A7%D9%94%D9%87%D9%84%D9%8A%D8%A9.pdf",
+   "published": "2022-02",
+   "file": "MOMAH-PRIVATE-SCHOOLS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-SOCIAL-2022",
+   "name": "اشتراطات مباني الصحة والخدمات الاجتماعية الأهلية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "health"
+   ],
+   "shelf": "land",
+   "url": "https://momah.gov.sa/sites/default/files/2022-02/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9.pdf",
+   "version_note": "إصدار أسبق",
+   "published": "2022-02",
+   "file": "MOMAH-HEALTH-SOCIAL-2022.pdf"
+  },
+  {
+   "guide_id": "MOMAH-TEMP-LODGING",
+   "name": "اشتراطات النزل المؤقتة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "residential",
+    "tourism"
+   ],
+   "shelf": "land",
+   "url": "https://momah.gov.sa/sites/default/files/2025-09/ashtratat%20alnzl%20almwqtt%20%20alm%60tmdt.pdf",
+   "published": "2025-09",
+   "file": "MOMAH-TEMP-LODGING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-MORGUES",
+   "name": "اشتراطات مغاسل الموتى",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "religious"
+   ],
+   "shelf": "land",
+   "url": "https://momah.gov.sa/sites/default/files/2026-06/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D9%85%D8%BA%D8%A7%D8%B3%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%AA%D9%89.pdf",
+   "published": "2026-06",
+   "file": "MOMAH-MORGUES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-DATA-CENTERS",
+   "name": "الاشتراطات البلدية لمراكز البيانات التجارية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "utilities"
+   ],
+   "shelf": "land",
+   "url": "https://momah.gov.sa/sites/default/files/2026-06/alashtratat%20albldyt%20lmrakz%20albyanat%20altjaryt%20%2B%20qrar%20ala%60tmad_0.pdf",
+   "published": "2026-06",
+   "file": "MOMAH-DATA-CENTERS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-URBAN-BOUNDARY-1450",
+   "name": "قواعد تحديد النطاق العمراني حتى عام 1450هـ",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D9%86%D8%B7%D8%A7%D9%82%20%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20%D8%AD%D8%AA%D9%89%20%D8%B9%D8%A7%D9%85%201450%D9%87%D9%80.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-URBAN-BOUNDARY-1450.pdf"
+  },
+  {
+   "guide_id": "MOMAH-URBAN-BOUNDARY-REG",
+   "name": "اللائحة التنفيذية المحدثة لقواعد النطاق العمراني حتى عام 1450هـ",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D8%AB%D8%A9%20%D9%84%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D9%86%D8%B7%D8%A7%D9%82%20%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20%D8%AD%D8%AA%D9%89%20%D8%B9%D8%A7%D9%85%201450%20%D9%87%D9%80.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-URBAN-BOUNDARY-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-NO-PERMIT-UNPLANNED",
+   "name": "الآلية التنفيذية بشأن عدم إصدار رخص البناء للأراضي التي ليست ضمن مخطط معتمد",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D8%A2%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D8%A8%D8%B4%D8%A3%D9%86%20%D8%B9%D8%AF%D9%85%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%B1%D8%AE%D8%B5%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%20%D9%84%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A%20%D8%A7%D9%84%D8%AA%D9%8A%20%D9%84%D9%8A%D8%B3%D8%AA%20%D8%B6%D9%85%D9%86%20%D9%85%D8%AE%D8%B7%D8%B7%20%D9%85%D8%B9%D8%AA%D9%85%D8%AF.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-NO-PERMIT-UNPLANNED.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SUBDIVISION-60DAYS",
+   "name": "المسارات المحدثة لاعتماد مخططات تقسيمات الأراضي السكنية الخاصة خلال 60 يوم",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D8%AB%D8%A9%20%D9%84%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF%20%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%AA%D9%82%D8%B3%D9%8A%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A%20%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9%20%D8%AE%D9%84%D8%A7%D9%84%2060%20%D9%8A%D9%88%D9%85.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-SUBDIVISION-60DAYS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PUBLIC-LAND-USE-RULES",
+   "name": "ضوابط تعديل استخدام الأراضي المخصصة للمرافق العامة بالمخططات الخاصة وآليته التنفيذية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A%20%D8%A7%D9%84%D9%85%D8%AE%D8%B5%D8%B5%D8%A9%20%D9%84%D9%84%D9%85%D8%B1%D8%A7%D9%81%D9%82%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D8%A8%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9%20%D9%88%D8%A2%D9%84%D9%8A%D8%AA%D9%87%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PUBLIC-LAND-USE-RULES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PUBLIC-LAND-USE-PROC",
+   "name": "الدليل الإجرائي لتعديل استخدام الأراضي المخصصة للمرافق العامة بالمخططات الخاصة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D9%95%D8%AC%D8%B1%D8%A7%D9%8A%D9%94%D9%8A%20%D9%84%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%A7%D8%B6%D9%8A%20%D8%A7%D9%84%D9%85%D8%AE%D8%B5%D8%B5%D8%A9%20%D9%84%D9%84%D9%85%D8%B1%D8%A7%D9%81%D9%82%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D8%A8%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9_0.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PUBLIC-LAND-USE-PROC.pdf"
+  },
+  {
+   "guide_id": "MOMAH-STREET-VACATION",
+   "name": "الضوابط والشروط المتعلقة بإفراغ الشوارع والممرات (الطرق الداخلية) إلى الملكيات المجاورة لها",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D9%84%D9%82%D8%A9%20%D8%A8%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D8%A7%D9%84%D8%B4%D9%88%D8%A7%D8%B1%D8%B9%20%D9%88%D8%A7%D9%84%D9%85%D9%85%D8%B1%D8%A7%D8%AA%20%28%D8%A7%D9%84%D8%B7%D8%B1%D9%82%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%29%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%88%D8%B1%D8%A9%20%D9%84%D9%87%D8%A7.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-STREET-VACATION.pdf"
+  },
+  {
+   "guide_id": "MOMAH-WHITE-LAND-LAW",
+   "name": "نظام رسوم الأراضي البيضاء",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%86%D8%B8%D8%A7%D9%85%20%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-WHITE-LAND-LAW.pdf"
+  },
+  {
+   "guide_id": "MOMAH-WHITE-LAND-REG",
+   "name": "اللائحة التنفيذية لنظام رسوم الأراضي البيضاء",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-WHITE-LAND-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-WHITE-LAND-PHASE1",
+   "name": "قرار إطلاق المرحلة الأولى من برنامج رسوم الأراضي البيضاء",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%20%D9%85%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-WHITE-LAND-PHASE1.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SBC-APPLICATION-LAW",
+   "name": "نظام تطبيق كود البناء السعودي",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%86%D8%B8%D8%A7%D9%85%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-SBC-APPLICATION-LAW.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SBC-APPLICATION-REG",
+   "name": "اللائحة التنفيذية لنظام تطبيق كود البناء السعودي 1444هـ",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-SBC-APPLICATION-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-UNIT-SPLIT-CONTROL",
+   "name": "دليل الرقابة على التقسيم المخالف للوحدات السكنية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "residential"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2026-07/alqrar%20alwzary%20ldlyl%20alrqabt%20%60ly%20altqsym%20almkhalf%20llwhdat%20alsknyt.pdf",
+   "published": "2026-07",
+   "file": "MOMAH-UNIT-SPLIT-CONTROL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-MUNICIPALITIES-LAW",
+   "name": "نظام البلديات والقرى",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/nzam%20albldyat%20walqry%2001102024%5B4%5D.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-MUNICIPALITIES-LAW.pdf"
+  },
+  {
+   "guide_id": "MOMAH-EXPROPRIATION-LAW",
+   "name": "نظام نزع ملكية العقارات للمنفعة العامة ووضع اليد المؤقت على العقار",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%86%D8%B8%D8%A7%D9%85%20%D9%86%D8%B2%D8%B9%20%D9%85%D9%84%D9%83%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%84%D9%84%D9%85%D9%86%D9%81%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D9%88%D9%88%D8%B6%D8%B9%20%D8%A7%D9%84%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%A4%D9%82%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-EXPROPRIATION-LAW.pdf"
+  },
+  {
+   "guide_id": "MOMAH-EXPROPRIATION-REG",
+   "name": "اللائحة التنفيذية لنظام نزع ملكية العقارات للمنفعة العامة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D9%86%D8%B2%D8%B9%20%D9%85%D9%84%D9%83%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%84%D9%84%D9%85%D9%86%D9%81%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D9%88%D9%88%D8%B6%D8%B9%20%D8%A7%D9%84%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%A4%D9%82%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-EXPROPRIATION-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-STREET-NAMING",
+   "name": "قواعد تسمية الشوارع والميادين وترقيم العقارات بمدن المملكة وقراها",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%AA%D8%B3%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D9%88%D8%A7%D8%B1%D8%B9%20%D9%88%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D8%AF%D9%8A%D9%86%20%D9%88%D8%AA%D8%B1%D9%82%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A8%D9%85%D8%AF%D9%86%20%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9%20%D9%88%D9%82%D8%B1%D8%A7%D9%87%D8%A7.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-STREET-NAMING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-INFRA-CIVIL",
+   "name": "الدليل الشامل للأعمال المدنية للبنية التحتية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/aldlyl%20alshaml%20lla%27%60mal%20almdnyt%20llbnyt%20althtyt.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-INFRA-CIVIL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-EXCAVATION-PERMITS",
+   "name": "لائحة تراخيص الحفريات",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5%20%D8%A7%D9%84%D8%AD%D9%81%D8%B1%D9%8A%D8%A7%D8%AA.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-EXCAVATION-PERMITS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-WALL-GRAFFITI",
+   "name": "ضوابط وإجراءات الكتابة والرسم على الجدران",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/dwabt%20wajraat%20alktabt%20walrsm%20%60ly%20aljdran%20V12.17122024_0_0.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-WALL-GRAFFITI.pdf"
+  },
+  {
+   "guide_id": "MOMAH-BARBERS",
+   "name": "اشتراطات الحلاقة الرجالية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/ashtratat%20alhlaqt%20alrjalyt_1.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-BARBERS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-WOMEN-SALONS",
+   "name": "ضوابط ممارسة نشاط التزيين النسائي",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D9%85%D9%85%D8%A7%D8%B1%D8%B3%D8%A9%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D9%84%D8%AA%D8%B2%D9%8A%D9%8A%D9%86%20%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A6%D9%8A.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-WOMEN-SALONS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-WOMEN-SALONS-RULES",
+   "name": "القواعد التنفيذية لضوابط ممارسة نشاط التزيين النسائي 2024",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/alqwa%60d%20altnfy.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-WOMEN-SALONS-RULES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-STREET-VENDORS",
+   "name": "اشتراطات مواقع الباعة الجائلين (التاجر المتنقل)",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2026-05/qrar%20a%60tmad%20mwaq%60%20alba%60t%20aljaylyn%20%28altajr%20almtnql%29%20%28002%29_0.pdf",
+   "published": "2026-05",
+   "file": "MOMAH-STREET-VENDORS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-MOBILE-CARTS",
+   "name": "الاشتراطات البلدية للعربات المتنقلة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/alashtratat%20albldyt%20ll%60rbat%20almtnqlt%20%283%29.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-MOBILE-CARTS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PUBLIC-TOILETS",
+   "name": "دليل التشغيل والصيانة لدورات المياه العامة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities"
+   ],
+   "shelf": "land",
+   "url": "https://balady.gov.sa/sites/default/files/2025-02/nhayy%20dlyl%20altshghyl%20walsyant%20ldwrat%20almyah%20al%60amt%20altsmym%20alm%60dl%207-1-2025%20%281%29.pdf",
+   "published": "2025-02",
+   "file": "MOMAH-PUBLIC-TOILETS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SIGNS-TABUK",
+   "name": "دليل اللوحات التجارية لأمانة منطقة تبوك",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2026-10/__dlyl%20lwhat%20amant%20tbwk_.pdf",
+   "note": "خاص بمنطقة تبوك.",
+   "published": "2026-10",
+   "file": "MOMAH-SIGNS-TABUK.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CONSULTANTS-QUAL",
+   "name": "الدليل الإجرائي لتأهيل المكاتب والشركات الاستشارية الهندسية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/GetFileAttachment-17.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-CONSULTANTS-QUAL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-GROUP-HOUSING-CONTROL",
+   "name": "الدليل الاسترشادي لإجراءات الرقابة على السكن الجماعي للأفراد",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/_aldlyl%20alastrshady%20lajraat%20alrqabt%20%60ly%20alskn%20aljma%60y%20llafrad_0.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-GROUP-HOUSING-CONTROL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-RENTAL-TRUST",
+   "name": "قواعد تعزيز الثقة في سوق إيجار المساكن",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2025-01/%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2%20%D8%A7%D9%84%D8%AB%D9%82%D8%A9%20%D9%81%D9%8A%20%D8%B3%D9%88%D9%82%20%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%83%D9%86%20%281%29.pdf",
+   "published": "2025-01",
+   "file": "MOMAH-RENTAL-TRUST.pdf"
+  },
+  {
+   "guide_id": "MOMAH-OPEN-COMPETITION",
+   "name": "ضوابط المنافسة العلنية المفتوحة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B9%D9%84%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-OPEN-COMPETITION.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CONSULTANTS-CLASS",
+   "name": "آلية تصنيف الشركات والمكاتب الاستشارية الهندسية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/___%D8%A2%D9%84%D9%8A%D8%A9%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%83%D8%A7%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-CONSULTANTS-CLASS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-24H-FEE",
+   "name": "التعليمات التنفيذية لتحديد المقابل المالي للسماح للأنشطة التجارية بالعمل 24 ساعة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%20%D9%84%D9%84%D8%B3%D9%85%D8%A7%D8%AD%20%D9%84%D9%84%D8%A7%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%20%2824%29%20%D8%B3%D8%A7%D8%B9%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-24H-FEE.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-ICECREAM",
+   "name": "لائحة الاشتراطات الصحية لمحلات المثلجات القشدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AB%D9%84%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D9%82%D8%B4%D8%AF%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%A7%D9%8A%D8%B3%20%D9%83%D8%B1%D9%8A%D9%85%29_0.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-ICECREAM.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-ATTARAH",
+   "name": "لائحة الاشتراطات الصحية لمحلات العطارة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%B1%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-ATTARAH.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-PET-SHOPS",
+   "name": "لائحة الاشتراطات الصحية لمحلات بيع الحيوانات والطيور والأسماك المنزلية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A8%D9%8A%D8%B9%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B7%D9%8A%D9%88%D8%B1%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%A7%D9%83%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9%20%D9%88%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%D9%87%D8%A7.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-PET-SHOPS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-SWEETS",
+   "name": "لائحة الاشتراطات الصحية لمحلات إعداد وتجهيز وبيع الحلويات",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%20%D9%88%D8%AA%D8%AC%D9%87%D9%8A%D8%B2%20%D9%88%D8%A8%D9%8A%D8%B9%20%D8%A7%D9%84%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-SWEETS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-EGGS",
+   "name": "لائحة الاشتراطات الصحية لمحلات إعداد وتجهيز منتجات البيض",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%20%D9%88%D8%AA%D8%AC%D9%87%D9%8A%D8%B2%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-EGGS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-JUICES",
+   "name": "لائحة الاشتراطات الصحية لمحلات إعداد وبيع العصائر",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%20%D9%88%D8%A8%D9%8A%D8%B9%20%D8%A7%D9%84%D8%B9%D8%B5%D8%A7%D8%A6%D8%B1.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-JUICES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-BAKERIES",
+   "name": "لائحة الاشتراطات الصحية للمخابز",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%84%D9%85%D8%AE%D8%A7%D8%A8%D8%B2.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-BAKERIES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-FOOD-GENERAL",
+   "name": "لائحة الاشتراطات الصحية العامة لمحلات إعداد وتجهيز وبيع المواد الغذائية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF%20%D9%88%D8%AA%D8%AC%D9%87%D9%8A%D8%B2%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AF%20%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9%20%D9%88%D8%B0%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A9%20%D8%A8%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-FOOD-GENERAL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-OIL-PRESSES",
+   "name": "لائحة الاشتراطات الصحية لمعاصر زيت الزيتون والسمسم",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "industrial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D8%B9%D8%A7%D8%B5%D8%B1%20%D8%B2%D9%8A%D8%AA%20%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86%20%D9%88%D8%A7%D9%84%D8%B3%D9%85%D8%B3%D9%85.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-OIL-PRESSES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-GRAIN-MILLS",
+   "name": "لائحة الاشتراطات الصحية لمطاحن الحبوب",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "industrial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D8%B7%D8%A7%D8%AD%D9%86%20%D8%A7%D9%84%D8%AD%D8%A8%D9%88%D8%A8.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-GRAIN-MILLS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-DRY-FOOD",
+   "name": "لائحة الاشتراطات الصحية لمحلات تعبئة وتغليف المواد الغذائية الجافة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9%20%D9%88%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AF%20%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AC%D8%A7%D9%81%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-DRY-FOOD.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-VEGETABLES",
+   "name": "لائحة الاشتراطات الصحية لمحلات بيع الخضار والفواكه",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A8%D9%8A%D8%B9%20%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D9%81%D9%88%D8%A7%D9%83%D8%A9%20%281%29.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-VEGETABLES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-DELIVERY-HEALTH",
+   "name": "لائحة الاشتراطات الصحية لخدمة التوصيل المنزلي",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-DELIVERY-HEALTH.pdf"
+  },
+  {
+   "guide_id": "MOMAH-HEALTH-USED-OIL",
+   "name": "لائحة الاشتراطات الصحية لتجميع زيوت الطعام المستخدمة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "commercial"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D8%B9%20%D8%A7%D9%84%D8%B2%D9%8A%D9%88%D8%AA%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-HEALTH-USED-OIL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-ROAD-STRUCTURES",
+   "name": "دليل تصميم منشآت الطرق",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%86%D8%B4%D8%A7%D9%93%D8%AA%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-ROAD-STRUCTURES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-ROAD-AUDIT",
+   "name": "دليل تدقيق تصاميم مشاريع الطرق",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D8%AF%D9%82%D9%8A%D9%82%20%D8%AA%D8%B5%D8%A7%D9%85%D9%8A%D9%85%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-ROAD-AUDIT.pdf"
+  },
+  {
+   "guide_id": "MOMAH-STREET-LIGHTING",
+   "name": "دليل إنارة الشوارع والميادين",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%95%D9%86%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B4%D9%88%D8%A7%D8%B1%D8%B9%20%D9%88%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D8%AF%D9%8A%D9%86.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-STREET-LIGHTING.pdf"
+  },
+  {
+   "guide_id": "MOMAH-ROAD-SPECS",
+   "name": "دليل المواصفات العامة لإنشاء الطرق ومنشآتها",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D9%84%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82%20%D9%88%D9%85%D9%86%D8%B4%D8%A2%D8%AA%D9%87%D8%A7.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-ROAD-SPECS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-ROAD-PARK-CONTRACTS",
+   "name": "دليل عقود تنفيذ الطرق والحدائق",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%B9%D9%82%D9%88%D8%AF%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D9%8A%D9%94%D9%82.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-ROAD-PARK-CONTRACTS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PAVEMENT-EVAL",
+   "name": "دليل تقييم طبقات رصف الطرق ومنشآتها",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%B7%D8%A8%D9%82%D8%A7%D8%AA%20%D8%B1%D8%B5%D9%81%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82%20%D9%88%D9%85%D9%86%D8%B4%D8%A7%D9%93%D8%AA%D9%87%D8%A7.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PAVEMENT-EVAL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-UTILITIES-CIVIL",
+   "name": "دليل المواصفات العامة للأعمال المدنية في مشاريع تمديد المرافق العامة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D9%84%D9%84%D8%A7%D9%94%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9%20%20%D8%AA%D9%85%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%81%D9%82%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-UTILITIES-CIVIL.pdf"
+  },
+  {
+   "guide_id": "MOMAH-ROAD-GEOMETRIC",
+   "name": "دليل التصميم الهندسي للطرق",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A%20%D9%84%D9%84%D8%B7%D8%B1%D9%82.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-ROAD-GEOMETRIC.pdf"
+  },
+  {
+   "guide_id": "MOMAH-ROAD-QC",
+   "name": "الدليل الفني لمراقبة تنفيذ أعمال الطرق واختبارات مواد الرصف",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%81%D9%86%D9%8A%20%D9%84%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82%20%D9%88%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%85%D9%88%D8%A7%D8%AF%20%D8%A7%D9%84%D8%B1%D8%B5%D9%81.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-ROAD-QC.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CONSUMER-GUIDE",
+   "name": "دليل المستهلك في التعامل مع الأسواق المركزية والمطاعم وما في حكمها",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%20%D9%85%D8%B9%20%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85%20%D9%88%D9%85%D8%A7%20%D9%81%D9%8A%20%D8%AD%D9%83%D9%85%D9%87%D8%A7.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-CONSUMER-GUIDE.pdf"
+  },
+  {
+   "guide_id": "MOMAH-TEMP-BARRIERS",
+   "name": "دليل استخدام الحواجز المؤقتة في مناطق العمل",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%AC%D8%B2%20%D8%A7%D9%84%D9%85%D8%A4%D9%82%D8%AA%D8%A9%20%D9%81%D9%8A%20%D9%85%D9%86%D8%A7%D8%B7%D9%82%20%D8%A7%D9%84%D8%B9%D9%85%D9%84.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-TEMP-BARRIERS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-VIOLATIONS-GUIDE",
+   "name": "الدليل التفصيلي للمخالفات البلدية وحالاتها وفق اللائحة الجديدة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D9%81%D8%B5%D9%8A%D9%84%D9%8A%20%D9%84%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D9%88%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%D9%87%D8%A7%20%D9%88%D9%81%D9%82%20%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-VIOLATIONS-GUIDE.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PARKING-VIOLATIONS",
+   "name": "جدول تصنيف مخالفات استخدام المواقف في المواقع التجارية والأماكن العامة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%AC%D8%AF%D9%88%D9%84%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D9%81%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%83%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PARKING-VIOLATIONS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-BROKERS-EJAR",
+   "name": "قرار مجلس الوزراء بإلزام الوسطاء العقاريين بتسجيل عقود الإيجار على الشبكة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%82%D8%B1%D8%A7%D8%B1%20%D9%85%D8%AC%D9%84%D8%B3%20%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1%20%D8%A7%D9%84%D9%82%D8%A7%D8%B6%D9%8A%20%D8%A8%D8%A5%D9%84%D8%B2%D8%A7%D9%85%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D9%8A%D9%86%20%D8%A8%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%B9%D9%82%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B4%D8%A8%D9%83%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-BROKERS-EJAR.pdf"
+  },
+  {
+   "guide_id": "MOMAH-AD-FEES-1445",
+   "name": "معايير رسوم لوحات الدعاية والإعلان 1445",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1%20%D8%B1%D8%B3%D9%88%D9%85%20%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B9%D8%A7%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%A7%D9%95%D8%B9%D9%84%D8%A7%D9%86%201445.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-AD-FEES-1445.pdf"
+  },
+  {
+   "guide_id": "MOMAH-TEMP-EVENTS-PROPERTY",
+   "name": "ضوابط تأجير العقارات البلدية لغرض إقامة الأنشطة والفعاليات المؤقتة",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "events",
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D9%84%D8%BA%D8%B1%D8%B6%20%D8%A5%D9%82%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D9%88%D8%A7%D9%84%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%A4%D9%82%D8%AA%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-TEMP-EVENTS-PROPERTY.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CONTRACTOR-PENALTIES",
+   "name": "جدول تصنيف المخالفات وتحديد العقوبات لنظام تصنيف المقاولين",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%AC%D9%80%D8%AF%D9%88%D9%84%20%D8%AA%D9%80%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D9%88%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%A8%D8%A7%D8%AA%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D9%8A%D9%86.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-CONTRACTOR-PENALTIES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PROPERTY-DISPOSAL-INSTR",
+   "name": "التعليمات التنفيذية للائحة التصرف بالعقارات البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%84%D8%A7%D9%8A%D9%94%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B5%D8%B1%D9%81%20%D8%A8%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PROPERTY-DISPOSAL-INSTR.pdf"
+  },
+  {
+   "guide_id": "MOMAH-INVESTOR-RELATIONS",
+   "name": "تنظيم العلاقة بين المستأجر (المستثمر) والجهات الحكومية في عقود الاستثمار العقاري طويلة الأمد",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%AA%D9%86%D8%B8%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A9%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%A3%D8%AC%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9%20%D9%81%D9%8A%D9%85%D8%A7%20%D9%8A%D8%AA%D8%B9%D9%84%D9%82%20%D8%A8%D8%B9%D9%82%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%20%D8%B7%D9%88%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D8%AF.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-INVESTOR-RELATIONS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-EJAR-131",
+   "name": "قرار مجلس الوزراء رقم 131 بشأن إنشاء الشبكة الإلكترونية لخدمات إيجار",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%82%D8%B1%D8%A7%D8%B1%20%D9%85%D8%AC%D9%84%D8%B3%20%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1%20%D8%B1%D9%82%D9%85%20%28%20131%20%29%20%D8%A8%D8%B4%D8%A3%D9%86%20%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B4%D8%A8%D9%83%D8%A9%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9%20%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-EJAR-131.pdf"
+  },
+  {
+   "guide_id": "MOMAH-LICENSING-LAW",
+   "name": "نظام إجراءات التراخيص البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%95%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D9%8A%D9%94%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-LICENSING-LAW.pdf"
+  },
+  {
+   "guide_id": "MOMAH-COUNCILS-LAW",
+   "name": "نظام المجالس البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%84%D8%B3%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-COUNCILS-LAW.pdf"
+  },
+  {
+   "guide_id": "MOMAH-LICENSING-REG",
+   "name": "اللائحة التنفيذية لنظام إجراءات التراخيص البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%95%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-LICENSING-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PROFESSIONS-REG",
+   "name": "لائحة الترخيص البلدي لمزاولة المهن والحرف",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%20%D9%84%D9%85%D8%B2%D8%A7%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D9%87%D9%86%20%D9%88%D8%A7%D9%84%D8%AD%D8%B1%D9%81.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PROFESSIONS-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-INSPECTORS-REG",
+   "name": "لائحة المتطلبات العامة لتعيين جهات التفتيش والمفتشين لأعمال كود البناء السعودي",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D9%84%D8%AA%D8%B9%D9%8A%D9%8A%D9%86%20%D8%AC%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%81%D8%AA%D9%8A%D8%B4%20%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-INSPECTORS-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PENALTIES-REG",
+   "name": "لائحة الجزاءات عن المخالفات البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PENALTIES-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PROPERTY-DISPOSAL-REG",
+   "name": "لائحة التصرف بالعقارات البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B5%D8%B1%D9%81%20%D8%A8%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PROPERTY-DISPOSAL-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-COUNCILS-FIN-REG",
+   "name": "اللائحة المالية للمجالس البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9%20%D9%84%D9%84%D9%85%D8%AC%D8%A7%D9%84%D8%B3%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-COUNCILS-FIN-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CONTRACTOR-CLASS-REG",
+   "name": "اللائحة التنفيذية لنظام تصنيف المقاولين",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D9%8A%D9%86.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-CONTRACTOR-CLASS-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-COUNCILS-EXEC-REG",
+   "name": "اللائحة التنفيذية لنظام المجالس البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%84%D8%B3%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-COUNCILS-EXEC-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SBC-COMMITTEE",
+   "name": "قواعد وإجراءات عمل لجنة النظر في مخالفات نظام كود البناء السعودي 1441",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2025-11/%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%A7%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D9%84%D8%AC%D9%86%D8%A9%20%D8%A7%D9%84%D9%86%D8%B8%D8%B1%20.pdf",
+   "published": "2025-11",
+   "file": "MOMAH-SBC-COMMITTEE.pdf"
+  },
+  {
+   "guide_id": "MOMAH-SBC-VIOLATIONS-CLASS",
+   "name": "لائحة تصنيف مخالفات كود البناء السعودي 1445هـ",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-SBC-VIOLATIONS-CLASS.pdf"
+  },
+  {
+   "guide_id": "MOMAH-CONTRACTOR-CLASS-LAW",
+   "name": "نظام تصنيف المقاولين",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%86%D8%B8%D8%A7%D9%85%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D9%8A%D9%86%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-CONTRACTOR-CLASS-LAW.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PROPERTY-DISPOSAL-LAW",
+   "name": "نظام التصرف في العقارات البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%AA%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PROPERTY-DISPOSAL-LAW.pdf"
+  },
+  {
+   "guide_id": "MOMAH-TOBACCO-FEES",
+   "name": "لائحة رسوم تقديم منتجات التبغ",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%B1%D8%B3%D9%88%D9%85%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%A8%D8%BA.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-TOBACCO-FEES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PENALTIES-TABLE",
+   "name": "جدول الجزاءات التابع للائحة الجزاءات عن المخالفات البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%AC%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%20%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-PENALTIES-TABLE.pdf"
+  },
+  {
+   "guide_id": "MOMAH-MUNICIPAL-FEES",
+   "name": "لائحة رسوم الخدمات البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-MUNICIPAL-FEES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-DATA-UNITS-REG",
+   "name": "اللائحة التنظيمية لوحدات البيانات البلدية والإحصاء في القطاع البلدي",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D9%88%D8%AD%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-DATA-UNITS-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-URBAN-OBSERVATORIES-REG",
+   "name": "اللائحة التنظيمية للمراصد الحضرية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D9%84%D9%85%D8%B1%D8%A7%D8%B5%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B6%D8%B1%D9%8A%D8%A9.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-URBAN-OBSERVATORIES-REG.pdf"
+  },
+  {
+   "guide_id": "MOMAH-PENALTIES-EXEC-RULES",
+   "name": "القواعد التنفيذية للائحة الجزاءات عن المخالفات البلدية",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2025-10/%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9.pdf",
+   "published": "2025-10",
+   "file": "MOMAH-PENALTIES-EXEC-RULES.pdf"
+  },
+  {
+   "guide_id": "MOMAH-AD-RULES",
+   "name": "قواعد تنظيم لوحات الدعاية والإعلان",
+   "issuing_authority": "وزارة البلديات والإسكان",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "reference",
+   "url": "https://balady.gov.sa/sites/default/files/2024-12/%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%2B%20%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%AA%D9%86%D8%B8%D9%8A%D9%85%20%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%B9%D8%A7%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%85%D8%B9%20%D8%A7%D9%84%D8%AA%D8%B9%D8%AF%D9%8A%D9%84.pdf",
+   "published": "2024-12",
+   "file": "MOMAH-AD-RULES.pdf"
+  },
+  {
+   "guide_id": "RCRC-WH-T2.1-2025",
+   "name": "الكود العمراني لمنطقة وادي حنيفة - مقطع المزارع (المنطقة الريفية) T2.1",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "special",
+   "land_types": [
+    "residential",
+    "agricultural"
+   ],
+   "shelf": "land",
+   "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T2.1-2.pdf",
+   "supersedes": "RCRC-T2.1-v2.2",
+   "area": "وادي حنيفة",
+   "published": "2025-04",
+   "file": "RCRC-WH-T2.1-2025.pdf"
+  },
+  {
+   "guide_id": "RCRC-WH-T2.2-2025",
+   "name": "الكود العمراني لمنطقة وادي حنيفة - مقطع المزارع (الحضري) T2.2",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "special",
+   "land_types": [
+    "residential",
+    "agricultural"
+   ],
+   "shelf": "land",
+   "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T2.2-2.pdf",
+   "supersedes": "RCRC-T2.2-v2.2",
+   "area": "وادي حنيفة",
+   "published": "2025-04",
+   "file": "RCRC-WH-T2.2-2025.pdf"
+  },
+  {
+   "guide_id": "RCRC-T2.2-v2.2",
+   "name": "الدليل التطبيقي لمقطع المزارع (الحضري) - الكود العمراني لمنطقة وادي حنيفة",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "special",
+   "land_types": [
+    "residential",
+    "agricultural"
+   ],
+   "shelf": "land",
+   "url": "https://eservices.alriyadh.gov.sa/Documents/BuildingCodes/T2.2%20v2.2.pdf",
+   "version_note": "إصدار أسبق",
+   "area": "وادي حنيفة",
+   "published": null,
+   "file": "RCRC-T2.2-v2.2.pdf"
+  },
+  {
+   "guide_id": "RCRC-WH-T3.3-AHMADIYA",
+   "name": "دليل حي الأحمدية (T3.3) - الكود العمراني لمنطقة وادي حنيفة",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "special",
+   "land_types": [
+    "residential"
+   ],
+   "shelf": "land",
+   "url": "https://hanifaurbancode.rcrc.gov.sa/wp-content/uploads/2024/11/%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%AF%D9%8A%D8%A9-1.3-print.pdf",
+   "area": "وادي حنيفة",
+   "published": "2024-11",
+   "file": "RCRC-WH-T3.3-AHMADIYA.pdf"
+  },
+  {
+   "guide_id": "RCRC-WH-T5.1-MAHDIYA",
+   "name": "الكود العمراني لمنطقة وادي حنيفة - المقطع المركزي بدون ارتداد T5.1 (حي المهدية)",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "special",
+   "land_types": [
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://hanifaurbancode.rcrc.gov.sa/wp-content/uploads/2024/11/T5.1_2.pdf",
+   "area": "وادي حنيفة",
+   "published": "2024-11",
+   "file": "RCRC-WH-T5.1-MAHDIYA.pdf"
+  },
+  {
+   "guide_id": "RCRC-WH-DRIVETHRU",
+   "name": "منشآت خدمة السيارات (Drive-thru) في المقطع T5.2 - وادي حنيفة",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "special",
+   "land_types": [
+    "commercial",
+    "mixed",
+    "vehicles"
+   ],
+   "shelf": "land",
+   "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T-5.2-Drive-Thru-2.pdf",
+   "area": "وادي حنيفة",
+   "published": "2025-04",
+   "file": "RCRC-WH-DRIVETHRU.pdf"
+  },
+  {
+   "guide_id": "RCRC-WH-EXISTING",
+   "name": "دليل مواءمة المباني القائمة - الكود العمراني لمنطقة وادي حنيفة",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "special",
+   "land_types": [
+    "residential",
+    "commercial",
+    "mixed",
+    "agricultural"
+   ],
+   "shelf": "land",
+   "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/Existing-Buildings-2.pdf",
+   "area": "وادي حنيفة",
+   "published": "2025-04",
+   "file": "RCRC-WH-EXISTING.pdf"
+  },
+  {
+   "guide_id": "RCRC-WH-FENCES",
+   "name": "شروط ومواصفات الأسوار في منطقة وادي حنيفة",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "special",
+   "land_types": [
+    "residential",
+    "agricultural",
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://www.rcrc.gov.sa/static/app/uploads/2023/05/005045.pdf",
+   "area": "وادي حنيفة",
+   "published": "2023-05",
+   "file": "RCRC-WH-FENCES.pdf"
+  },
+  {
+   "guide_id": "RCRC-ACCESSIBILITY",
+   "name": "كود الوصول الشامل لمدينة الرياض",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/03/AR-Accessibility-Code-for-Riyadh-City.pdf",
+   "area": "مدينة الرياض",
+   "published": "2025-03",
+   "file": "RCRC-ACCESSIBILITY.pdf"
+  },
+  {
+   "guide_id": "RCRC-SUBDIVISION",
+   "name": "دليل ضوابط إعداد مخططات تقسيمات الأراضي",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "general",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://www.rcrc.gov.sa/static/app/uploads/2026/11/Land_Subdivision_Manual.pdf",
+   "area": "مدينة الرياض",
+   "published": "2026-11",
+   "file": "RCRC-SUBDIVISION.pdf"
+  },
+  {
+   "guide_id": "RCRC-TRAFFIC",
+   "name": "الدليل الإجرائي للمتطلبات المرورية للمنشآت الجديدة",
+   "issuing_authority": "الهيئة الملكية لمدينة الرياض",
+   "scope": "general",
+   "land_types": [
+    "commercial",
+    "mixed",
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://www.rcrc.gov.sa/static/app/uploads/2023/05/004618.pdf",
+   "area": "مدينة الرياض",
+   "published": "2023-05",
+   "file": "RCRC-TRAFFIC.pdf"
+  },
+  {
+   "guide_id": "SBD-T5.1TOD-v1.3",
+   "name": "الكود العمراني للمسار الرياضي - المقطع T5.1 TOD (التطوير الموجه للنقل العام)",
+   "issuing_authority": "مؤسسة المسار الرياضي",
+   "scope": "special",
+   "land_types": [
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://sportsboulevard.sa/uploads/2026/03/T5.1TOD_V1.3_Arabic.pdf",
+   "area": "المسار الرياضي",
+   "published": "2026-03",
+   "file": "SBD-T5.1TOD-v1.3.pdf"
+  },
+  {
+   "guide_id": "SBD-T5.3-v1.3",
+   "name": "الكود العمراني للمسار الرياضي - المقطع T5.3",
+   "issuing_authority": "مؤسسة المسار الرياضي",
+   "scope": "special",
+   "land_types": [
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://sportsboulevard.sa/uploads/2026/03/T5.3_V1.3_Arabic.pdf",
+   "area": "المسار الرياضي",
+   "published": "2026-03",
+   "file": "SBD-T5.3-v1.3.pdf"
+  },
+  {
+   "guide_id": "SBD-T5.3TOD-v1.3",
+   "name": "الكود العمراني للمسار الرياضي - المقطع T5.3 TOD",
+   "issuing_authority": "مؤسسة المسار الرياضي",
+   "scope": "special",
+   "land_types": [
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://sportsboulevard.sa/uploads/2026/03/T5.3TOD_V1.3_Arabic.pdf",
+   "area": "المسار الرياضي",
+   "published": "2026-03",
+   "file": "SBD-T5.3TOD-v1.3.pdf"
+  },
+  {
+   "guide_id": "SBD-T6-v1.3",
+   "name": "الكود العمراني للمسار الرياضي - المقطع T6",
+   "issuing_authority": "مؤسسة المسار الرياضي",
+   "scope": "special",
+   "land_types": [
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://sportsboulevard.sa/uploads/2026/03/T6_V1.3_Arabic.pdf",
+   "area": "المسار الرياضي",
+   "published": "2026-03",
+   "file": "SBD-T6-v1.3.pdf"
+  },
+  {
+   "guide_id": "SBD-UTILITIES-v1.0",
+   "name": "الدليل التطبيقي للمرافق والخدمات - المسار الرياضي",
+   "issuing_authority": "مؤسسة المسار الرياضي",
+   "scope": "special",
+   "land_types": [
+    "utilities",
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://sportsboulevard.sa/uploads/2024/09/Utilites_Manual_V1.0_Arabic-1.pdf",
+   "area": "المسار الرياضي",
+   "published": "2024-09",
+   "file": "SBD-UTILITIES-v1.0.pdf"
+  },
+  {
+   "guide_id": "SBD-HOARDING-v1.1",
+   "name": "دليل تسوير الأراضي - المسار الرياضي",
+   "issuing_authority": "مؤسسة المسار الرياضي",
+   "scope": "special",
+   "land_types": [
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://sportsboulevard.sa/uploads/2026/03/Hoarding_V1.1_Arabic.pdf",
+   "area": "المسار الرياضي",
+   "published": "2026-03",
+   "file": "SBD-HOARDING-v1.1.pdf"
+  },
+  {
+   "guide_id": "DASC-NAJDI-VILLAS",
+   "name": "خريطة العمارة السعودية - الطراز النجدي: الدليل التطبيقي للفلل السكنية",
+   "issuing_authority": "هيئة فنون العمارة والتصميم",
+   "scope": "special",
+   "land_types": [
+    "residential",
+    "heritage"
+   ],
+   "shelf": "land",
+   "url": "https://architsaudi.dasc.gov.sa/sites/default/files/2025-12/03-HB_V-Central_Najdi-ar-v3_0.pdf",
+   "area": "منطقة الرياض (الطراز النجدي)",
+   "published": "2025-12",
+   "file": "DASC-NAJDI-VILLAS.pdf"
+  },
+  {
+   "guide_id": "DASC-NAJDI-LOWRISE",
+   "name": "خريطة العمارة السعودية - الطراز النجدي: الدليل التطبيقي للمباني منخفضة الارتفاع",
+   "issuing_authority": "هيئة فنون العمارة والتصميم",
+   "scope": "special",
+   "land_types": [
+    "residential",
+    "commercial",
+    "mixed",
+    "heritage"
+   ],
+   "shelf": "land",
+   "url": "https://architsaudi.dasc.gov.sa/sites/default/files/2025-12/03-HB_LowR-Central_Najdi-ar-v3.pdf",
+   "area": "منطقة الرياض (الطراز النجدي)",
+   "published": "2025-12",
+   "file": "DASC-NAJDI-LOWRISE.pdf"
+  },
+  {
+   "guide_id": "DASC-NAJDI-GUIDELINES",
+   "name": "خريطة العمارة السعودية - الطراز النجدي: الموجهات التصميمية",
+   "issuing_authority": "هيئة فنون العمارة والتصميم",
+   "scope": "special",
+   "land_types": [
+    "residential",
+    "commercial",
+    "mixed",
+    "heritage"
+   ],
+   "shelf": "land",
+   "url": "https://architsaudi.dasc.gov.sa/sites/default/files/2025-12/250523_Central-Najdi-ARABIC.pdf",
+   "area": "منطقة الرياض (الطراز النجدي)",
+   "published": "2025-12",
+   "file": "DASC-NAJDI-GUIDELINES.pdf"
+  },
+  {
+   "guide_id": "AMANA-CARSHADE-2024",
+   "name": "الدليل التنظيمي لمظلات السيارات داخل حد الملكية (الطبعة الثانية)",
+   "issuing_authority": "أمانة منطقة الرياض",
+   "scope": "general",
+   "land_types": [
+    "residential",
+    "commercial",
+    "mixed"
+   ],
+   "shelf": "land",
+   "url": "https://eservices.alriyadh.gov.sa/Documents/UmbrellaGuidelines.pdf",
+   "area": "مدينة الرياض",
+   "version_note": "إصدار أسبق",
+   "published": null,
+   "file": "AMANA-CARSHADE-2024.pdf"
+  },
+  {
+   "guide_id": "DGDA-SUBMISSION",
+   "name": "كتيب إرشادات تقديم المخططات المعمارية - هيئة تطوير بوابة الدرعية",
+   "issuing_authority": "هيئة تطوير بوابة الدرعية",
+   "scope": "special",
+   "land_types": [
+    "heritage",
+    "general"
+   ],
+   "shelf": "land",
+   "url": "https://eservices.dgda.gov.sa/Manuals/%D9%83%D8%AA%D9%8A%D8%A8-%D8%A7%D8%B1%D8%B4%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA_Architectural%20Package%20Submission%20guidelines.pdf",
+   "area": "الدرعية",
+   "published": null,
+   "file": "DGDA-SUBMISSION.pdf"
+  }
+ ]
+}
