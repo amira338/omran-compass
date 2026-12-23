@@ -89,7 +89,6 @@ export default function GuidesPage() {
     <div className="o-page">
     <header className="o-top">
       <h1 className="o-crumb">مكتبة الأدلة</h1>
-      <span className="o-muted">مرتبة حسب الجهة المصدرة، مع رابط كل دليل في مصدره الرسمي</span>
       <button type="button" className="o-btn ghost o-push" onClick={() => setShowForm(!showForm)}>{showForm ? 'إغلاق النموذج' : '+ إضافة دليل'}</button>
     </header>
     <main className="page">
