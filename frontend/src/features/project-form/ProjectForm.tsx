@@ -1,5 +1,13 @@
 import type { ReactNode } from 'react'
-import { derive, type Courtyard, type NumField, type ProjectInputState } from './useProjectInput'
+import { derive, type AutoField, type Courtyard, type NumField, type ProjectInputState } from './useProjectInput'
+
+/** How the two areas were filled: computed by the page from the parcel and the setbacks (buildable.ts). */
+export interface AutoInfo {
+  status: 'ok' | 'zero' | 'needParcel' | 'needSide' | 'needSetbacks'
+  approximate: boolean
+  /** the guides' own buildable footprint (the dashed outline on the map), for comparison */
+  guideFootprint: number | null
+}
 
 const LAND_USE_LABEL = { residential: 'سكني', commercial: 'تجاري', mixed: 'مختلط' } as const
 
@@ -36,15 +44,32 @@ function NumberInput({ state, field, label, unit, placeholder, integer, disabled
   )
 }
 
+function AutoNote({ state, field, auto, what }: { state: ProjectInputState; field: AutoField; auto?: AutoInfo; what: 'fp' | 'total' }) {
+  if (!auto) return null
+  if (state.manual[field]) return (
+    <div className="pf-auto own">أدخلته بنفسك ·{' '}
+      <button type="button" className="o-linkbtn o-small" onClick={() => state.resetAuto(field)}>↺ ارجع للحساب التلقائي</button></div>
+  )
+  if (what === 'total') return state.draft.total_floor_area_m2
+    ? <div className="pf-auto">محسوب تلقائيًا: الأرضي × عدد الأدوار</div>
+    : <div className="pf-auto wait">يُحسب بعد إدخال الأرضي وعدد الأدوار</div>
+  if (auto.status === 'zero') return <div className="pf-auto bad" role="alert">الارتدادات أكبر من القطعة، فلا تبقى مساحة للبناء. راجع الارتدادات.</div>
+  if (auto.status !== 'ok') return <div className="pf-auto wait">{auto.status === 'needParcel' ? 'يُحسب تلقائيًا بعد تحديد القطعة'
+    : auto.status === 'needSide' ? 'اختر واجهة القطعة أولًا' : 'يُحسب تلقائيًا بعد إدخال الارتدادات الثلاثة'}</div>
+  return <div className="pf-auto">محسوب تلقائيًا · تقدير لأكبر مساحة ممكنة{auto.approximate ? ' · تقريبي لأن شكل القطعة غير منتظم' : ''}</div>
+}
+
 interface ProjectFormProps {
   state: ProjectInputState
+  /** set by the analysis page: the areas follow the parcel and the setbacks until typed */
+  auto?: AutoInfo
   /** parcel area from the API (m²); the fields can be filled before it exists, only the derived figures wait for it */
   parcelArea: number | null | undefined
   /** shown when the values are example values the user should replace */
   exampleNote?: boolean
 }
 
-export default function ProjectForm({ state, parcelArea, exampleNote }: ProjectFormProps) {
+export default function ProjectForm({ state, parcelArea, exampleNote, auto }: ProjectFormProps) {
   const disabled = false // the project can be typed before a parcel is chosen
   const d = derive(state.draft, parcelArea, state.errors)
   const common = { state, disabled }
@@ -73,9 +98,18 @@ export default function ProjectForm({ state, parcelArea, exampleNote }: ProjectF
       </fieldset>
 
       <div className="grid-2">
-        <NumberInput {...common} field="built_footprint_m2" label="مساحة الدور الأرضي" unit="م²" placeholder="مثال: 250" />
-        <NumberInput {...common} field="total_floor_area_m2" label="إجمالي المسطحات" unit="م²"
-          placeholder={d.total ? fmt(d.total, 0) : 'اختياري'} hint="اختياري: الأرضي × الأدوار إن تُرك فارغاً" />
+        <div>
+          <NumberInput {...common} field="built_footprint_m2" label="مساحة الدور الأرضي" unit="م²" placeholder="مثال: 250" />
+          <AutoNote state={state} field="built_footprint_m2" auto={auto} what="fp" />
+          {auto?.guideFootprint != null && (
+            <div className="pf-auto wait">حسب الأدلة (الخط المتقطع على الخريطة): حتى {fmt(auto.guideFootprint, 0)} م²</div>
+          )}
+        </div>
+        <div>
+          <NumberInput {...common} field="total_floor_area_m2" label="إجمالي المسطحات" unit="م²"
+            placeholder={d.total ? fmt(d.total, 0) : 'اختياري'} />
+          <AutoNote state={state} field="total_floor_area_m2" auto={auto} what="total" />
+        </div>
       </div>
 
       <div className="grid-2">

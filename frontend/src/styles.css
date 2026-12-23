@@ -832,7 +832,7 @@ body.o-print-msg .o-drawer-bg { position: static; background: none; }
 .o-saved-card { display: flex; flex-direction: column; gap: 10px; }
 .o-saved-counts { display: flex; flex-wrap: wrap; gap: 6px; }
 
-/* «موثوقية الوكيل» and «كيف أستخدمها» */
+/* «موثوقية الوكيل» and «دليل المستخدم» */
 .o-eval { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 8px; }
 .o-eval-t { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; background: var(--surface-2); }
 .o-eval-t b { font-size: 26px; color: var(--primary); }
@@ -854,3 +854,36 @@ body.o-print-msg .o-drawer-bg { position: static; background: none; }
 .o-preview { max-height: 380px; min-height: 200px; flex: none; }
 .o-drawer-body > * { flex-shrink: 0; }
 .o-drawer-body > .field, .o-drawer-body > .grid-2 { margin-bottom: 10px; }
+/* project form: computed areas */
+.pf-auto { font-size: 12px; color: var(--primary); margin-top: 4px; line-height: 1.6; }
+.pf-auto.own { color: var(--ink-2); }
+.pf-auto.wait { color: var(--ink-3); }
+.pf-auto.bad { color: var(--bad); font-weight: 600; }
+/* «دليل المستخدم» */
+.o-guide { display: grid; grid-template-columns: 220px minmax(0, 860px); gap: 20px; align-items: start; }
+.o-guide-toc { position: sticky; top: 92px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 14px; }
+.o-guide-toc ol { margin: 8px 0 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; }
+.o-guide-toc a { color: var(--ink-2); text-decoration: none; }
+.o-guide-toc a:hover { color: var(--primary); }
+.o-guide-body { display: flex; flex-direction: column; gap: 16px; }
+.o-guide-body section { scroll-margin-top: 92px; }
+.o-guide-body p { margin: 0 0 8px; line-height: 1.9; }
+.o-guide-list { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; line-height: 1.85; }
+.o-guide-dl { margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.o-guide-dl div { background: var(--surface-2); border-radius: 10px; padding: 8px 12px; }
+.o-guide-dl dt { font-weight: 700; font-size: 14px; }
+.o-guide-dl dd { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+.o-guide-ex { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin: 6px 0 10px; }
+.o-guide-steps { margin: 0; padding-inline-start: 18px; line-height: 2; }
+.o-guide-colors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.o-guide-colors div { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.o-help-svg { width: 240px; height: auto; flex: none; }
+.o-help-svg .lot { fill: var(--surface-2); stroke: var(--ink-3); stroke-width: 1.5; }
+.o-help-svg .build { fill: var(--primary-soft); stroke: var(--primary); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.o-help-svg .street { fill: var(--line); }
+.o-help-svg text { text-anchor: middle; font-family: var(--font); fill: var(--ink-2); }
+.o-help-svg .big { font-size: 15px; font-weight: 700; fill: var(--primary); }
+.o-help-svg .sm { font-size: 10px; }
+.o-help-svg .dim { font-size: 11px; font-weight: 600; fill: var(--ink); }
+@media (max-width: 1100px) { .o-guide { grid-template-columns: 1fr; } .o-guide-toc { position: static; } .o-guide-dl, .o-guide-colors { grid-template-columns: 1fr; } }
+.o-drawer-tools { display: flex; align-items: center; gap: 14px; }

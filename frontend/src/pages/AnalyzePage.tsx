@@ -14,6 +14,8 @@ import SpecialistDrawer from '../features/specialist/SpecialistDrawer'
 import { fromConflict, fromRow, general, type ParcelFacts, type SpecialistDraft } from '../features/specialist/message'
 import { analyses, type SavedAnalysis } from '../features/local/store'
 import { dimensionsText, edgeText, edgesOf } from '../features/map/geom'
+import { buildableFromLngLat } from '../features/project-form/buildable'
+import type { AutoInfo } from '../features/project-form/ProjectForm'
 import WhatIfTab from '../features/agent/WhatIfTab'
 import EnvelopeTab from '../features/agent/EnvelopeTab'
 import { conflictsOf, countsOf, fmt, rowsOf, specialZones, stepsOf, summaryOf, type AgentData } from '../features/agent/model'
@@ -301,6 +303,29 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
   const edgeLabels = useMemo(() => edgesOf(ring).filter((e) => e.length >= 0.5).map((e) => ({ at: e.at, text: edgeText(e.length) })), [ring])
   const dims = ring.length >= 3 && !drawing ? dimensionsText(ring, area ?? null) : null
 
+  // the two areas of the project form, estimated from the parcel and the user's setbacks (buildable.ts)
+  const frontDir: Side | null = mode === 'draw' ? frontSide : (parcelFeatures[0]?.properties.front_side ?? null)
+  const sbText = [project.draft.setback_front, project.draft.setback_side, project.draft.setback_rear]
+  const sbNum = sbText.map(toNumber)
+  const sbOk = sbNum.every((x) => x != null && Number.isFinite(x) && x >= 0)
+  const hasParcel = mode === 'sample' ? !!parcelFeatures[0] : closed
+  const est = useMemo(() => (hasParcel && frontDir && sbOk
+    ? buildableFromLngLat(ring, frontDir, { front: sbNum[0]!, side: sbNum[1]!, rear: sbNum[2]! }) : null),
+  [hasParcel, frontDir, sbOk, ring, ...sbText]) // eslint-disable-line react-hooks/exhaustive-deps
+  const autoFootprint = est && est.area > 0 ? String(Math.floor(est.area + 1e-6)) : ''
+  useEffect(() => { if (!project.manual.built_footprint_m2) project.setAuto('built_footprint_m2', autoFootprint) },
+    [autoFootprint, project.manual.built_footprint_m2]) // eslint-disable-line react-hooks/exhaustive-deps
+  const fpNow = toNumber(project.draft.built_footprint_m2), floorsNow = toNumber(project.draft.floors)
+  const autoTotal = fpNow && floorsNow && Number.isFinite(fpNow) && Number.isInteger(floorsNow) && floorsNow > 0
+    ? String(Math.round(fpNow * floorsNow * 100) / 100) : ''
+  useEffect(() => { if (!project.manual.total_floor_area_m2) project.setAuto('total_floor_area_m2', autoTotal) },
+    [autoTotal, project.manual.total_floor_area_m2]) // eslint-disable-line react-hooks/exhaustive-deps
+  const guideFootprint = envelopes.find((e) => e.properties.kind === 'combined')?.properties.footprint_area_m2 ?? null
+  const auto: AutoInfo = {
+    status: !hasParcel ? 'needParcel' : !frontDir ? 'needSide' : !sbOk ? 'needSetbacks' : est && est.area > 0 ? 'ok' : 'zero',
+    approximate: !!est?.approximate, guideFootprint,
+  }
+
   const parcelReady = mode === 'sample' ? !!sampleId : !!polygon
   const v = project.value
   const showResults = phase !== 'idle' && (phase === 'done' || revealed > 0)
@@ -443,7 +468,10 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
           <aside className="o-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
             <header className="o-drawer-hd">
               <b id="drawer-title">بيانات مشروعك</b>
-              <button type="button" className="o-x" aria-label="إغلاق" onClick={() => setDrawer(false)}>✕</button>
+              <span className="o-drawer-tools">
+                <Link className="o-linkbtn o-small" to="/help#project-data" onClick={() => setDrawer(false)}>؟ كيف أعبّيها</Link>
+                <button type="button" className="o-x" aria-label="إغلاق" onClick={() => setDrawer(false)}>✕</button>
+              </span>
             </header>
             <div className="o-drawer-body">
               <div className="grid-2">
@@ -466,7 +494,7 @@ export default function AnalyzePage({ active = true }: { active?: boolean }) {
                     onChange={(e) => project.set('street_width_m', e.target.value)} onBlur={() => project.touch('street_width_m')} />
                 </label>
               )}
-              <ProjectForm state={project} parcelArea={area} />
+              <ProjectForm state={project} parcelArea={area} auto={auto} />
               {mode === 'draw' && <a className="o-muted link o-small" href={GEOPORTAL} target="_blank" rel="noreferrer">تعرف رقم المخطط والقطعة؟ ابحث عنها في بوابة أمانة الرياض الرسمية ↗</a>}
             </div>
             <footer className="o-drawer-ft">

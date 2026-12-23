@@ -34,7 +34,7 @@ const GROUPS: { title?: string; items: Item[] }[] = [
   ] },
   { title: 'عن المنصة', items: [
     { to: '/trust', icon: 'trust', label: 'موثوقية الوكيل' },
-    { to: '/help', icon: 'help', label: 'كيف أستخدمها' },
+    { to: '/help', icon: 'help', label: 'دليل المستخدم' },
     { to: '/settings', icon: 'settings', label: 'الإعدادات والخصوصية' },
   ] },
 ]

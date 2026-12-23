@@ -22,6 +22,8 @@ export type NumField = 'building_height_m' | 'floors' | 'setback_front' | 'setba
   | 'built_footprint_m2' | 'total_floor_area_m2' | 'units_count' | 'parking_spaces'
   | 'street_width_m' | 'avg_unit_area_m2' | 'ground_floor_level_m'
 export type Courtyard = '' | 'yes' | 'no'
+/** fields the form can compute from the parcel (see buildable.ts) */
+export type AutoField = 'built_footprint_m2' | 'total_floor_area_m2'
 
 /** What the inputs hold: text as typed, so a half-typed number is not lost. */
 export type Draft = Record<NumField, string> & { land_use: LandUse; has_courtyard: Courtyard }
@@ -75,10 +77,25 @@ function check(field: NumField, raw: string): string | null {
 export function useProjectInput(initial: Partial<Draft> = {}) {
   const [draft, setDraft] = useState<Draft>({ ...EMPTY, ...initial })
   const [touched, setTouched] = useState<Partial<Record<NumField, boolean>>>({})
+  // the two areas follow the parcel and the setbacks until the user types one (or an example fills it)
+  const [manual, setManual] = useState<Record<AutoField, boolean>>(() => ({
+    built_footprint_m2: !!initial.built_footprint_m2, total_floor_area_m2: !!initial.total_floor_area_m2 }))
 
-  const set = useCallback(<K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v })), [])
+  const set = useCallback(<K extends keyof Draft>(k: K, v: Draft[K]) => {
+    setDraft((d) => ({ ...d, [k]: v }))
+    if (k === 'built_footprint_m2' || k === 'total_floor_area_m2') setManual((m) => ({ ...m, [k]: v !== '' }))
+  }, [])
   const touch = useCallback((k: NumField) => setTouched((t) => ({ ...t, [k]: true })), [])
-  const fill = useCallback((values: Partial<Draft>) => { setDraft((d) => ({ ...d, ...values })); setTouched({}) }, [])
+  const fill = useCallback((values: Partial<Draft>) => {
+    setDraft((d) => ({ ...d, ...values })); setTouched({})
+    setManual((m) => ({
+      built_footprint_m2: 'built_footprint_m2' in values ? !!values.built_footprint_m2 : m.built_footprint_m2,
+      total_floor_area_m2: 'total_floor_area_m2' in values ? !!values.total_floor_area_m2 : m.total_floor_area_m2,
+    }))
+  }, [])
+  /** writes a computed value without making the field the user's own */
+  const setAuto = useCallback((k: AutoField, v: string) => setDraft((d) => (d[k] === v ? d : { ...d, [k]: v })), [])
+  const resetAuto = useCallback((k: AutoField) => setManual((m) => ({ ...m, [k]: false })), [])
 
   const errors = useMemo(() => {
     const out: Partial<Record<NumField, string>> = {}
@@ -110,7 +127,7 @@ export function useProjectInput(initial: Partial<Draft> = {}) {
     }
   }, [draft, errors])
 
-  return { draft, set, touch, touched, fill, errors, value }
+  return { draft, set, touch, touched, fill, errors, value, manual, setAuto, resetAuto }
 }
 
 export type ProjectInputState = ReturnType<typeof useProjectInput>
