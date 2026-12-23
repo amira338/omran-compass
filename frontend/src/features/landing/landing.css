@@ -1,0 +1,169 @@
+/* The landing page: copy on the right, an isometric SVG neighbourhood on the left.
+   Motion is CSS only and runs once (about 3.5 s); afterwards only the parcel glow pulses, on its own layer.
+   Base styles are the final state: with reduced motion the animations are off and the page shows that. */
+
+.lp {
+  --iso-bg: #f7f9f6; --iso-top: #ffffff; --iso-left: #dce5df; --iso-right: #e9eff3; --iso-ground: #f1f5f2;
+  --iso-ground-edge: #d7e1da; --iso-grid: rgba(47, 107, 79, .10); --iso-line: rgba(20, 36, 27, .10);
+  --iso-green: #2f6b4f; --iso-clay: #a8643a; --iso-win: rgba(168, 100, 58, .35);
+  --glass: rgba(255, 255, 255, .72); --glass-line: rgba(20, 36, 27, .10);
+  background: radial-gradient(900px 560px at 28% 46%, rgba(47, 107, 79, .09), transparent 70%), var(--iso-bg);
+  overflow-x: hidden;
+}
+:root[data-theme="dark"] .lp {
+  --iso-bg: #0b110e; --iso-top: #1e2a25; --iso-left: #141d19; --iso-right: #18231e; --iso-ground: #101814;
+  --iso-ground-edge: #0a0f0c; --iso-grid: rgba(95, 181, 133, .07); --iso-line: rgba(0, 0, 0, .35);
+  --iso-green: #5fb585; --iso-clay: #d08a5c; --iso-win: rgba(232, 181, 106, .55);
+  --glass: rgba(18, 27, 23, .62); --glass-line: rgba(255, 255, 255, .09);
+  background: radial-gradient(900px 560px at 28% 46%, rgba(95, 181, 133, .13), transparent 70%), var(--iso-bg);
+}
+
+/* top bar */
+.lp-nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 56px; }
+.lp-links { display: flex; align-items: center; gap: 24px; font-weight: 500; font-size: 15px; }
+.lp-links a { color: var(--ink-3); text-decoration: none; }
+.lp-links a:hover { color: var(--primary); }
+.lp-links .o-tog { margin-inline-start: 8px; }
+
+/* hero */
+.lp-hero { display: grid; grid-template-columns: minmax(360px, 560px) minmax(0, 1fr); gap: 24px; align-items: center;
+  padding: 4px 56px 0; max-width: 1480px; margin: 0 auto; }
+.lp-copy { animation: lp-up .7s ease-out both; }
+.lp-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--primary);
+  background: var(--primary-soft); border-radius: 999px; padding: 5px 14px; }
+.lp-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.lp-copy h1 { font-size: clamp(36px, 3.7vw, 54px); line-height: 1.22; font-weight: 700; letter-spacing: -.5px; margin: 18px 0 0; }
+.lp-copy h1 em { font-style: normal; color: var(--primary); }
+.lp-copy p { color: var(--ink-2); font-size: 17px; line-height: 1.85; margin: 18px 0 26px; max-width: 500px; }
+.lp-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.lp-ghost { font-weight: 600; color: var(--ink); text-decoration: none; padding: 12px 20px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); }
+.lp-ghost:hover { border-color: var(--primary); color: var(--primary); }
+.lp-facts { display: flex; gap: 0; margin: 30px 0 0; max-width: 480px; }
+.lp-facts div { flex: 1; padding-inline-end: 14px; }
+.lp-facts div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 14px; }
+.lp-facts dt { font-weight: 700; font-size: 16px; }
+.lp-facts dd { margin: 2px 0 0; color: var(--ink-3); font-size: 13px; }
+
+/* the scene */
+.lp-stage { min-width: 0; }
+.lp-scene { position: relative; aspect-ratio: 700 / 640; width: min(100%, calc((100vh - 200px) * 1.094), 820px); margin-inline: auto;
+  transition: transform .4s ease-out; will-change: transform; }
+.lp-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lp-caption { text-align: center; color: var(--ink-3); font-size: 12px; margin-top: 2px; }
+
+.iso-gt { fill: var(--iso-ground); }
+.iso-gl { fill: var(--iso-ground-edge); }
+.iso-gr { fill: var(--iso-ground-edge); opacity: .7; }
+.iso-grid { stroke: var(--iso-grid); stroke-width: 1; fill: none; }
+.iso-t { fill: var(--iso-top); stroke: var(--iso-line); stroke-width: .6; }
+.iso-l { fill: var(--iso-left); }
+.iso-r { fill: var(--iso-right); }
+.iso-w { stroke: var(--iso-win); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+.iso-lot { fill: none; stroke: var(--iso-green); stroke-width: 2.2; stroke-linejoin: round; }
+.iso-setback { fill: none; stroke: var(--iso-clay); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.iso-env-f { fill: var(--iso-green); fill-opacity: .14; }
+.iso-env-f.s { fill-opacity: .2; }
+.iso-env-f.t { fill-opacity: .26; }
+.iso-env-e { stroke: var(--iso-green); stroke-width: 1.6; fill: none; }
+.iso-env-back { stroke: var(--iso-green); stroke-width: 1; stroke-dasharray: 3 4; opacity: .5; fill: none; }
+.iso-glow-p { fill: var(--iso-green); fill-opacity: .14; stroke: var(--iso-green); stroke-width: 7; stroke-opacity: .8; }
+.iso-glow { pointer-events: none; opacity: .75; will-change: opacity; }
+
+.lp-wires path { fill: none; stroke: var(--iso-green); stroke-width: 1.3; stroke-opacity: .8; }
+.lp-wires circle { fill: var(--iso-green); }
+
+.lp-card { position: absolute; width: 34%; min-width: 210px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px;
+  background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .08); font-size: 13px; line-height: 1.7; color: var(--ink); }
+.lp-card.c1 { left: 0; top: 4%; }
+.lp-card.c2 { left: 66%; top: 22%; }
+.lp-card.c3 { left: 1%; top: 76%; }
+.lp-card-h { display: flex; align-items: center; gap: 7px; font-size: 13.5px; margin-bottom: 4px; }
+.lp-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-top: 1px solid var(--glass-line); }
+.lp-row small, .lp-card-note { color: var(--ink-3); font-size: 12px; }
+.lp-card-note { margin-top: 4px; }
+.lp-nums { display: flex; gap: 6px; }
+.lp-nums div { flex: 1; display: flex; flex-direction: column; }
+.lp-nums b { font-size: 19px; color: var(--primary); font-variant-numeric: tabular-nums; }
+.lp-nums small { color: var(--ink-3); font-size: 11.5px; }
+.lp-card.ref { border-color: color-mix(in srgb, var(--ref) 55%, transparent); }
+.lp-card.ref .lp-card-h { color: var(--ref); }
+.lp-card.ref .lp-card-h i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.lp-cite { color: var(--iso-clay); font-size: 12px; }
+
+/* the agent's steps */
+.lp-steps { list-style: none; display: flex; gap: 0; max-width: 1180px; margin: 8px auto 0; padding: 14px 56px 30px; counter-reset: s; }
+.lp-steps li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; text-align: center; font-size: 13.5px;
+  color: var(--ink); animation: lp-step-t .4s ease-out both; }
+.lp-steps li + li::before { content: ""; position: absolute; top: 15px; right: calc(-50% + 22px); left: calc(50% + 22px); height: 2px; border-radius: 2px;
+  background: linear-gradient(to left, var(--primary), var(--primary-soft)); }
+.lp-num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  background: var(--primary); color: #fff; position: relative; animation: lp-step .45s ease-out both; }
+:root[data-theme="dark"] .lp-num { color: #0b110e; }
+.lp-num > span { grid-area: 1 / 1; }
+.lp-num .n { opacity: 0; animation: lp-n .45s ease-out both; animation-delay: inherit; }
+
+/* ---- motion: once on load ---- */
+@keyframes lp-up { from { opacity: 0; transform: translateY(12px); } }
+.iso-ground { animation: lp-fade .5s ease-out both; }
+@keyframes lp-fade { from { opacity: 0; } }
+.iso-b { animation: lp-rise .55s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes lp-rise { from { opacity: 0; transform: translateY(14px); } }
+.iso-lot { stroke-dasharray: 1; animation: lp-draw .8s ease-in-out 1.05s both; }
+@keyframes lp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.iso-setback { animation: lp-fade .5s ease-out 1.65s both; }
+.iso-env { animation: lp-env .8s cubic-bezier(.3, .7, .3, 1) 1.8s both; }
+@keyframes lp-env { from { transform: translateY(72px); } }
+.iso-glow { animation: lp-glow-in .6s ease-out 1.5s both, lp-pulse 4.5s ease-in-out 3.8s infinite; }
+@keyframes lp-glow-in { from { opacity: 0; } }
+@keyframes lp-pulse { 50% { opacity: .35; } }
+.lp-wire { animation: lp-fade .3s ease-out both; }
+.lp-wire path { stroke-dasharray: 1; animation: lp-draw .55s ease-out both; }
+.lp-card { animation: lp-card .5s ease-out both; }
+.lp-card.c1 { animation-delay: 2.6s; }
+.lp-card.c2 { animation-delay: 2.85s; }
+.lp-card.c3 { animation-delay: 3.1s; }
+@keyframes lp-card { from { opacity: 0; transform: translateY(10px); } }
+@keyframes lp-step { from { background: var(--surface-2); color: var(--ink-3); box-shadow: 0 0 0 0 var(--primary-soft); }
+  60% { box-shadow: 0 0 0 7px var(--primary-soft); } }
+@keyframes lp-step-t { from { color: var(--ink-3); } }
+/* the number shows while waiting, the check once the step is done */
+.lp-num .ck { animation: lp-ck .45s ease-out both; animation-delay: inherit; }
+@keyframes lp-ck { from { opacity: 0; transform: scale(.4); } }
+@keyframes lp-n { from { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp *, .lp *::before { animation: none !important; transition: none !important; }
+}
+
+/* below the fold */
+.lp-examples { padding-bottom: 48px; }
+
+@media (max-width: 1180px) {
+  .lp-nav, .lp-hero, .lp-steps { padding-inline: 28px; }
+  .lp-hero { grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 12px; }
+  .lp-copy h1 { font-size: 40px; }
+  .lp-copy p { font-size: 15.5px; }
+  .lp-card { font-size: 11.5px; min-width: 0; width: 38%; padding: 8px 10px; line-height: 1.55; }
+  .lp-card-h { font-size: 12.5px; }
+  .lp-nums b { font-size: 16px; }
+  .lp-card.c2 { left: 62%; }
+  .lp-card.c3 { top: 72%; }
+}
+@media (max-width: 1180px) and (min-width: 901px) { .lp-row small { display: none; } }
+@media (max-width: 900px) {
+  .lp-links a:not(:first-child), .lp-nav .o-brand small { display: none; }
+  .lp-nav, .lp-hero, .lp-steps { padding-inline: 18px; }
+  .lp-links a { white-space: nowrap; }
+  .lp-hero { grid-template-columns: 1fr; }
+  .lp-scene { width: 100%; }
+  .lp-wires { display: none; }
+  .lp-scene { aspect-ratio: auto; display: flex; flex-direction: column; gap: 10px; }
+  .lp-scene > svg.iso { position: relative; height: auto; }
+  .lp-scene > svg.iso-glow { display: none; }
+  .lp-card { position: static; width: auto; }
+  .lp-steps { flex-direction: column; align-items: stretch; gap: 12px; }
+  .lp-steps li { flex-direction: row; text-align: start; }
+  .lp-steps li + li::before { display: none; }
+}
