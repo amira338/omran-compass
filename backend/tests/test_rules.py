@@ -332,8 +332,8 @@ def test_case(case):
 
 def test_report_quotes_precedence_clause_without_applying_it():
     report = graph.invoke({"request": {"parcel_id": "P-001", "project_type": "residential"}, "audit": []})["report"]
-    [clause] = report["precedence_clauses"]
-    assert clause["guide_id"] == "RCRC-WH-T5.2-2024" and clause["page"] == 3
+    clauses = {c["guide_id"]: c for c in report["precedence_clauses"]}  # the code's own, and the ministry's
+    assert set(clauses) == {"RCRC-WH-T5.2-2024", "MOMAH-RES-2024"} and clauses["RCRC-WH-T5.2-2024"]["page"] == 3
     level = next(f for f in report["findings"] if f["metric"] == "ground_floor_level_m")
     assert level["verdict"] == "متعارض"  # still referred, not resolved by the clause
 

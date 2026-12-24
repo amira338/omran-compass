@@ -1018,3 +1018,12 @@ body.o-print-msg .o-drawer-bg { position: static; background: none; }
 .o-help-svg .dim { font-size: 11px; font-weight: 600; fill: var(--ink); }
 @media (max-width: 1100px) { .o-guide { grid-template-columns: 1fr; } .o-guide-toc { position: static; } .o-guide-dl, .o-guide-colors { grid-template-columns: 1fr; } }
 .o-drawer-tools { display: flex; align-items: center; gap: 14px; }
+
+/* conflicts register */
+.cf-side + .cf-side { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.cf-more { display: block; margin-top: 8px; padding: 0; background: none; border: 0; font: inherit; font-size: 12.5px; cursor: pointer; text-align: start; }
+.cf-clauses { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.cf-clauses figure { margin: 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.cf-clauses figcaption { font-weight: 600; margin-bottom: 6px; }
+.cf-clauses blockquote { margin: 0 0 6px; line-height: 1.8; }
+.cf-clauses p { grid-column: 1 / -1; margin: 0; }

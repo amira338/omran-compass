@@ -171,6 +171,20 @@ export interface ProjectOptions {
   activities: { key: string; label: string; group: string }[]
   areas: { zone_id: string; name: string; group: string }[]
 }
+/* GET /api/conflicts: the differences between the guides over the whole library */
+export interface RegisterLimit { operator: string; value: number; note: string | null; exception: string | null; article: string; page: number; printed_page: number | null }
+export interface RegisterSide { guide_id: string; name: string; limits: RegisterLimit[] }
+export interface RegisterRow {
+  cls: 'ref' | 'warn' | 'ok'; metric: string; label: string; unit: string; uses: string[]; needs: string | null; reason: string
+  program: string; authority: string; general: RegisterSide; areas: RegisterSide[]
+}
+export interface PrecedenceClause { text: string; article: string; page: number; printed_page?: number; date_stated: boolean }
+export interface ConflictRegister {
+  rows: RegisterRow[]; clauses: Record<string, PrecedenceClause>
+  guides_read: number; guides_compared: number; counts: Record<RegisterRow['cls'], number>
+}
+export const getConflicts = () => get<ConflictRegister>('/api/conflicts')
+
 export const getProjectOptions = () => get<ProjectOptions>('/api/project-options')
 
 export const analyzeParcel = (body: AnalyzeRequest) => post<AnalyzeReport>('/api/analyze', body)

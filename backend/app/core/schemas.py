@@ -114,6 +114,7 @@ class Requirement(BaseModel):
     version: str | None = None  # version of the guide the record comes from
     applies_to: list[ProjectType] | None = None  # land uses the record covers (None = all)
     exception: str | None = None  # the guide itself allows going beyond the value in this case: referred, not a violation
+    overrides_area: bool = False  # the general guide says the value holds even where the area's rules allow less
     condition: str | None = None  # the record's condition as written in the table (`when` / `value_expr`)
 
 

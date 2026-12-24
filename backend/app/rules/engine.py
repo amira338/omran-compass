@@ -68,14 +68,29 @@ def classify_metric(metric: str, reqs: list[Requirement]) -> Finding:
         return a.value > b.value + tol if kind == "max" else a.value < b.value - tol
 
     side = uppers if kind == "max" else lowers
-    specials = [r for r in side if r.scope == GuideScope.special]
-    generals = [r for r in side if r.scope == GuideScope.general]
+    # a guide's own records all hold together, so what a guide allows is its strictest one
+    own: dict[str, Requirement] = {}
+    for r in side:
+        g_id = r.citation.guide_id
+        if g_id not in own or more_permissive(own[g_id], r):
+            own[g_id] = r
+    specials = [r for r in own.values() if r.scope == GuideScope.special]
+    generals = [r for r in own.values() if r.scope == GuideScope.general]
     for s in specials:
         for g in generals:
             if more_permissive(s, g):
                 return Finding(**base, **rng, **gov, verdict=Verdict.needs_interpretation,
                                reason=f"الكود الخاص {_src(s)} يسمح بـ {_fmt(s.value)} وهو أكثر تساهلاً من "
                                       f"{_fmt(g.value)} في الدليل العام {_src(g)}. هل يقيّد الخاصُ العامَ هنا؟ "
+                                      f"يُحال للجهة المختصة، والقيمة الأشد ({_fmt(governing.value)}) معروضة استرشادياً.")
+
+    # 3b. a general guide that says its value holds even where the area allows less, and the area does allow less
+    for g in generals:
+        for s in specials:
+            if g.overrides_area and more_permissive(g, s):
+                return Finding(**base, **rng, **gov, verdict=Verdict.needs_interpretation,
+                               reason=f"{_src(g)} ينص على أن قيمته ({_fmt(g.value)}) تسري حتى لو كان نظام المنطقة أقل، "
+                                      f"والكود الخاص {_src(s)} يحدد {_fmt(s.value)}. أيهما يسري؟ "
                                       f"يُحال للجهة المختصة، والقيمة الأشد ({_fmt(governing.value)}) معروضة استرشادياً.")
 
     # 4. compatible

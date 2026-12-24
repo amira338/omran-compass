@@ -23,5 +23,7 @@ metrics:
 # 2. exact (=) values differ, or lower bound > upper    -> متعارض (cannot satisfy both; refer)
 # 3. a special-scope guide is MORE permissive than a
 #    general guide on the same metric                   -> يحتاج تفسير (does special override general? authority decides)
+# 3b. a general guide states that its value holds even
+#    where the area's rules allow less                  -> يحتاج تفسير (both claim precedence; authority decides)
 # 4. otherwise                                          -> متكامل (the stricter value applies)
 # Superseded versions are removed earlier (ingest/versioning.py) and never reach this step.

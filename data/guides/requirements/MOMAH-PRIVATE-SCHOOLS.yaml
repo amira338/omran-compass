@@ -17,6 +17,7 @@ requirements:
     value: 4
     operator: "<="
     when: "activity in ('school_upper', 'school_complex')"
+    overrides_area: true
     note: "المتوسطة والثانوية والمجمعات التعليمية: أرضي و3 أدوار، حتى لو كان نظام المنطقة أقل، مع معالجة الواجهات المطلة على الجيران"
     citation: {article: "4 - البند 4، جدول 4-3", page: 20, printed_page: 18}
   - metric: street_width_m

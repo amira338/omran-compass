@@ -51,6 +51,13 @@ requirements:
     citation: {article: "اشتراطات التطوير وضوابط البناء - العمائر - عدد الأدوار", page: 11, printed_page: 11}
   - metric: floors
     value: 2
+    operator: "<="
+    when: "activity in ('school_kg', 'school_primary', 'school_upper', 'school_complex') or activity_kind == 'clinic'"
+    applies_to: [mixed]
+    note: "الأنشطة الخدمية مثل المدارس ورياض الأطفال الأهلية والمستوصفات والمراكز الصحية: تقتصر على دورين"
+    citation: {article: "أنماط التطوير المتاحة - العمائر", page: 7, printed_page: 7}
+  - metric: floors
+    value: 2
     operator: ">="
     applies_to: [residential, mixed]
     note: "دوران بحد أدنى في كل الأنماط"

@@ -1,103 +1,105 @@
-import { useEffect, useMemo, useState } from 'react'
-import { analyzeParcel, type Finding, type Requirement } from '../api'
+import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { getConflicts, type ConflictRegister, type RegisterLimit, type RegisterRow, type RegisterSide } from '../api'
 import { fmt, opWords, shortArticle } from '../features/agent/model'
 
-/* «سجل التعارضات بين الأدلة»: built in the browser from the real analysis (/api/analyze) of the demo parcels,
-   for each project type. Only metrics where two different guides speak are listed; the classification is
-   the agent's own verdict. No endpoint lists cross-guide differences for the whole city yet, so this record
-   covers what those parcels reach (both general and Wadi Hanifa guides). */
+/* «سجل التعارضات بين الأدلة»: GET /api/conflicts compares every general guide that has checked numbers with every
+   area code, and classifies each difference with the agent's own rules. Next to a conflict stand both sides' own
+   words on precedence: shown, never applied. */
 
-const PARCELS = ['P-001', 'P-002', 'P-003']
-const TYPES: [string, string][] = [['residential', 'سكني'], ['commercial', 'تجاري'], ['mixed', 'مختلط']]
-const DEFAULT_AUTHORITY = 'أمانة منطقة الرياض'
+type Cls = RegisterRow['cls']
+const CLS: Record<Cls, string> = { ref: 'تعارض حقيقي محال', warn: 'تحتاج تفسير', ok: 'تُحل بالأشد' }
 
-type Cls = 'ok' | 'warn' | 'ref'
-const CLS: Record<Cls, string> = { ok: 'تُحل بالأشد', warn: 'تحتاج تفسير', ref: 'تعارض حقيقي محال' }
+const pageLink = (id: string, page: number) => `/guides/${encodeURIComponent(id)}?page=${page}`
+const amount = (v: number, unit: string) => (unit === '%' ? `${fmt(v)}٪` : unit === 'دور' && v === 2 ? 'دورين'
+  : unit === 'دور' && v >= 3 && v <= 10 ? `${fmt(v)} أدوار` : unit === 'دور' ? `${fmt(v)} دورًا` : `${fmt(v)} ${unit}`)
+const valueText = (l: RegisterLimit, unit: string) => `${opWords(l.operator)} ${amount(l.value, unit)}`
 
-interface Diff {
-  key: string
-  label: string
-  cls: Cls
-  a: Requirement
-  b: Requirement
-  reason: string
-  authority: string
-  seen: Set<string>
+/** One guide's records hold together: its lowest maximum and its highest minimum are what it asks for. */
+const strictest = (limits: RegisterLimit[]) => ['<=', '>=', '='].flatMap((op) => {
+  const same = limits.filter((l) => l.operator === op).sort((a, b) => (op === '<=' ? a.value - b.value : b.value - a.value))
+  return same.slice(0, 1)
+})
+
+/** The limits of one or more guides that say the same thing, each guide linked to its page. The guide's notes show
+ *  when the row is open. */
+function Side({ sides, unit, open }: { sides: RegisterSide[]; unit: string; open: boolean }) {
+  const { limits } = sides[0]
+  const notes = [...new Set(limits.flatMap((l) => [l.note, l.exception]).filter(Boolean))]
+  return (
+    <div className="cf-side">
+      <b>{strictest(limits).map((l) => valueText(l, unit)).join('، و')}</b>
+      {sides.map((s) => (
+        <div key={s.guide_id} className="o-small o-muted">
+          {s.name} · {[...new Map(s.limits.map((l) => [l.page, l])).values()].map((l, i) => (
+            <Fragment key={l.page}>{i > 0 && '، '}
+              <Link className="link" to={pageLink(s.guide_id, l.page)} title={l.article}>{shortArticle(l.article)} ص{l.printed_page ?? l.page}</Link>
+            </Fragment>))}
+        </div>
+      ))}
+      {open && notes.map((n) => <div key={n} className="o-small">{n}</div>)}
+    </div>
+  )
 }
 
-const unitOf = (metric: string) => (metric === 'coverage_ratio' ? '٪' : metric === 'floors' ? 'دور'
-  : metric === 'parking_spaces' ? 'موقف' : metric.startsWith('parking') ? 'موقف لكل وحدة' : metric.endsWith('_m2') ? 'م²' : metric.endsWith('_m') ? 'م' : '')
-
-function classify(f: Finding): Cls | null {
-  if (f.verdict === 'متعارض') return 'ref'
-  if (f.verdict === 'يحتاج تفسير من الجهة المختصة') return 'warn'
-  const values = new Set(f.requirements.map((r) => `${r.operator}${r.value}`))
-  return values.size > 1 ? 'ok' : null
+/** Area codes with the same numbers and notes are shown together. */
+function sameLimits(areas: RegisterSide[]): RegisterSide[][] {
+  const by = new Map<string, RegisterSide[]>()
+  for (const a of areas) {
+    const key = a.limits.map((l) => `${l.operator}${l.value}${l.note}${l.exception}`).join('|')
+    by.set(key, [...(by.get(key) ?? []), a])
+  }
+  return [...by.values()]
 }
 
-function pair(f: Finding): [Requirement, Requirement] {
-  const reqs = f.requirements
-  const lo = reqs.find((r) => r.operator === '>=' && r.value === f.allowed_min)
-  const hi = reqs.find((r) => r.operator === '<=' && r.value === f.allowed_max)
-  if (f.verdict === 'متعارض' && lo && hi && lo.citation.guide_id !== hi.citation.guide_id) return [lo, hi]
-  const a = reqs[0]
-  return [a, reqs.find((r) => r.citation.guide_id !== a.citation.guide_id) ?? reqs[1]]
+function Clauses({ row, clauses }: { row: RegisterRow; clauses: ConflictRegister['clauses'] }) {
+  const area = row.areas.find((a) => clauses[a.guide_id])
+  const own = area && clauses[area.guide_id]
+  const general = clauses[row.general.guide_id]
+  if (!area || !own) return null
+  const quote = (title: string, id: string, c: NonNullable<typeof own>) => (
+    <figure>
+      <figcaption>{title}</figcaption>
+      <blockquote>«{c.text}»</blockquote>
+      <Link className="link o-small" to={pageLink(id, c.page)}>{c.article}، ص{c.printed_page ?? c.page}</Link>
+    </figure>
+  )
+  return (
+    <div className="cf-clauses">
+      {quote(`كود ${row.program} يقول`, area.guide_id, own)}
+      {general && quote(`${row.general.name} يقول`, row.general.guide_id, general)}
+      <p><b>لماذا لا يحسمه الوكيل؟</b> البند يلغي الضوابط «السابقة» فقط
+        {own.date_stated ? '،' : '، والكود لا يذكر تاريخ سريانه،'} ويؤكد في الوقت نفسه الالتزام بالاشتراطات البلدية. القرار عند {row.authority}.</p>
+    </div>
+  )
 }
 
 export default function ConflictsPage() {
-  const [diffs, setDiffs] = useState<Diff[] | null>(null)
-  const [failed, setFailed] = useState(0)
+  const [reg, setReg] = useState<ConflictRegister | null>(null)
+  const [failed, setFailed] = useState(false)
   const [q, setQ] = useState('')
   const [only, setOnly] = useState<Cls | 'all'>('all')
+  const [open, setOpen] = useState<Set<RegisterRow>>(new Set())
 
   useEffect(() => {
-    const jobs = PARCELS.flatMap((p) => TYPES.map(([t, tl]) => analyzeParcel({ parcel_id: p, project_type: t })
-      .then((r) => ({ p, tl, r }))))
-    Promise.allSettled(jobs).then((res) => {
-      const by = new Map<string, Diff>()
-      let bad = 0
-      for (const x of res) {
-        if (x.status === 'rejected') { bad++; continue }
-        const { p, tl, r } = x.value
-        for (const f of r.findings) {
-          if (new Set(f.requirements.map((q) => q.citation.guide_id)).size < 2) continue
-          const cls = classify(f)
-          if (!cls) continue
-          const [a, b] = pair(f)
-          const key = [f.metric, cls, ...f.requirements.map((q) => `${q.citation.guide_id}${q.operator}${q.value}`).sort()].join('|')
-          const d = by.get(key) ?? { key, label: f.label, cls, a, b, reason: f.reason,
-            authority: f.requirements.find((q) => q.scope === 'special')?.issuing_authority ?? DEFAULT_AUTHORITY, seen: new Set<string>() }
-          d.seen.add(`${p} (${tl})`)
-          by.set(key, d)
-        }
-      }
-      const order: Cls[] = ['ref', 'warn', 'ok']
-      setDiffs([...by.values()].sort((x, y) => order.indexOf(x.cls) - order.indexOf(y.cls) || x.label.localeCompare(y.label, 'ar')))
-      setFailed(bad)
-    })
+    getConflicts().then((r) => { setReg(r); setOpen(new Set(r.rows.filter((x) => x.cls === 'ref').slice(0, 1))) }).catch(() => setFailed(true))
   }, [])
 
-  const count = (c: Cls) => diffs?.filter((d) => d.cls === c).length ?? 0
-  const shown = useMemo(() => (diffs ?? []).filter((d) => (only === 'all' || d.cls === only) &&
-    (!q.trim() || [d.label, d.a.citation.guide_name, d.b.citation.guide_name, d.authority].join(' ').includes(q.trim()))), [diffs, q, only])
+  const shown = useMemo(() => (reg?.rows ?? []).filter((r) => (only === 'all' || r.cls === only) &&
+    (!q.trim() || [r.label, r.program, r.authority, r.general.name, ...r.uses, ...r.areas.map((a) => a.name)].join(' ').includes(q.trim()))), [reg, q, only])
 
-  const side = (r: Requirement, metric: string) => (
-    <div>
-      <b>{r.value == null ? 'بلا رقم محدد' : `${opWords(r.operator)} ${fmt(r.value)} ${unitOf(metric)}`}</b>
-      <div className="o-muted o-small">{r.citation.short_name ?? r.citation.guide_name} · {shortArticle(r.citation.article)} · ص{r.citation.printed_page ?? r.citation.page}</div>
-      {r.note && <div className="o-small">{r.note}</div>}
-    </div>
-  )
+  const n = (c: Cls) => (reg ? fmt(reg.counts[c]) : '…')
+  const toggle = (r: RegisterRow) => setOpen((s) => { const t = new Set(s); if (!t.delete(r)) t.add(r); return t })
 
   return (
     <div className="o-page">
       <header className="o-top"><h1 className="o-crumb">سجل التعارضات بين الأدلة</h1></header>
       <div className="o-page-body">
         <div className="o-tiles4">
-          <div><b>{diffs ? fmt(diffs.length) : '…'}</b><span>اختلافات مرصودة</span></div>
-          <div className="ok"><b>{diffs ? fmt(count('ok')) : '…'}</b><span>تُحل بالأشد أو بالنسخة الأحدث</span></div>
-          <div className="warn"><b>{diffs ? fmt(count('warn')) : '…'}</b><span>تحتاج تفسير</span></div>
-          <div className="ref"><b>{diffs ? fmt(count('ref')) : '…'}</b><span>تعارض حقيقي محال</span></div>
+          <div><b>{reg ? fmt(reg.rows.length) : '…'}</b><span>اختلافات مرصودة</span></div>
+          <div className="ref"><b>{n('ref')}</b><span>تعارض حقيقي محال</span></div>
+          <div className="warn"><b>{n('warn')}</b><span>تحتاج تفسير</span></div>
+          <div className="ok"><b>{n('ok')}</b><span>تُحل بالأشد</span></div>
         </div>
 
         <section className="o-card o-tbl-card">
@@ -113,27 +115,35 @@ export default function ConflictsPage() {
               ))}
             </div>
           </div>
-          {!diffs ? <div className="o-muted o-pad">أقرأ الأدلة السارية على القطع التجريبية…</div> : shown.length === 0 ? (
-            <div className="o-muted o-pad">لا توجد نتائج مطابقة.</div>
-          ) : (
-            <table className="o-tbl">
-              <thead><tr><th>البند</th><th>الدليل الأول</th><th>الدليل الثاني</th><th>التصنيف</th><th>الجهة المختصة</th></tr></thead>
-              <tbody>
-                {shown.map((d) => (
-                  <tr key={d.key}>
-                    <td><b>{d.label}</b><div className="o-muted o-small" title={d.reason}>{[...d.seen].join('، ')}</div></td>
-                    <td>{side(d.a, d.a.metric)}</td>
-                    <td>{side(d.b, d.b.metric)}</td>
-                    <td><span className={`o-chip ${d.cls}`}><i aria-hidden="true" />{CLS[d.cls]}</span></td>
-                    <td>{d.authority}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
+          {failed ? <div className="o-muted o-pad">تعذر تحميل السجل. حدّث الصفحة بعد قليل.</div>
+            : !reg ? <div className="o-muted o-pad">أقارن الأدلة…</div>
+              : shown.length === 0 ? <div className="o-muted o-pad">لا توجد نتائج مطابقة.</div> : (
+                <table className="o-tbl">
+                  <thead><tr><th>البند</th><th>الدليل العام</th><th>كود المنطقة</th><th>التصنيف</th><th>الجهة المختصة</th></tr></thead>
+                  <tbody>
+                    {shown.map((r) => (
+                      <Fragment key={`${reg.rows.indexOf(r)}`}>
+                        <tr className={open.has(r) ? 'open' : ''}>
+                          <td><b>{r.label}</b>
+                            <div className="o-small">{r.uses.join('، ')}</div>
+                            {r.needs && <div className="o-muted o-small">الحالة: {r.needs}</div>}</td>
+                          <td><Side sides={[r.general]} unit={r.unit} open={open.has(r)} /></td>
+                          <td>{sameLimits(r.areas).map((s) => <Side key={s[0].guide_id} sides={s} unit={r.unit} open={open.has(r)} />)}</td>
+                          <td><span className={`o-chip ${r.cls}`} title={r.reason}><i aria-hidden="true" />{CLS[r.cls]}</span>
+                            {r.cls !== 'ok' && <button type="button" className="link cf-more" aria-expanded={open.has(r)} onClick={() => toggle(r)}>
+                              {open.has(r) ? 'إخفاء التفاصيل' : 'أي الدليلين يسري؟'}</button>}</td>
+                          <td>{r.authority}</td>
+                        </tr>
+                        {open.has(r) && <tr className="o-tbl-more"><td colSpan={5}><Clauses row={r} clauses={reg.clauses} /></td></tr>}
+                      </Fragment>
+                    ))}
+                  </tbody>
+                </table>
+              )}
         </section>
-        <p className="o-muted o-small">المصدر: تحليل الوكيل للقطع التجريبية ({PARCELS.join('، ')}) لكل نوع مشروع، والتصنيف حكم الوكيل نفسه.
-          الوكيل لا يحسم التعارض الحقيقي بل يحيله للجهة المختصة.{failed > 0 && ` تعذر ${fmt(failed)} من التحليلات.`}</p>
+        {reg && <p className="o-muted o-small">قرأ الوكيل {fmt(reg.guides_read)} دليلًا ساريًا له أرقام موثقة، ووجد في {fmt(reg.guides_compared)} منها
+          حدودًا مشتركة تُقارن. المقارنة لاشتراطات المبنى وعلى الاستخدامات التي يسميها كود المنطقة، ولا تشمل إجمالي المواقف ومساحة الأرض والبنود التي ليس لها رقم واحد.
+          الوكيل لا يحسم التعارض بل يحيله للجهة المختصة.</p>}
       </div>
     </div>
   )

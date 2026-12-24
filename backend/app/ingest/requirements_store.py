@@ -6,6 +6,8 @@ Expressions are evaluated with a whitelist of AST nodes, no builtins.
 """
 import ast
 import math
+from functools import lru_cache
+from pathlib import Path
 
 import yaml
 
@@ -86,12 +88,18 @@ def rule_inputs(project_type: ProjectType, *, parcel_area_m2: float | None = Non
     return out
 
 
+@lru_cache(maxsize=256)
+def _table(path: Path, _mtime: int) -> dict:
+    """The parsed table, read again only when the file changes. Callers never modify it."""
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
 def requirements_for(guide: Guide, project_type: ProjectType, inputs: dict) -> tuple[list[Requirement], list[str]]:
     """Return the guide's requirements that apply, plus audit notes."""
     path = settings.requirements_dir / f"{guide.guide_id}.yaml"
     if not path.exists():
         return [], [f"{guide.name} ({guide.version}): لا يوجد جدول اشتراطات موثق بعد."]
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = _table(path, path.stat().st_mtime_ns)
     out, audit = [], []
     if guide.effective_date is None:
         audit.append(f"{guide.name} ({guide.version}): تاريخ السريان غير مذكور في الدليل نفسه؛ استُخدم لأنه أحدث نسخة منشورة.")
@@ -105,6 +113,7 @@ def requirements_for(guide: Guide, project_type: ProjectType, inputs: dict) -> t
         cond = " و ".join(c for c in (rec.get("when"), rec.get("value_expr")) if c) or None
         base = dict(metric=rec["metric"], operator=rec.get("operator"), scope=guide.scope,
                     issuing_authority=guide.issuing_authority, note=rec.get("note"), exception=rec.get("exception"), citation=cit,
+                    overrides_area=rec.get("overrides_area", False),
                     version=guide.version, applies_to=rec.get("applies_to"), condition=cond)
         try:
             if rec.get("when") and not evaluate(rec["when"], inputs):

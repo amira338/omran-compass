@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.ask import router as ask_router
 from app.api.check_route import router as check_router
+from app.api.conflicts_route import router as conflicts_router
 from app.api.envelope_route import router as envelope_router
 from app.api.guide_route import router as guide_router
 from app.api.options_route import router as options_router
@@ -30,6 +31,7 @@ app.include_router(rag_router, prefix="/api")
 app.include_router(guide_router, prefix="/api")
 app.include_router(options_router, prefix="/api")
 app.include_router(ask_router, prefix="/api")
+app.include_router(conflicts_router, prefix="/api")
 
 
 @app.get("/health")
