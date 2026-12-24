@@ -3,6 +3,7 @@
 Footprint: the parcel shrunk edge by edge by its setback (front edge = the side facing the street,
 from the parcel's `front_side` attribute; other edges use side/rear setbacks). Works on convex parcels.
 Height: height_m when a guide gives it, else floors x FLOOR_HEIGHT_M (an assumption, reported).
+The combined height is the lowest of the guides' own heights: one guide may limit metres and another only floors.
 Coverage ratio is not geometric: it caps the footprint area and is reported next to the shape.
 """
 import math
@@ -60,10 +61,25 @@ def height_of(values: dict) -> tuple[float | None, str | None]:
     return None, "الدليل لا يحدد الارتفاع أو عدد الأدوار في الجدول الموثق"
 
 
-def envelope(parcel: Polygon, front_side: str, values: dict) -> dict:
+def combined_height(per_guide: dict[str, dict], conflict: bool = False) -> tuple[float | None, str | None, bool]:
+    """(height, note, estimated) of the combined envelope from each guide's values (guide name -> values).
+    No height when the guides' floors or heights cannot be met together: the point is referred, not resolved."""
+    if conflict:
+        return None, "الأدلة متعارضة في الارتفاع أو عدد الأدوار، فلم يُرسم ارتفاع مجمّع. يُحال للجهة المختصة", False
+    known = [(h, v.get("height_m") is None, name) for name, v in per_guide.items()
+             if (h := height_of(v)[0]) is not None]
+    if not known:
+        return (*height_of({}), False)
+    h, estimated, name = min(known)  # at equal heights a stated one comes before an estimate
+    return h, height_of(per_guide[name])[1] if estimated else None, estimated
+
+
+def envelope(parcel: Polygon, front_side: str, values: dict,
+             height: tuple[float | None, str | None, bool] | None = None) -> dict:
+    """`height` (see combined_height) replaces the height read from `values`."""
     fp = setback_footprint(parcel, front_side, values.get("setback_front_m") or 0,
                            values.get("setback_side_m") or 0, values.get("setback_rear_m") or 0)
-    h, h_note = height_of(values)
+    h, h_note, estimated = height or (*height_of(values), values.get("height_m") is None and values.get("floors") is not None)
     notes = [n for n in [h_note] if n]
     labels = {"setback_front_m": "الأمامي", "setback_side_m": "الجانبي", "setback_rear_m": "الخلفي"}
     missing = [l for k, l in labels.items() if values.get(k) is None]
@@ -74,4 +90,4 @@ def envelope(parcel: Polygon, front_side: str, values: dict) -> dict:
         max_fp = parcel.area * values["coverage_ratio"] / 100
         notes.append(f"نسبة البناء {values['coverage_ratio']:g}% تحدد مساحة الدور الأرضي بـ {max_fp:.0f}م² "
                      f"من مساحة المنطقة القابلة للبناء {fp.area:.0f}م²")
-    return {"footprint": fp, "height_m": h, "footprint_area_m2": fp.area, "max_footprint_m2": max_fp, "notes": notes}
+    return {"footprint": fp, "height_m": h, "height_estimated": estimated, "footprint_area_m2": fp.area, "max_footprint_m2": max_fp, "notes": notes}

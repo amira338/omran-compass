@@ -315,6 +315,7 @@ export interface GuideEnvelopeProps {
   guide_id?: string | null
   guide_name: string
   height_m: number | null
+  height_estimated: boolean // floors x 4 m: the guide limits floors, not metres
   footprint_area_m2: number
   notes: string[]
 }

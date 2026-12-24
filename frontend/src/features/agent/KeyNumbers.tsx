@@ -45,7 +45,7 @@ interface Props {
 export default function KeyNumbers({ check, report, envelopes, project, conflicts }: Props) {
   const combined = envelopes.find((e) => e.properties.kind === 'combined')
   const h = combined?.properties.height_m ?? null
-  const hGuide = h != null ? envelopes.find((e) => e.properties.kind === 'guide' && e.properties.height_m === h) : null
+  const hGuide = h != null ? envelopes.find((e) => e.properties.kind === 'guide' && e.properties.height_m === h && !e.properties.height_estimated) : null
   const floors = governing('floors', '<=', check, report)
   const cover = governing('coverage_ratio', '<=', check, report)
   const front = governing('setback_front_m', '>=', check, report)
@@ -56,8 +56,8 @@ export default function KeyNumbers({ check, report, envelopes, project, conflict
   const units = project?.units_count ?? null
 
   const tiles: Tile[] = [
-    { key: 'h', label: 'أقصى ارتفاع', value: h, unit: 'م', cite: hGuide ? `${hGuide.properties.guide_name} · الغلاف المسموح`
-      : h != null && h === (floors.value ?? 0) * 4 ? 'تقدير: 4 م لكل دور' : null },
+    { key: 'h', label: 'أقصى ارتفاع', value: h, unit: 'م', cite: combined?.properties.height_estimated ? 'تقدير: 4 م لكل دور'
+      : hGuide ? `${hGuide.properties.guide_name} · الغلاف المسموح` : null },
     { key: 'f', label: 'أقصى عدد أدوار', value: floors.value, unit: 'دور', cite: floors.cite, uncertain: floors.uncertain },
     { key: 'c', label: 'نسبة البناء', value: cover.value, unit: '٪', cite: cover.cite, uncertain: cover.uncertain },
     { key: 's', label: 'الارتداد الأمامي', value: front.value, unit: 'م', cite: front.cite, uncertain: front.uncertain,

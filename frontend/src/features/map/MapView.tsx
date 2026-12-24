@@ -119,10 +119,12 @@ function addOverlays(map: MapLibreMap) {
   // the buildable outline left after the setbacks (the combined envelope's footprint), dashed on the ground
   map.addLayer({ id: 'envelopes-outline', type: 'line', source: 'envelopes', filter: ['==', ['get', 'kind'], 'combined'],
     paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-dasharray': [2, 1.5] } })
+  // the combined envelope first: it lies inside the taller guide envelopes, and drawn after them it would be hidden.
+  // Its top is drawn 0.2 m higher so it does not flicker against a guide of the same height (the numbers do not change)
+  map.addLayer({ id: 'envelopes-combined', type: 'fill-extrusion', source: 'envelopes', filter: ['==', ['get', 'kind'], 'combined'],
+    paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': ['+', height, 0.2], 'fill-extrusion-opacity': 0.67 } })
   map.addLayer({ id: 'envelopes-guide', type: 'fill-extrusion', source: 'envelopes', filter: ['==', ['get', 'kind'], 'guide'],
     paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': height, 'fill-extrusion-opacity': 0.47 } })
-  map.addLayer({ id: 'envelopes-combined', type: 'fill-extrusion', source: 'envelopes', filter: ['==', ['get', 'kind'], 'combined'],
-    paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': height, 'fill-extrusion-opacity': 0.67 } })
   map.addLayer({ id: 'scenario-extrusion', type: 'fill-extrusion', source: 'scenario',
     paint: { 'fill-extrusion-color': SCENARIO_COLOR, 'fill-extrusion-height': height, 'fill-extrusion-opacity': 0.85 } })
   map.addLayer({ id: 'scenario-base', type: 'line', source: 'scenario',

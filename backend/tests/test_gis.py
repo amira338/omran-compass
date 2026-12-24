@@ -9,7 +9,7 @@ from app.main import app
 from shapely.geometry import box
 from app.api.envelope_route import build_envelopes
 from app.core.schemas import AnalyzeRequest
-from app.gis.envelope import envelope, setback_footprint
+from app.gis.envelope import combined_height, envelope, setback_footprint
 
 
 # ----------------------------------------------------------------------
@@ -185,3 +185,30 @@ def test_parcel_envelopes_end_to_end():
     combined = next(f["properties"] for f in fc["features"] if f["properties"]["kind"] == "combined")
     assert combined["values"]["setback_front_m"] == 6 and combined["values"]["coverage_ratio"] == 60
     assert any("منسوب الدور الأرضي" in n for n in combined["notes"])  # conflict listed, not resolved
+
+
+def heights(**request):
+    fc = build_envelopes(AnalyzeRequest(project_type="residential", has_courtyard=False, building_type="apartment",
+                                        **request))
+    return {f["properties"]["guide_id"] or "combined": f["properties"] for f in fc["features"]
+            if f["properties"]["kind"] != "parcel"}
+
+
+def test_combined_height_is_the_lowest_guide_height():
+    """The ministry guide gives metres (23), Wadi Hanifa T5.2 gives floors (2): the combined volume keeps to both."""
+    h = heights(parcel_id="P-002")
+    assert h["MOMAH-RES-2024"]["height_m"] == 23 and h["RCRC-WH-T5.2-2024"]["height_m"] == 8
+    assert h["combined"]["height_m"] == 8 and h["combined"]["height_estimated"]
+    assert any("الارتفاع مقدّر" in n for n in h["combined"]["notes"])
+
+
+def test_a_guides_minimum_is_not_drawn_as_its_limit():
+    """Sports Boulevard T6 asks for at least 5 floors and allows 12."""
+    h = heights(parcel_id="P-003", area_code="Z-SBD-T6")
+    assert h["SBD-T6-v1.3"]["values"]["floors"] == 12 and h["SBD-T6-v1.3"]["height_m"] == 48
+    assert h["combined"]["height_m"] == 23 and not h["combined"]["height_estimated"]
+
+
+def test_no_combined_height_when_guides_conflict_on_it():
+    assert combined_height({"أ": {"floors": 2}, "ب": {"floors": 12}}, conflict=True)[0] is None
+    assert combined_height({"أ": {"floors": 5}, "ب": {"height_m": 20}}) == (20, None, False)
